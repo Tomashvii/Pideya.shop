@@ -66,7 +66,7 @@ export function Categories() {
     <div className="mx-auto max-w-2xl space-y-6">
       <div>
         <h1 className="font-display text-2xl font-bold">Categorías</h1>
-        <p className="text-sm text-slate-400">Organizan el catálogo y los filtros de la tienda. El orden aquí es el orden en la tienda.</p>
+        <p className="text-sm text-ink-mute">Organizan el catálogo y los filtros de la tienda. El orden aquí es el orden en la tienda.</p>
       </div>
 
       <form onSubmit={add} className="glass flex flex-wrap gap-2 p-4">
@@ -75,13 +75,13 @@ export function Categories() {
         <button className="btn-primary">Añadir</button>
       </form>
 
-      <ul className="glass divide-y divide-white/5">
-        {rows.length === 0 && <li className="p-6 text-center text-slate-400">Sin categorías todavía.</li>}
+      <ul className="glass divide-y divide-space-700">
+        {rows.length === 0 && <li className="p-6 text-center text-ink-mute">Sin categorías todavía.</li>}
         {rows.map((r, i) => (
           <li key={r.id} className="flex flex-wrap items-center gap-3 p-3">
             <div className="flex flex-col">
-              <button aria-label="Subir" className="text-xs text-slate-500 hover:text-white disabled:opacity-20" disabled={i === 0} onClick={() => move(i, -1)}>▲</button>
-              <button aria-label="Bajar" className="text-xs text-slate-500 hover:text-white disabled:opacity-20" disabled={i === rows.length - 1} onClick={() => move(i, 1)}>▼</button>
+              <button aria-label="Subir" className="text-xs text-ink-mute hover:text-ink disabled:opacity-20" disabled={i === 0} onClick={() => move(i, -1)}>▲</button>
+              <button aria-label="Bajar" className="text-xs text-ink-mute hover:text-ink disabled:opacity-20" disabled={i === rows.length - 1} onClick={() => move(i, 1)}>▼</button>
             </div>
             {editing === r.id ? (
               <>
@@ -95,7 +95,7 @@ export function Categories() {
                 <span className="w-8 text-center text-xl">{r.icon || '•'}</span>
                 <div className="flex-1">
                   <p className="font-medium">{r.name}</p>
-                  <p className="text-xs text-slate-500">{r.count} producto{r.count === 1 ? '' : 's'}</p>
+                  <p className="text-xs text-ink-mute">{r.count} producto{r.count === 1 ? '' : 's'}</p>
                 </div>
                 <button className="btn-ghost !py-1.5" onClick={() => { setEditing(r.id); setDraft({ name: r.name, icon: r.icon ?? '' }) }}>Editar</button>
                 <button className="btn-danger !py-1.5" onClick={() => remove(r)}>Eliminar</button>

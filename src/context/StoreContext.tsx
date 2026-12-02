@@ -16,7 +16,7 @@ export function StoreProvider({ children }: { children: ReactNode }) {
   const [state, setState] = useState<StoreState>({
     categories: [],
     products: [],
-    settings: { whatsapp_number: '', store_name: 'PideYa.shop' },
+    settings: { whatsapp_number: '', store_name: 'PideYa.shop', hero_video: '' },
     loading: true,
     error: null,
   })

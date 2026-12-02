@@ -1,95 +1,234 @@
 import { Link } from 'react-router-dom'
 import { CategoryChips } from '../components/CategoryChips'
+import { GalaxyBackground } from '../components/GalaxyBackground'
+import { ArrowRightIcon, BagIcon, ChatIcon, CheckIcon, WhatsAppIcon } from '../components/Icons'
+import { Price } from '../components/Price'
 import { ProductGrid } from '../components/ProductCard'
+import { ProductImage } from '../components/ProductMedia'
+import { Seo, siteUrl } from '../components/Seo'
 import { EmptyState, LoadingGrid } from '../components/States'
 import { useStore } from '../context/StoreContext'
+import { discountPercent, formatCOP } from '../lib/format'
+import type { Product } from '../lib/types'
+import { whatsappUrl } from '../lib/whatsapp'
 
-function Section({ title, subtitle, link, children }: { title: string; subtitle?: string; link?: string; children: React.ReactNode }) {
+function Section({
+  id,
+  note,
+  title,
+  link,
+  linkLabel = 'Ver todo',
+  children,
+}: {
+  id?: string
+  note?: string
+  title: string
+  link?: string
+  linkLabel?: string
+  children: React.ReactNode
+}) {
   return (
-    <section className="space-y-5">
+    <section id={id} className="scroll-mt-24 space-y-6" aria-labelledby={id ? `${id}-title` : undefined}>
       <div className="flex items-end justify-between gap-4">
-        <div>
-          <h2 className="font-display text-xl font-bold sm:text-2xl">{title}</h2>
-          {subtitle && <p className="text-sm text-slate-400">{subtitle}</p>}
+        <div className="space-y-1">
+          <h2 id={id ? `${id}-title` : undefined} className="font-display text-2xl font-semibold sm:text-3xl">{title}</h2>
+          {note && <p className="text-sm text-ink-mute">{note}</p>}
         </div>
-        {link && <Link to={link} className="shrink-0 text-sm text-nebula-400 hover:text-white">Ver todo →</Link>}
+        {link && (
+          <Link to={link} className="group flex min-h-11 shrink-0 items-center gap-1.5 text-sm text-ink-soft hover:text-ink">
+            {linkLabel}
+            <ArrowRightIcon width={16} height={16} className="transition-transform duration-200 group-hover:translate-x-0.5" />
+          </Link>
+        )}
       </div>
       {children}
     </section>
   )
 }
 
+/** Tarjeta de la mejor promo dentro de la portada: un producto real, su precio y cuánto se ahorra. */
+function SpotlightCard({ product }: { product: Product }) {
+  const savings = product.price - product.final_price
+  return (
+    <Link
+      to={`/producto/${product.slug}`}
+      className="group flex w-full max-w-sm items-center gap-4 rounded-2xl border border-space-600/80 bg-space-900/80 p-3 backdrop-blur-md transition-[border-color,transform] duration-200 hover:-translate-y-0.5 hover:border-star-500/60"
+    >
+      <div className="h-20 w-20 shrink-0 overflow-hidden rounded-xl bg-space-800">
+        <ProductImage src={product.images[0]} alt={product.name} eager />
+      </div>
+      <div className="min-w-0 space-y-1">
+        <p className="text-xs font-medium text-star-400">Mejor oferta · -{discountPercent(product.price, product.final_price)}%</p>
+        <p className="truncate text-sm font-medium">{product.name}</p>
+        <Price product={product} />
+        <p className="text-xs text-ink-mute">Ahorras {formatCOP(savings)}</p>
+      </div>
+    </Link>
+  )
+}
+
+function Hero({ promoCount, spotlight, video }: { promoCount: number; spotlight?: Product; video?: string }) {
+  return (
+    <section className="relative isolate overflow-hidden border-b border-space-700/60" aria-labelledby="hero-title">
+      <GalaxyBackground video={video} />
+      {/* Velo para que el texto siempre se lea sobre la galaxia */}
+      <div className="pointer-events-none absolute inset-0 bg-gradient-to-r from-space-950 via-space-950/75 to-space-950/0 max-md:bg-gradient-to-b max-md:from-space-950/0 max-md:from-25% max-md:via-space-950/85 max-md:via-55% max-md:to-space-950" />
+      <div className="relative mx-auto flex min-h-[min(760px,calc(100svh-64px))] max-w-7xl flex-col justify-center gap-10 px-4 pb-14 pt-52 sm:px-6 md:pt-20 lg:pb-20">
+        <div className="max-w-2xl space-y-6">
+          <h1 id="hero-title" className="animate-enter font-display text-[2.6rem] font-extrabold leading-[1.02] sm:text-6xl lg:text-7xl [animation-delay:0ms]">
+            Lo que buscas, pedido en un solo mensaje.
+          </h1>
+          <p className="max-w-xl animate-enter text-lg text-ink-soft [animation-delay:120ms]">
+            Tecnología, hogar, moda y más. Envías tu carrito por WhatsApp y una persona te confirma pago y entrega. Sin crear cuenta.
+          </p>
+          <div className="flex animate-enter flex-wrap gap-3 [animation-delay:180ms]">
+            <Link to="/catalogo" className="btn-primary px-6">
+              Ver el catálogo <ArrowRightIcon width={18} height={18} />
+            </Link>
+            {promoCount > 0 && (
+              <a href="#promos" className="btn-ghost px-5">
+                {promoCount} {promoCount === 1 ? 'producto' : 'productos'} en oferta
+              </a>
+            )}
+          </div>
+          <ul className="flex animate-enter flex-wrap gap-x-6 gap-y-2 pt-2 text-sm text-ink-soft [animation-delay:240ms]">
+            {['Sin registro', 'Pedido listo en 1 minuto', 'Atención por una persona real'].map((t) => (
+              <li key={t} className="flex items-center gap-2">
+                <CheckIcon width={16} height={16} className="text-star-500" /> {t}
+              </li>
+            ))}
+          </ul>
+        </div>
+        {spotlight && (
+          <div className="animate-enter [animation-delay:320ms] lg:absolute lg:bottom-16 lg:right-6">
+            <SpotlightCard product={spotlight} />
+          </div>
+        )}
+      </div>
+    </section>
+  )
+}
+
+const steps = [
+  { icon: BagIcon, title: 'Arma tu carrito', text: 'Agrega lo que te guste. Puedes cambiar cantidades cuando quieras.' },
+  { icon: WhatsAppIcon, title: 'Envíalo por WhatsApp', text: 'El mensaje sale listo con productos, precios y total. Solo presionas Enviar.' },
+  { icon: ChatIcon, title: 'Confirmamos contigo', text: 'Te respondemos para acordar el pago y la entrega. Sin sorpresas.' },
+]
+
+function HowItWorks() {
+  return (
+    <section aria-labelledby="como-title" className="surface grid gap-8 p-6 sm:p-10 lg:grid-cols-[1fr_2fr] lg:gap-14">
+      <div className="space-y-3">
+        <h2 id="como-title" className="font-display text-2xl font-semibold sm:text-3xl">Pedir es así de fácil.</h2>
+        <p className="text-sm text-ink-mute">Tres pasos, sin formularios largos ni pagos en línea.</p>
+      </div>
+      <ol className="grid gap-6 sm:grid-cols-3">
+        {steps.map(({ icon: Icon, title, text }, i) => (
+          <li key={title} className="space-y-2.5">
+            <div className="flex items-center gap-3">
+              <span className="flex h-10 w-10 items-center justify-center rounded-xl border border-space-600 text-star-500">
+                <Icon width={20} height={20} />
+              </span>
+              <span className="font-mono text-xs text-ink-mute">0{i + 1}</span>
+            </div>
+            <h3 className="font-medium">{title}</h3>
+            <p className="text-sm text-ink-mute">{text}</p>
+          </li>
+        ))}
+      </ol>
+    </section>
+  )
+}
+
 export function HomePage() {
-  const { products, categories, loading, error } = useStore()
-  const promos = products.filter((p) => p.promo_active)
+  const { products, categories, settings, loading, error } = useStore()
+  const promos = products.filter((p) => p.promo_active && p.stock !== 0)
   const featured = products.filter((p) => p.featured)
   const latest = products.slice(0, 8)
+  const spotlight = [...promos]
+    .filter((p) => p.final_price < p.price)
+    .sort((a, b) => (b.price - b.final_price) / b.price - (a.price - a.final_price) / a.price)[0]
+  const nextPromoEnd = promos
+    .map((p) => p.promo_ends_at)
+    .filter((d): d is string => !!d && new Date(d) > new Date())
+    .sort()[0]
 
   return (
-    <div className="space-y-14">
-      {/* Hero */}
-      <section className="relative overflow-hidden rounded-3xl border border-white/10 bg-gradient-to-br from-space-800/80 via-space-900/70 to-space-950/80 px-6 py-14 sm:px-12 sm:py-20">
-        <div className="pointer-events-none absolute -right-16 -top-16 h-72 w-72 rounded-full bg-nebula-500/30 blur-3xl" />
-        <div className="pointer-events-none absolute -bottom-24 left-1/3 h-72 w-72 rounded-full bg-cosmic-400/20 blur-3xl" />
-        <svg viewBox="0 0 200 200" className="pointer-events-none absolute right-4 top-1/2 hidden h-64 w-64 -translate-y-1/2 animate-float md:block lg:right-16 lg:h-80 lg:w-80" aria-hidden>
-          <defs>
-            <radialGradient id="hero-planet" cx="35%" cy="30%" r="75%">
-              <stop offset="0" stopColor="#f5d0fe" />
-              <stop offset=".45" stopColor="#a855f7" />
-              <stop offset="1" stopColor="#1e1b4b" />
-            </radialGradient>
-          </defs>
-          <circle cx="100" cy="100" r="55" fill="url(#hero-planet)" />
-          <ellipse cx="100" cy="100" rx="92" ry="22" fill="none" stroke="#67e8f9" strokeOpacity=".8" strokeWidth="4" transform="rotate(-18 100 100)" />
-          <circle cx="170" cy="40" r="5" fill="#fde68a" />
-          <circle cx="30" cy="165" r="3" fill="#fff" />
-        </svg>
-        <div className="relative max-w-xl space-y-5">
-          <span className="inline-block rounded-full border border-nebula-400/40 bg-nebula-500/10 px-3 py-1 text-xs font-medium tracking-wide text-nebula-400">
-            ✦ Pedidos fáciles por WhatsApp
-          </span>
-          <h1 className="font-display text-4xl font-extrabold leading-tight sm:text-5xl">
-            Tu universo de compras, <span className="text-gradient">a un mensaje</span>
-          </h1>
-          <p className="text-lg text-slate-300">
-            Explora cientos de productos, arma tu carrito y envíanos tu pedido por WhatsApp. Sin registros ni pagos en línea.
-          </p>
-          <div className="flex flex-wrap gap-3">
-            <Link to="/catalogo" className="btn-primary">Explorar catálogo</Link>
-            {promos.length > 0 && <a href="#promos" className="btn-ghost">Ver promociones</a>}
-          </div>
-        </div>
-      </section>
+    <>
+      <Seo
+        title="PideYa.shop · Compra online y pide por WhatsApp en Colombia"
+        description="Tecnología, hogar, moda, belleza y más. Elige tus productos, arma tu carrito y confirma tu pedido por WhatsApp en un minuto. Sin registros ni pagos en línea."
+        path="/"
+        jsonLd={{
+          '@context': 'https://schema.org',
+          '@type': 'WebSite',
+          name: 'PideYa.shop',
+          url: siteUrl('/'),
+          inLanguage: 'es-CO',
+          potentialAction: {
+            '@type': 'SearchAction',
+            target: `${siteUrl('/catalogo')}?q={search_term_string}`,
+            'query-input': 'required name=search_term_string',
+          },
+        }}
+      />
+      <Hero promoCount={promos.length} spotlight={spotlight} video={settings.hero_video} />
 
-      {categories.length > 0 && <CategoryChips categories={categories} />}
+      <div className="mx-auto max-w-7xl space-y-20 px-4 py-12 sm:px-6">
+        {categories.length > 0 && <CategoryChips categories={categories} />}
 
-      {error && <EmptyState title="Houston, tenemos un problema">{error}</EmptyState>}
+        {error && <EmptyState title="No pudimos cargar el catálogo">{error}</EmptyState>}
 
-      {loading ? (
-        <LoadingGrid />
-      ) : (
-        <>
-          {promos.length > 0 && (
-            <div id="promos" className="scroll-mt-24">
-              <Section title="🔥 Promociones" subtitle="Ofertas que vuelan rápido" link="/catalogo?promo=1">
+        {loading ? (
+          <LoadingGrid />
+        ) : (
+          <>
+            {promos.length > 0 && (
+              <Section
+                id="promos"
+                note={nextPromoEnd ? `Precios rebajados hasta el ${new Date(nextPromoEnd).toLocaleDateString('es-CO', { day: 'numeric', month: 'long' })}.` : 'Precios rebajados por tiempo limitado.'}
+                title="Ofertas que no se quedan mucho tiempo"
+                link="/catalogo?promo=1"
+                linkLabel="Ver todas las ofertas"
+              >
                 <ProductGrid products={promos.slice(0, 8)} />
               </Section>
-            </div>
-          )}
-          {featured.length > 0 && (
-            <Section title="⭐ Destacados" link="/catalogo">
-              <ProductGrid products={featured.slice(0, 8)} />
-            </Section>
-          )}
-          {latest.length > 0 ? (
-            <Section title="🛰️ Recién llegados" link="/catalogo">
-              <ProductGrid products={latest} />
-            </Section>
-          ) : (
-            !error && <EmptyState title="Pronto aterrizan los primeros productos" />
-          )}
-        </>
-      )}
-    </div>
+            )}
+
+            <HowItWorks />
+
+            {featured.length > 0 && (
+              <Section id="destacados" title="Elegidos por nosotros" note="Lo que más nos gusta del catálogo." link="/catalogo">
+                <ProductGrid products={featured.slice(0, 8)} />
+              </Section>
+            )}
+            {latest.length > 0 ? (
+              <Section id="nuevos" title="Recién llegados" link="/catalogo">
+                <ProductGrid products={latest} />
+              </Section>
+            ) : (
+              !error && <EmptyState title="Pronto llegan los primeros productos" />
+            )}
+
+            {settings.whatsapp_number && (
+              <section className="flex flex-col items-start justify-between gap-6 border-t border-space-700/60 pt-14 md:flex-row md:items-center">
+                <div className="space-y-2">
+                  <h2 className="font-display text-2xl font-semibold sm:text-3xl">¿Buscas algo que no ves aquí?</h2>
+                  <p className="text-ink-mute">Pregúntanos por WhatsApp. Te respondemos con disponibilidad y precio.</p>
+                </div>
+                <a
+                  href={whatsappUrl(settings.whatsapp_number, '¡Hola! Estoy buscando un producto que no vi en la tienda:')}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="btn-whatsapp shrink-0"
+                >
+                  <WhatsAppIcon /> Preguntar por WhatsApp
+                </a>
+              </section>
+            )}
+          </>
+        )}
+      </div>
+    </>
   )
 }

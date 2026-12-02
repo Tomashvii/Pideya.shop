@@ -3,6 +3,7 @@ import { BrowserRouter, Link, Route, Routes, useLocation } from 'react-router-do
 import { CartDrawer } from './components/CartDrawer'
 import { Footer } from './components/Footer'
 import { Header } from './components/Header'
+import { Seo } from './components/Seo'
 import { EmptyState } from './components/States'
 import { CartProvider } from './context/CartContext'
 import { StoreProvider } from './context/StoreContext'
@@ -25,14 +26,17 @@ export default function App() {
       <StoreProvider>
         <CartProvider>
           <ScrollToTop />
+          <a href="#contenido" className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-3 focus:z-50 focus:rounded-lg focus:bg-star-500 focus:px-4 focus:py-2 focus:text-star-950">
+            Saltar al contenido
+          </a>
           <div className="starfield" aria-hidden />
           {isDemoMode && (
-            <div className="bg-amber-400/15 px-4 py-1.5 text-center text-xs text-amber-200">
+            <div className="border-b border-space-700/60 bg-space-900 px-4 py-1.5 text-center font-mono text-xs text-ink-mute">
               Modo demo: productos de ejemplo. Configura Supabase en el archivo .env para ver el catálogo real.
             </div>
           )}
           <Header />
-          <main className="mx-auto max-w-7xl px-4 py-8">
+          <main id="contenido">
             <Routes>
               <Route path="/" element={<HomePage />} />
               <Route path="/catalogo" element={<CatalogPage />} />
@@ -41,9 +45,12 @@ export default function App() {
               <Route
                 path="*"
                 element={
-                  <EmptyState title="Página perdida en el espacio">
-                    <Link to="/" className="btn-primary">Volver al inicio</Link>
-                  </EmptyState>
+                  <div className="mx-auto max-w-7xl px-4 py-12 sm:px-6">
+                    <Seo title="Página no encontrada · PideYa.shop" description="Esta página no existe." path="/404" noindex />
+                    <EmptyState title="Esta página se perdió en el espacio">
+                      <Link to="/" className="btn-primary">Volver al inicio</Link>
+                    </EmptyState>
+                  </div>
                 }
               />
             </Routes>

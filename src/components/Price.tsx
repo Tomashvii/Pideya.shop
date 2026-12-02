@@ -3,13 +3,16 @@ import type { Product } from '../lib/types'
 
 export function Price({ product, size = 'md' }: { product: Product; size?: 'md' | 'lg' }) {
   const big = size === 'lg'
+  const onSale = product.promo_active && product.final_price < product.price
   return (
-    <div className="flex flex-wrap items-baseline gap-x-2">
-      <span className={`font-bold text-white ${big ? 'text-3xl' : 'text-lg'}`}>{formatCOP(product.final_price)}</span>
-      {product.promo_active && product.final_price < product.price && (
+    <div className="flex flex-wrap items-baseline gap-x-2 gap-y-0.5 font-mono tabular-nums">
+      <span className={`font-medium ${onSale ? 'text-star-500' : 'text-ink'} ${big ? 'text-3xl tracking-tight' : 'text-[0.95rem]'}`}>
+        {formatCOP(product.final_price)}
+      </span>
+      {onSale && (
         <>
-          <span className={`text-slate-400 line-through ${big ? 'text-lg' : 'text-sm'}`}>{formatCOP(product.price)}</span>
-          <span className="text-sm font-semibold text-cosmic-400">-{discountPercent(product.price, product.final_price)}%</span>
+          <s className={`text-ink-mute ${big ? 'text-base' : 'text-xs'}`}>{formatCOP(product.price)}</s>
+          {big && <span className="rounded-md bg-star-500/15 px-1.5 py-0.5 text-sm text-star-400">-{discountPercent(product.price, product.final_price)}%</span>}
         </>
       )}
     </div>

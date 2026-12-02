@@ -88,7 +88,7 @@ export function ProductForm() {
       const kept = new Set([...payload.images, ...payload.videos])
       ;[...original.images, ...original.videos].filter(u => !kept.has(u)).forEach(u => removeMediaByUrl(u))
     }
-    toast(isNew ? 'Producto creado ✨' : 'Cambios guardados ✨')
+    toast(isNew ? 'Producto creado' : 'Cambios guardados')
     nav('/productos')
   }
 
@@ -102,13 +102,13 @@ export function ProductForm() {
     nav('/productos')
   }
 
-  if (loading) return <p className="py-16 text-center text-slate-400 animate-pulse">Cargando…</p>
+  if (loading) return <p className="py-16 text-center text-ink-mute animate-pulse">Cargando…</p>
 
   return (
     <form onSubmit={submit} className="space-y-6">
       <div className="flex flex-wrap items-center justify-between gap-3">
         <div>
-          <Link to="/productos" className="text-sm text-slate-400 hover:text-white">← Productos</Link>
+          <Link to="/productos" className="text-sm text-ink-mute hover:text-ink">← Productos</Link>
           <h1 className="font-display text-2xl font-bold">{isNew ? 'Nuevo producto' : 'Editar producto'}</h1>
         </div>
         <div className="flex gap-2">
@@ -128,7 +128,7 @@ export function ProductForm() {
             <div>
               <label className="label" htmlFor="slug">URL en la tienda</label>
               <div className="flex items-center gap-1 text-sm">
-                <span className="text-slate-500">/producto/</span>
+                <span className="text-ink-mute">/producto/</span>
                 <input id="slug" className="input" value={form.slug} onChange={e => { setSlugTouched(true); set('slug', e.target.value) }} />
               </div>
             </div>
@@ -140,12 +140,12 @@ export function ProductForm() {
           </section>
 
           <section className="glass space-y-3 p-5">
-            <h2 className="font-semibold">📷 Fotos <span className="text-xs font-normal text-slate-400">— la primera es la portada</span></h2>
+            <h2 className="font-semibold">📷 Fotos <span className="text-xs font-normal text-ink-mute">— la primera es la portada</span></h2>
             <MediaUploader kind="images" value={form.images} onChange={v => set('images', v)} />
           </section>
 
           <section className="glass space-y-3 p-5">
-            <h2 className="font-semibold">🎬 Videos cortos <span className="text-xs font-normal text-slate-400">— MP4/WebM, idealmente menos de 30 s</span></h2>
+            <h2 className="font-semibold">🎬 Videos cortos <span className="text-xs font-normal text-ink-mute">— MP4/WebM, idealmente menos de 30 s</span></h2>
             <MediaUploader kind="videos" value={form.videos} onChange={v => set('videos', v)} />
           </section>
         </div>
@@ -163,10 +163,10 @@ export function ProductForm() {
                 <option value="">Sin categoría</option>
                 {categories.map(c => <option key={c.id} value={c.id}>{c.icon} {c.name}</option>)}
               </select>
-              {categories.length === 0 && <Link to="/categorias" className="mt-1 block text-xs text-cosmic-400 underline">Crea categorías primero</Link>}
+              {categories.length === 0 && <Link to="/categorias" className="mt-1 block text-xs text-ice-300 underline">Crea categorías primero</Link>}
             </div>
             <div>
-              <label className="label" htmlFor="stock">Stock <span className="normal-case text-slate-500">(vacío = no controlar)</span></label>
+              <label className="label" htmlFor="stock">Stock <span className="normal-case text-ink-mute">(vacío = no controlar)</span></label>
               <input id="stock" className="input" type="number" min={0} value={form.stock ?? ''}
                 onChange={e => set('stock', e.target.value === '' ? null : Number(e.target.value))} />
             </div>
@@ -179,7 +179,7 @@ export function ProductForm() {
               <div className="grid grid-cols-2 gap-2">
                 {(['active', 'discontinued'] as const).map(s => (
                   <button type="button" key={s} onClick={() => set('status', s)}
-                    className={`btn !py-1.5 border ${form.status === s ? (s === 'active' ? 'border-emerald-400 bg-emerald-500/15 text-emerald-200' : 'border-slate-400 bg-slate-500/20') : 'border-white/10 text-slate-400'}`}>
+                    className={`btn !py-1.5 border ${form.status === s ? (s === 'active' ? 'border-emerald-400 bg-emerald-500/15 text-emerald-200' : 'border-ink-mute bg-ink-mute/20') : 'border-space-700 text-ink-mute'}`}>
                     {s === 'active' ? 'Activo' : 'Descontinuado'}
                   </button>
                 ))}
@@ -195,7 +195,7 @@ export function ProductForm() {
                   setPromoMode(m)
                   if (m === 'price' && form.promo_price == null) set('promo_price', Math.round(form.price * 0.9))
                 }}
-                  className={`rounded-lg py-1.5 transition ${promoMode === m ? 'bg-nebula-500 text-white' : 'text-slate-400'}`}>{l}</button>
+                  className={`rounded-lg py-1.5 transition ${promoMode === m ? 'bg-star-500 text-star-950' : 'text-ink-mute'}`}>{l}</button>
               ))}
             </div>
             {promoMode === 'percent' && (
@@ -213,19 +213,19 @@ export function ProductForm() {
             )}
             {promoMode !== 'none' && <>
               <div>
-                <label className="label" htmlFor="pl">Etiqueta <span className="normal-case text-slate-500">(opcional)</span></label>
+                <label className="label" htmlFor="pl">Etiqueta <span className="normal-case text-ink-mute">(opcional)</span></label>
                 <input id="pl" className="input" maxLength={24} placeholder="Ej: Black Friday, 2x1" value={form.promo_label ?? ''}
                   onChange={e => set('promo_label', e.target.value)} />
               </div>
               <div>
-                <label className="label" htmlFor="pe">Termina <span className="normal-case text-slate-500">(vacío = sin fecha)</span></label>
+                <label className="label" htmlFor="pe">Termina <span className="normal-case text-ink-mute">(vacío = sin fecha)</span></label>
                 <input id="pe" className="input" type="datetime-local" value={toLocalInput(form.promo_ends_at)}
                   onChange={e => set('promo_ends_at', e.target.value ? new Date(e.target.value).toISOString() : null)} />
               </div>
               {form.price > 0 && promoPrice != null && (
-                <p className="rounded-xl bg-fuchsia-500/10 p-3 text-sm">
-                  Precio en tienda: <b className="text-cosmic-400">{formatCOP(promoPrice)}</b>{' '}
-                  <span className="text-slate-500 line-through">{formatCOP(form.price)}</span>
+                <p className="rounded-xl bg-star-500/10 p-3 text-sm">
+                  Precio en tienda: <b className="text-ice-300">{formatCOP(promoPrice)}</b>{' '}
+                  <span className="text-ink-mute line-through">{formatCOP(form.price)}</span>
                 </p>
               )}
             </>}

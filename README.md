@@ -26,6 +26,13 @@ npm run dev
 
 `npm run build` genera `dist/` listo para Vercel, Netlify o cualquier hosting estático (incluye `vercel.json` y `public/_redirects` para las rutas del SPA).
 
+## Diseño, fondo animado y SEO
+
+- Dirección de arte "espacio profundo": fondo negro azulado, acento ámbar, verde WhatsApp solo para pedir. Tipografías Bricolage Grotesque, Onest y DM Mono.
+- La portada muestra una galaxia animada en canvas (se pausa fuera de pantalla y respeta "reducir movimiento"). Desde **Admin → Ajustes → Fondo de la portada** puedes subir un video corto que la reemplaza (se guarda en `settings.hero_video`; también sirve `VITE_HERO_VIDEO_URL`).
+- SEO: título, descripción, canonical y Open Graph por página, datos estructurados (`WebSite`, `Product`, `BreadcrumbList`) e imagen para compartir en `public/og-image.png`.
+- Define `VITE_SITE_URL` (p.ej. `https://pideya.shop`) para que `npm run build` genere `dist/sitemap.xml` y `dist/robots.txt` con todas las categorías y productos.
+
 ## Datos que lee la tienda (Supabase)
 
 | Origen | Uso |

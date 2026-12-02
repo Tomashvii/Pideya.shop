@@ -15,7 +15,7 @@ export function ToastProvider({ children }: { children: ReactNode }) {
       {children}
       <div className="fixed bottom-4 right-4 z-50 flex flex-col gap-2">
         {items.map(i => (
-          <div key={i.id} role="status" className={`glass px-4 py-3 text-sm shadow-xl ${i.kind === 'error' ? 'border-rose-400/40 text-rose-200' : 'border-cosmic-400/40 text-cyan-100'}`}>
+          <div key={i.id} role="status" className={`glass px-4 py-3 text-sm shadow-xl ${i.kind === 'error' ? 'border-rose-400/40 text-rose-200' : 'border-space-600 text-ink'}`}>
             {i.msg}
           </div>
         ))}

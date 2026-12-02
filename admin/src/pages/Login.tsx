@@ -23,17 +23,17 @@ export function Login() {
 
   return (
     <div className="flex min-h-screen items-center justify-center px-4">
-      <div className="glass w-full max-w-sm p-8 shadow-2xl shadow-nebula-500/10">
+      <div className="glass w-full max-w-sm p-8">
         <div className="mb-2 flex justify-center"><Logo /></div>
-        <p className="mb-6 text-center text-sm text-slate-400">Centro de mando de la tienda</p>
+        <p className="mb-6 text-center text-sm text-ink-mute">Centro de mando de la tienda</p>
 
         {!supabaseConfigured && (
-          <p className="mb-4 rounded-xl border border-star-300/40 bg-star-300/10 p-3 text-xs text-star-300">
+          <p className="mb-5 border-l-2 border-star-500 pl-3 text-xs text-star-400">
             Falta configurar Supabase: crea <code>admin/.env.local</code> con VITE_SUPABASE_URL y VITE_SUPABASE_ANON_KEY.
           </p>
         )}
         {session && !isAdmin && !loading && (
-          <div className="mb-4 rounded-xl border border-rose-400/40 bg-rose-500/10 p-3 text-xs text-rose-200">
+          <div className="mb-5 border-l-2 border-rose-400 pl-3 text-xs text-rose-200">
             {session.user.email} no tiene permisos de administrador.
             <button className="ml-1 underline" onClick={signOut}>Usar otra cuenta</button>
           </div>
@@ -49,7 +49,7 @@ export function Login() {
             <input id="pw" className="input" type="password" autoComplete="current-password" required value={password} onChange={e => setPassword(e.target.value)} />
           </div>
           {error && <p className="text-sm text-rose-300">{error}</p>}
-          <button className="btn-primary w-full" disabled={busy}>{busy ? 'Despegando…' : 'Entrar 🚀'}</button>
+          <button className="btn-primary w-full" disabled={busy}>{busy ? 'Entrando…' : 'Entrar'}</button>
         </form>
       </div>
     </div>

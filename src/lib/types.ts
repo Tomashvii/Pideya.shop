@@ -31,6 +31,8 @@ export interface Product {
 export interface StoreSettings {
   whatsapp_number: string
   store_name: string
+  /** URL de un video corto para el fondo de la portada (opcional). */
+  hero_video: string
 }
 
 export interface CartItem {

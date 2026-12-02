@@ -11,7 +11,7 @@ import { Settings } from './pages/Settings'
 
 function RequireAdmin() {
   const { session, isAdmin, loading } = useAuth()
-  if (loading) return <div className="flex min-h-screen items-center justify-center text-slate-400 animate-pulse">✦ Conectando…</div>
+  if (loading) return <div className="flex min-h-screen items-center justify-center text-ink-mute animate-pulse">✦ Conectando…</div>
   if (!session || !isAdmin) return <Navigate to="/login" replace />
   return <Outlet />
 }

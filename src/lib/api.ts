@@ -4,6 +4,8 @@ import type { Category, Product, StoreSettings } from './types'
 
 const FALLBACK_WHATSAPP = (import.meta.env.VITE_WHATSAPP_NUMBER as string | undefined) || '573000000000'
 
+const HERO_VIDEO = (import.meta.env.VITE_HERO_VIDEO_URL as string | undefined) || ''
+
 const toProduct = (row: Record<string, unknown>): Product => ({
   ...(row as unknown as Product),
   price: Number(row.price),
@@ -35,7 +37,7 @@ export async function fetchProducts(): Promise<Product[]> {
 }
 
 export async function fetchSettings(): Promise<StoreSettings> {
-  const defaults: StoreSettings = { whatsapp_number: FALLBACK_WHATSAPP, store_name: 'PideYa.shop' }
+  const defaults: StoreSettings = { whatsapp_number: FALLBACK_WHATSAPP, store_name: 'PideYa.shop', hero_video: HERO_VIDEO }
   if (!supabase) return defaults
   const { data, error } = await supabase.from('settings').select('key,value')
   if (error) return defaults
@@ -43,5 +45,6 @@ export async function fetchSettings(): Promise<StoreSettings> {
   return {
     whatsapp_number: map.whatsapp_number || defaults.whatsapp_number,
     store_name: map.store_name || defaults.store_name,
+    hero_video: map.hero_video || defaults.hero_video,
   }
 }

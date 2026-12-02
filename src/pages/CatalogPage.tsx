@@ -2,6 +2,7 @@ import { useMemo } from 'react'
 import { Link, useParams, useSearchParams } from 'react-router-dom'
 import { CategoryChips } from '../components/CategoryChips'
 import { ProductGrid } from '../components/ProductCard'
+import { Seo } from '../components/Seo'
 import { EmptyState, LoadingGrid } from '../components/States'
 import { useStore } from '../context/StoreContext'
 import { normalize } from '../lib/format'
@@ -42,33 +43,54 @@ export function CatalogPage() {
     return sorted
   }, [products, categories, category, q, onlyPromo, sort])
 
-  const title = category ? `${category.icon ?? ''} ${category.name}`.trim() : q ? `Resultados para “${q}”` : 'Todo el catálogo'
+  const title = category ? category.name : q ? `Resultados para “${q}”` : onlyPromo ? 'Ofertas' : 'Todo el catálogo'
+  const seoTitle = category
+    ? `${category.name} · Compra online y pide por WhatsApp | PideYa.shop`
+    : onlyPromo
+      ? 'Ofertas y descuentos · PideYa.shop'
+      : 'Catálogo completo · PideYa.shop'
+  const seoDescription = category
+    ? `Productos de ${category.name.toLowerCase()} con precios en COP. Arma tu carrito y confirma tu pedido por WhatsApp en un minuto.`
+    : 'Explora todo el catálogo de PideYa.shop: tecnología, hogar, moda, belleza y más. Pide por WhatsApp sin crear cuenta.'
 
   if (slug && !loading && !category)
     return (
-      <EmptyState title="Esta categoría se perdió en el espacio">
-        <Link to="/catalogo" className="btn-primary">Ver todo el catálogo</Link>
-      </EmptyState>
+      <div className="mx-auto max-w-7xl px-4 py-12 sm:px-6">
+        <Seo title="Categoría no encontrada · PideYa.shop" description="Esta categoría no existe." path={`/categoria/${slug}`} noindex />
+        <EmptyState title="Esta categoría no existe">
+          <Link to="/catalogo" className="btn-primary">Ver todo el catálogo</Link>
+        </EmptyState>
+      </div>
     )
 
   return (
-    <div className="space-y-6">
-      <div className="space-y-1">
-        <h1 className="font-display text-2xl font-bold sm:text-3xl">{title}</h1>
-        {!loading && <p className="text-sm text-slate-400">{results.length} producto{results.length === 1 ? '' : 's'}</p>}
+    <div className="mx-auto max-w-7xl space-y-6 px-4 py-10 sm:px-6">
+      <Seo
+        title={seoTitle}
+        description={seoDescription}
+        path={category ? `/categoria/${category.slug}` : '/catalogo'}
+        noindex={!!q}
+      />
+      <div className="space-y-2">
+        <h1 className="font-display text-3xl font-bold sm:text-4xl">{title}</h1>
+        {!loading && (
+          <p className="font-mono text-xs text-ink-mute">
+            {results.length} producto{results.length === 1 ? '' : 's'}
+          </p>
+        )}
       </div>
 
       <CategoryChips categories={categories} active={slug ?? null} />
 
       <div className="flex flex-wrap items-center gap-3">
-        <label className="flex cursor-pointer items-center gap-2 rounded-full border border-white/15 px-4 py-2 text-sm">
-          <input type="checkbox" className="accent-fuchsia-500" checked={onlyPromo} onChange={(e) => setParam('promo', e.target.checked ? '1' : null)} />
+        <label className="flex min-h-11 cursor-pointer items-center gap-2 rounded-xl border border-space-600 px-4 text-sm text-ink-soft">
+          <input type="checkbox" className="h-4 w-4 accent-[#ffb23f]" checked={onlyPromo} onChange={(e) => setParam('promo', e.target.checked ? '1' : null)} />
           Solo promociones
         </label>
         <select
           value={sort}
           onChange={(e) => setParam('orden', e.target.value === 'recientes' ? null : e.target.value)}
-          className="rounded-full border border-white/15 bg-space-950 px-4 py-2 text-sm"
+          className="min-h-11 rounded-xl border border-space-600 bg-space-950 px-4 text-sm text-ink-soft"
           aria-label="Ordenar"
         >
           <option value="recientes">Más recientes</option>
@@ -78,7 +100,7 @@ export function CatalogPage() {
         </select>
         {q && (
           <button type="button" className="btn-ghost" onClick={() => setParam('q', null)}>
-            Quitar búsqueda ✕
+            Quitar búsqueda
           </button>
         )}
       </div>
@@ -88,8 +110,8 @@ export function CatalogPage() {
       ) : results.length ? (
         <ProductGrid products={results} />
       ) : (
-        <EmptyState title="No encontramos nada en esta galaxia">
-          <p className="text-slate-400">Prueba con otras palabras o explora otra categoría.</p>
+        <EmptyState title="No encontramos productos con esa búsqueda">
+          <p className="text-ink-mute">Prueba con otras palabras o explora otra categoría.</p>
           <Link to="/catalogo" className="btn-primary">Ver todo</Link>
         </EmptyState>
       )}

@@ -7,28 +7,30 @@ import { Logo } from './Logo'
 export function Footer() {
   const { categories, settings } = useStore()
   return (
-    <footer className="mt-20 border-t border-white/10 bg-space-950/80">
-      <div className="mx-auto grid max-w-7xl gap-8 px-4 py-10 sm:grid-cols-3">
+    <footer className="mt-24 border-t border-space-700/70">
+      <div className="mx-auto grid max-w-7xl gap-10 px-4 py-12 sm:px-6 md:grid-cols-[1.2fr_1fr_1fr]">
         <div className="space-y-3">
           <Logo />
-          <p className="text-sm text-slate-400">Explora un universo de productos y haz tu pedido en segundos por WhatsApp.</p>
+          <p className="max-w-xs text-sm text-ink-mute">
+            Tienda online en Colombia. Eliges, armas tu carrito y confirmas el pedido con una persona real por WhatsApp.
+          </p>
         </div>
         <div>
-          <h3 className="mb-3 font-display text-sm tracking-wider text-nebula-400">Categorías</h3>
-          <ul className="grid grid-cols-2 gap-1.5 text-sm text-slate-300">
+          <h2 className="eyebrow mb-3">Categorías</h2>
+          <ul className="grid grid-cols-2 gap-x-4 text-sm text-ink-soft">
             {categories.slice(0, 8).map((c) => (
               <li key={c.id}>
-                <Link to={`/categoria/${c.slug}`} className="hover:text-white">{c.name}</Link>
+                <Link to={`/categoria/${c.slug}`} className="flex min-h-9 items-center hover:text-ink">{c.name}</Link>
               </li>
             ))}
           </ul>
         </div>
         <div className="space-y-3">
-          <h3 className="font-display text-sm tracking-wider text-nebula-400">¿Cómo comprar?</h3>
-          <ol className="list-inside list-decimal space-y-1 text-sm text-slate-300">
-            <li>Agrega productos al carrito.</li>
-            <li>Envía tu pedido por WhatsApp.</li>
-            <li>Coordinamos pago y entrega contigo.</li>
+          <h2 className="eyebrow">Cómo comprar</h2>
+          <ol className="space-y-1.5 text-sm text-ink-soft">
+            <li><span className="mr-2 font-mono text-star-500">01</span>Agrega productos al carrito.</li>
+            <li><span className="mr-2 font-mono text-star-500">02</span>Envía el pedido por WhatsApp.</li>
+            <li><span className="mr-2 font-mono text-star-500">03</span>Acordamos pago y entrega contigo.</li>
           </ol>
           {settings.whatsapp_number && (
             <a
@@ -42,7 +44,7 @@ export function Footer() {
           )}
         </div>
       </div>
-      <p className="border-t border-white/5 py-4 text-center text-xs text-slate-500">
+      <p className="border-t border-space-700/50 px-4 py-5 text-center font-mono text-xs text-ink-mute">
         © {new Date().getFullYear()} PideYa.shop · Precios en pesos colombianos (COP)
       </p>
     </footer>

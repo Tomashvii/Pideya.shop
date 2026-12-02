@@ -1,16 +1,16 @@
 /** Imagen del producto o, si no tiene, un planeta generado a partir del nombre. */
-export function ProductImage({ src, alt, className = '' }: { src?: string | null; alt: string; className?: string }) {
-  if (src) return <img src={src} alt={alt} loading="lazy" className={`h-full w-full object-cover ${className}`} />
+export function ProductImage({ src, alt, className = '', eager = false }: { src?: string | null; alt: string; className?: string; eager?: boolean }) {
+  if (src)
+    return <img src={src} alt={alt} loading={eager ? 'eager' : 'lazy'} decoding="async" className={`h-full w-full object-cover ${className}`} />
   return <PlanetPlaceholder seed={alt} className={className} />
 }
 
 const palettes = [
-  ['#f0abfc', '#a855f7', '#1e1b4b'],
-  ['#a5f3fc', '#0891b2', '#0c1a3a'],
-  ['#fde68a', '#f97316', '#3b0a2a'],
-  ['#bbf7d0', '#10b981', '#022c22'],
-  ['#fecdd3', '#e11d48', '#2a0a1a'],
-  ['#c7d2fe', '#6366f1', '#111036'],
+  ['#ffe2b0', '#c98a2e', '#1a1206'],
+  ['#dfe9ff', '#5b7fb0', '#0b1424'],
+  ['#f3f4f6', '#7b8496', '#111726'],
+  ['#ffd2b8', '#b5603a', '#1c0f0a'],
+  ['#c9f0e4', '#3f8f7c', '#08201b'],
 ]
 
 function PlanetPlaceholder({ seed, className }: { seed: string; className: string }) {
@@ -20,11 +20,11 @@ function PlanetPlaceholder({ seed, className }: { seed: string; className: strin
   const id = `pl-${hash}`
   return (
     <div
-      className={`flex h-full w-full items-center justify-center bg-gradient-to-br from-space-800 to-space-950 ${className}`}
+      className={`flex h-full w-full items-center justify-center bg-space-800 ${className}`}
       role="img"
       aria-label={seed}
     >
-      <svg viewBox="0 0 100 100" className="h-3/5 w-3/5 animate-float" aria-hidden>
+      <svg viewBox="0 0 100 100" className="h-1/2 w-1/2 opacity-90" aria-hidden>
         <defs>
           <radialGradient id={id} cx="35%" cy="30%" r="75%">
             <stop offset="0" stopColor={light} />
@@ -38,7 +38,7 @@ function PlanetPlaceholder({ seed, className }: { seed: string; className: strin
         )}
         <circle cx="15" cy="18" r="1.2" fill="#fff" />
         <circle cx="85" cy="80" r="1" fill="#fff" />
-        <circle cx="80" cy="15" r="1.5" fill="#fde68a" />
+        <circle cx="80" cy="15" r="1.5" fill="#ffb23f" />
       </svg>
     </div>
   )

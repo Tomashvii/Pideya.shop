@@ -24,3 +24,9 @@ dist-ssr
 *.sw?
 
 .env
+
+# Herramientas locales
+.playwright-mcp/
+.claude/settings.local.json
+.impeccable/
+.taste-skill/

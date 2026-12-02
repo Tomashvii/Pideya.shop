@@ -44,15 +44,15 @@ export function MediaUploader({ kind, value, onChange, max = kind === 'images' ?
     <div>
       <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 md:grid-cols-4">
         {value.map((url, i) => (
-          <div key={url} className="group relative aspect-square overflow-hidden rounded-xl border border-white/10 bg-space-800">
+          <div key={url} className="group relative aspect-square overflow-hidden rounded-xl border border-space-700 bg-space-800">
             {isImg
               ? <img src={url} alt="" className="h-full w-full object-cover" />
               : <video src={url} className="h-full w-full object-cover" muted playsInline controls preload="metadata" />}
-            {isImg && i === 0 && <span className="badge absolute left-2 top-2 bg-star-300 text-space-950">Portada</span>}
+            {isImg && i === 0 && <span className="badge absolute left-2 top-2 bg-star-400 text-space-950">Portada</span>}
             <div className="absolute inset-x-0 bottom-0 flex justify-between gap-1 bg-gradient-to-t from-black/80 p-2 opacity-100 transition sm:opacity-0 sm:group-hover:opacity-100">
               <div className="flex gap-1">
-                <button type="button" aria-label="Mover a la izquierda" className="rounded bg-white/15 px-2 text-xs" onClick={() => move(i, -1)}>◀</button>
-                <button type="button" aria-label="Mover a la derecha" className="rounded bg-white/15 px-2 text-xs" onClick={() => move(i, 1)}>▶</button>
+                <button type="button" aria-label="Mover a la izquierda" className="rounded bg-space-700 px-2 text-xs" onClick={() => move(i, -1)}>◀</button>
+                <button type="button" aria-label="Mover a la derecha" className="rounded bg-space-700 px-2 text-xs" onClick={() => move(i, 1)}>▶</button>
               </div>
               <button type="button" className="rounded bg-rose-500/80 px-2 text-xs" onClick={() => onChange(value.filter(u => u !== url))}>Quitar</button>
             </div>
@@ -61,9 +61,9 @@ export function MediaUploader({ kind, value, onChange, max = kind === 'images' ?
         {value.length < max && (
           <button type="button" onClick={() => input.current?.click()} disabled={busy > 0}
             onDragOver={e => e.preventDefault()} onDrop={e => { e.preventDefault(); handleFiles(e.dataTransfer.files) }}
-            className="flex aspect-square flex-col items-center justify-center gap-1 rounded-xl border-2 border-dashed border-nebula-400/40 text-sm text-slate-400 transition hover:border-nebula-400 hover:text-white">
+            className="flex aspect-square flex-col items-center justify-center gap-1 rounded-xl border-2 border-dashed border-star-400/40 text-sm text-ink-mute transition hover:border-star-400 hover:text-ink">
             {busy > 0 ? <><span className="animate-spin text-2xl">✦</span>Subiendo {busy}…</>
-              : <><span className="text-2xl">{isImg ? '📷' : '🎬'}</span>{isImg ? 'Añadir fotos' : 'Añadir video'}<span className="text-xs text-slate-500">máx. {limitMb} MB</span></>}
+              : <><span className="text-2xl">{isImg ? '📷' : '🎬'}</span>{isImg ? 'Añadir fotos' : 'Añadir video'}<span className="text-xs text-ink-mute">máx. {limitMb} MB</span></>}
           </button>
         )}
       </div>

@@ -3,17 +3,16 @@ import type { Category } from '../lib/types'
 
 export function CategoryChips({ categories, active }: { categories: Category[]; active?: string | null }) {
   const chip = (isActive: boolean) =>
-    `shrink-0 whitespace-nowrap rounded-full border px-4 py-2 text-sm transition ${
-      isActive
-        ? 'border-transparent bg-gradient-to-r from-nebula-500 to-cosmic-400 font-semibold text-white'
-        : 'border-white/15 text-slate-300 hover:border-nebula-400/60 hover:text-white'
+    `flex min-h-11 shrink-0 items-center gap-2 whitespace-nowrap rounded-xl border px-4 text-sm transition-colors ${
+      isActive ? 'border-ink bg-ink font-medium text-space-950' : 'border-space-600 text-ink-soft hover:border-ink-mute hover:text-ink'
     }`
   return (
-    <nav aria-label="Categorías" className="scrollbar-none -mx-4 flex gap-2 overflow-x-auto px-4 pb-1">
-      <Link to="/catalogo" className={chip(!active)}>✨ Todo</Link>
+    <nav aria-label="Categorías" className="scrollbar-none -mx-4 flex gap-2 overflow-x-auto px-4 sm:-mx-6 sm:px-6">
+      <Link to="/catalogo" className={chip(!active)} aria-current={!active ? 'page' : undefined}>Todo</Link>
       {categories.map((c) => (
-        <Link key={c.id} to={`/categoria/${c.slug}`} className={chip(active === c.slug)}>
-          {c.icon ? `${c.icon} ` : ''}{c.name}
+        <Link key={c.id} to={`/categoria/${c.slug}`} className={chip(active === c.slug)} aria-current={active === c.slug ? 'page' : undefined}>
+          {c.icon && <span aria-hidden>{c.icon}</span>}
+          {c.name}
         </Link>
       ))}
     </nav>

@@ -6,6 +6,7 @@ import { formatCOP } from '../lib/format'
 import type { CartItem } from '../lib/types'
 import { buildOrderMessage, whatsappUrl, type CustomerInfo } from '../lib/whatsapp'
 import { CloseIcon, MinusIcon, PlusIcon, TrashIcon, WhatsAppIcon } from './Icons'
+import { LogoMark } from './Logo'
 import { ProductImage } from './ProductMedia'
 
 const CUSTOMER_KEY = 'pideya.customer.v1'
@@ -75,26 +76,26 @@ export function CartDrawer() {
     <div className={`fixed inset-0 z-50 ${cart.isOpen ? '' : 'pointer-events-none'}`} aria-hidden={!cart.isOpen}>
       <div
         onClick={cart.close}
-        className={`absolute inset-0 bg-black/60 backdrop-blur-sm transition-opacity ${cart.isOpen ? 'opacity-100' : 'opacity-0'}`}
+        className={`absolute inset-0 bg-black/60 transition-opacity duration-200 ${cart.isOpen ? 'opacity-100' : 'opacity-0'}`}
       />
       <aside
         role="dialog"
         aria-modal="true"
         aria-label="Carrito de compras"
-        className={`absolute right-0 top-0 flex h-full w-full max-w-md flex-col border-l border-white/10 bg-space-900/95 shadow-2xl shadow-nebula-500/20 backdrop-blur-xl transition-transform duration-300 ${cart.isOpen ? 'translate-x-0' : 'translate-x-full'}`}
+        className={`absolute right-0 top-0 flex h-full w-full max-w-md flex-col border-l border-space-700 bg-space-900 shadow-2xl shadow-black/50 transition-transform duration-300 ease-[var(--ease-out-expo)] ${cart.isOpen ? 'translate-x-0' : 'translate-x-full'}`}
       >
-        <div className="flex items-center justify-between border-b border-white/10 px-5 py-4">
-          <h2 className="font-display text-lg font-bold">Tu carrito</h2>
-          <button type="button" onClick={cart.close} className="rounded-full p-2 hover:bg-white/10" aria-label="Cerrar carrito">
+        <div className="flex items-center justify-between border-b border-space-700 px-5 py-3">
+          <h2 className="font-display text-xl font-semibold">Tu carrito{cart.count > 0 && <span className="ml-2 font-mono text-sm font-normal text-ink-mute">{cart.count}</span>}</h2>
+          <button type="button" onClick={cart.close} className="flex h-11 w-11 items-center justify-center rounded-xl hover:bg-white/5" aria-label="Cerrar carrito">
             <CloseIcon />
           </button>
         </div>
 
         {sent ? (
           <div className="flex flex-1 flex-col items-center justify-center gap-4 px-6 text-center">
-            <div className="text-5xl">🚀</div>
-            <h3 className="font-display text-xl font-bold">¡Pedido en órbita!</h3>
-            <p className="text-slate-300">
+            <span className="flex h-14 w-14 items-center justify-center rounded-2xl bg-whatsapp/15 text-whatsapp"><WhatsAppIcon width={28} height={28} /></span>
+            <h3 className="font-display text-2xl font-semibold">Tu pedido está listo en WhatsApp</h3>
+            <p className="text-ink-soft">
               Abrimos WhatsApp con tu pedido. Solo tienes que presionar <b>Enviar</b> y te responderemos para coordinar el pago y la entrega.
             </p>
             <div className="flex flex-wrap justify-center gap-3">
@@ -106,36 +107,37 @@ export function CartDrawer() {
           </div>
         ) : cart.items.length === 0 ? (
           <div className="flex flex-1 flex-col items-center justify-center gap-4 px-6 text-center">
-            <div className="text-5xl animate-float">🪐</div>
-            <p className="text-slate-300">Tu carrito está flotando vacío en el espacio.</p>
-            <Link to="/catalogo" onClick={cart.close} className="btn-primary">Explorar productos</Link>
+            <LogoMark className="h-14 w-14 opacity-70" />
+            <h3 className="font-display text-xl font-semibold">Tu carrito está vacío</h3>
+            <p className="text-ink-mute">Agrega productos y envía tu pedido por WhatsApp en un minuto.</p>
+            <Link to="/catalogo" onClick={cart.close} className="btn-primary">Ver el catálogo</Link>
           </div>
         ) : (
           <form onSubmit={checkout} className="flex min-h-0 flex-1 flex-col">
             <div className="flex-1 space-y-4 overflow-y-auto px-5 py-4">
               <ul className="space-y-3">
                 {items.map((item) => (
-                  <li key={item.productId} className="flex gap-3 rounded-xl border border-white/10 bg-space-950/50 p-2.5">
+                  <li key={item.productId} className="flex gap-3 rounded-xl border border-space-700 bg-space-950 p-2.5">
                     <Link to={`/producto/${item.slug}`} onClick={cart.close} className="h-16 w-16 shrink-0 overflow-hidden rounded-lg">
                       <ProductImage src={item.image} alt={item.name} />
                     </Link>
                     <div className="flex min-w-0 flex-1 flex-col">
                       <span className="truncate text-sm font-medium">{item.name}</span>
-                      <span className="text-sm text-slate-400">{formatCOP(item.unitPrice)}</span>
+                      <span className="font-mono text-xs text-ink-mute">{formatCOP(item.unitPrice)} c/u</span>
                       <div className="mt-auto flex items-center justify-between">
-                        <div className="flex items-center rounded-full border border-white/15">
-                          <button type="button" className="p-1.5 hover:text-nebula-400" onClick={() => cart.setQuantity(item.productId, item.quantity - 1)} aria-label="Quitar uno">
+                        <div className="flex items-center rounded-lg border border-space-600">
+                          <button type="button" className="flex h-9 w-9 items-center justify-center text-ink-soft hover:text-ink" onClick={() => cart.setQuantity(item.productId, item.quantity - 1)} aria-label="Quitar uno">
                             <MinusIcon width={14} height={14} />
                           </button>
-                          <span className="w-7 text-center text-sm">{item.quantity}</span>
-                          <button type="button" className="p-1.5 hover:text-nebula-400" onClick={() => cart.setQuantity(item.productId, item.quantity + 1)} aria-label="Agregar uno">
+                          <span className="w-6 text-center font-mono text-sm">{item.quantity}</span>
+                          <button type="button" className="flex h-9 w-9 items-center justify-center text-ink-soft hover:text-ink" onClick={() => cart.setQuantity(item.productId, item.quantity + 1)} aria-label="Agregar uno">
                             <PlusIcon width={14} height={14} />
                           </button>
                         </div>
-                        <span className="text-sm font-semibold">{formatCOP(item.unitPrice * item.quantity)}</span>
+                        <span className="font-mono text-sm">{formatCOP(item.unitPrice * item.quantity)}</span>
                       </div>
                     </div>
-                    <button type="button" className="self-start p-1 text-slate-500 hover:text-rose-400" onClick={() => cart.remove(item.productId)} aria-label={`Eliminar ${item.name}`}>
+                    <button type="button" className="flex h-9 w-9 items-center justify-center self-start rounded-lg text-ink-mute hover:text-rose-400" onClick={() => cart.remove(item.productId)} aria-label={`Eliminar ${item.name}`}>
                       <TrashIcon width={16} height={16} />
                     </button>
                   </li>
@@ -143,7 +145,7 @@ export function CartDrawer() {
               </ul>
 
               {unavailable.length > 0 && (
-                <div className="rounded-xl border border-amber-400/30 bg-amber-400/10 p-3 text-sm text-amber-200">
+                <div className="rounded-xl border border-star-500/30 bg-star-500/10 p-3 text-sm text-star-400">
                   Ya no están disponibles y no se incluirán: {unavailable.map((i) => i.name).join(', ')}.{' '}
                   <button type="button" className="underline" onClick={() => unavailable.forEach((i) => cart.remove(i.productId))}>
                     Quitar
@@ -151,23 +153,23 @@ export function CartDrawer() {
                 </div>
               )}
 
-              <fieldset className="space-y-2.5 rounded-xl border border-white/10 p-4">
-                <legend className="px-1 text-sm font-medium text-nebula-400">Tus datos para el pedido</legend>
-                <input className="input" placeholder="Nombre *" required value={customer.name} onChange={update('name')} autoComplete="name" />
+              <fieldset className="space-y-2.5">
+                <legend className="eyebrow mb-2.5">¿A dónde lo enviamos?</legend>
+                <input className="input" placeholder="Tu nombre *" required value={customer.name} onChange={update('name')} autoComplete="name" />
                 <input className="input" placeholder="Ciudad" value={customer.city} onChange={update('city')} autoComplete="address-level2" />
                 <input className="input" placeholder="Dirección de entrega" value={customer.address} onChange={update('address')} autoComplete="street-address" />
                 <textarea className="input min-h-16 resize-y" placeholder="Notas (talla, color, horario...)" value={customer.notes} onChange={update('notes')} />
               </fieldset>
             </div>
 
-            <div className="space-y-3 border-t border-white/10 px-5 py-4">
+            <div className="space-y-3 border-t border-space-700 px-5 pb-[max(1rem,env(safe-area-inset-bottom))] pt-4">
               <div className="flex items-center justify-between">
-                <span className="text-slate-300">Total</span>
-                <span className="text-2xl font-bold">{formatCOP(total)}</span>
+                <span className="text-ink-soft">Total</span>
+                <span className="font-mono text-2xl">{formatCOP(total)}</span>
               </div>
-              <p className="text-xs text-slate-400">El pago y el envío se coordinan directamente por WhatsApp.</p>
+              <p className="text-xs text-ink-mute">Aún no pagas nada. Acordamos pago y entrega contigo por WhatsApp.</p>
               <button type="submit" className="btn-whatsapp w-full" disabled={!items.length || !settings.whatsapp_number}>
-                <WhatsAppIcon /> Pedir por WhatsApp
+                <WhatsAppIcon /> Enviar pedido por WhatsApp
               </button>
             </div>
           </form>

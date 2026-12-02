@@ -61,7 +61,7 @@ export function Products() {
       <div className="flex flex-wrap items-end justify-between gap-4">
         <div>
           <h1 className="font-display text-2xl font-bold">Productos</h1>
-          <p className="text-sm text-slate-400">
+          <p className="text-sm text-ink-mute">
             {counts.active} activos · {counts.discontinued} descontinuados · {counts.promo} en promoción
           </p>
         </div>
@@ -80,18 +80,18 @@ export function Products() {
           <option value="discontinued">Descontinuados</option>
           <option value="all">Todos</option>
         </select>
-        <label className="flex items-center gap-2 text-sm text-slate-300">
-          <input type="checkbox" className="accent-fuchsia-500" checked={onlyPromo} onChange={e => setOnlyPromo(e.target.checked)} />
+        <label className="flex items-center gap-2 text-sm text-ink-soft">
+          <input type="checkbox" className="accent-star-500" checked={onlyPromo} onChange={e => setOnlyPromo(e.target.checked)} />
           Solo promos
         </label>
       </div>
 
       {loading ? (
-        <p className="py-16 text-center text-slate-400"><span className="animate-pulse">Escaneando la galaxia…</span></p>
+        <p className="py-16 text-center text-ink-mute"><span className="animate-pulse">Escaneando la galaxia…</span></p>
       ) : filtered.length === 0 ? (
         <div className="glass py-16 text-center">
           <p className="text-4xl">🌠</p>
-          <p className="mt-2 text-slate-300">{products.length ? 'Ningún producto coincide con los filtros.' : 'Aún no hay productos.'}</p>
+          <p className="mt-2 text-ink-soft">{products.length ? 'Ningún producto coincide con los filtros.' : 'Aún no hay productos.'}</p>
           {!products.length && <Link to="/productos/nuevo" className="btn-primary mt-4">Crear el primero</Link>}
         </div>
       ) : (
@@ -99,25 +99,25 @@ export function Products() {
           {filtered.map(p => {
             const promo = promoActive(p)
             return (
-              <li key={p.id} className={`glass flex flex-col overflow-hidden transition hover:border-nebula-400/50 ${p.status === 'discontinued' ? 'opacity-60' : ''}`}>
+              <li key={p.id} className={`glass flex flex-col overflow-hidden transition hover:border-star-400/50 ${p.status === 'discontinued' ? 'opacity-60' : ''}`}>
                 <Link to={`/productos/${p.id}`} className="relative block aspect-[4/3] bg-space-800">
                   {p.images[0]
                     ? <img src={p.images[0]} alt="" loading="lazy" className="h-full w-full object-cover" />
-                    : <div className="flex h-full items-center justify-center text-4xl">🪐</div>}
+                    : <div className="flex h-full items-center justify-center"><img src="/favicon.svg" alt="" className="h-10 w-10 opacity-40" /></div>}
                   <div className="absolute left-2 top-2 flex flex-wrap gap-1">
-                    {p.featured && <span className="badge bg-star-300 text-space-950">★ Destacado</span>}
-                    {promo && <span className="badge bg-fuchsia-500 text-white">{p.promo_label || `-${discountPct(p)}%`}</span>}
+                    {p.featured && <span className="badge bg-star-400 text-space-950">★ Destacado</span>}
+                    {promo && <span className="badge bg-star-500 text-star-950">{p.promo_label || `-${discountPct(p)}%`}</span>}
                     {p.videos.length > 0 && <span className="badge bg-black/60">🎬 {p.videos.length}</span>}
                   </div>
-                  {p.status === 'discontinued' && <span className="badge absolute right-2 top-2 bg-slate-700 text-slate-200">Descontinuado</span>}
+                  {p.status === 'discontinued' && <span className="badge absolute right-2 top-2 bg-space-700 text-ink-soft">Descontinuado</span>}
                 </Link>
                 <div className="flex flex-1 flex-col gap-1 p-4">
-                  <p className="text-xs text-slate-400">{p.category_id ? catName[p.category_id] ?? '—' : 'Sin categoría'}</p>
-                  <Link to={`/productos/${p.id}`} className="font-semibold leading-snug hover:text-nebula-400">{p.name}</Link>
+                  <p className="text-xs text-ink-mute">{p.category_id ? catName[p.category_id] ?? '—' : 'Sin categoría'}</p>
+                  <Link to={`/productos/${p.id}`} className="font-semibold leading-snug hover:text-star-400">{p.name}</Link>
                   <div className="mt-auto flex items-baseline gap-2 pt-2">
-                    <span className="text-lg font-bold text-cosmic-400">{formatCOP(promo ? p.promo_price! : p.price)}</span>
-                    {promo && <span className="text-sm text-slate-500 line-through">{formatCOP(p.price)}</span>}
-                    {p.stock != null && <span className="ml-auto text-xs text-slate-400">Stock: {p.stock}</span>}
+                    <span className="text-lg font-bold text-ice-300">{formatCOP(promo ? p.promo_price! : p.price)}</span>
+                    {promo && <span className="text-sm text-ink-mute line-through">{formatCOP(p.price)}</span>}
+                    {p.stock != null && <span className="ml-auto text-xs text-ink-mute">Stock: {p.stock}</span>}
                   </div>
                   <div className="mt-3 flex gap-2">
                     <Link to={`/productos/${p.id}`} className="btn-ghost flex-1 !py-1.5">Editar</Link>

@@ -11,7 +11,7 @@ export interface CustomerInfo {
 export function buildOrderMessage(items: CartItem[], customer: CustomerInfo, storeName: string) {
   const total = items.reduce((sum, i) => sum + i.unitPrice * i.quantity, 0)
   const lines = [
-    `¡Hola ${storeName}! 🚀 Quiero hacer este pedido:`,
+    `¡Hola ${storeName}! Quiero hacer este pedido:`,
     '',
     ...items.map(
       (i) =>
