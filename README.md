@@ -1,2 +1,44 @@
-# Pideya.shop
-tienda ecomerce en linea 
+# PideYa.shop 🪐
+
+Tienda online con temática de galaxia. Sin pasarela de pago: el cliente arma su carrito y el pedido se envía por **WhatsApp** con productos, cantidades, precios y total en COP.
+
+Stack: React + TypeScript + Vite + Tailwind CSS v4 + Supabase.
+
+## Funciones de la tienda
+
+- Inicio con promociones, destacados y recién llegados.
+- Categorías, buscador (ignora tildes y mayúsculas), filtro "solo promociones" y orden por precio o nombre.
+- Página de producto con galería de fotos y videos cortos, precio con descuento, etiqueta de promo, fecha de fin de promo y stock bajo.
+- Carrito persistente (se guarda en el navegador) con datos del cliente: nombre, ciudad, dirección y notas.
+- Botón "Pedir por WhatsApp" que abre `wa.me` con el mensaje prellenado.
+- Los precios del carrito se recalculan con el catálogo actual y se excluyen productos descontinuados o agotados.
+- **Modo demo**: sin credenciales de Supabase, la tienda muestra productos de ejemplo.
+
+El panel de administración vive en `admin/` (app aparte) y el esquema SQL en `supabase/migrations/`.
+
+## Desarrollo
+
+```bash
+npm install
+cp .env.example .env   # completa VITE_SUPABASE_URL y VITE_SUPABASE_ANON_KEY
+npm run dev
+```
+
+`npm run build` genera `dist/` listo para Vercel, Netlify o cualquier hosting estático (incluye `vercel.json` y `public/_redirects` para las rutas del SPA).
+
+## Datos que lee la tienda (Supabase)
+
+| Origen | Uso |
+| --- | --- |
+| `categories` | Lista de categorías (`name`, `slug`, `icon` emoji, `sort_order`). |
+| `products_public` (vista) | Productos activos con `promo_active` y `final_price` calculados. Columnas: `images text[]`, `videos text[]`, `price`, `promo_price`, `promo_label`, `promo_ends_at`, `featured`, `stock`. |
+| `settings` | `whatsapp_number` (formato 57XXXXXXXXXX, sin +) y `store_name`. |
+
+Si `settings.whatsapp_number` está vacío, se usa `VITE_WHATSAPP_NUMBER` (por defecto el placeholder `573000000000`).
+
+## Rutas
+
+- `/` inicio
+- `/catalogo?q=texto&promo=1&orden=precio-asc` catálogo y búsqueda
+- `/categoria/:slug` productos de una categoría
+- `/producto/:slug` detalle de producto

@@ -1,0 +1,110 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Outfit", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Orbitron", "Outfit", ui-sans-serif, sans-serif;
+
+  --color-space-950: #05030f;
+  --color-space-900: #0b0820;
+  --color-space-800: #140f33;
+  --color-space-700: #1f1850;
+  --color-nebula-500: #a855f7;
+  --color-nebula-400: #c084fc;
+  --color-cosmic-400: #22d3ee;
+  --color-star-300: #fde68a;
+  --color-whatsapp: #25d366;
+
+  --animate-float: float 6s ease-in-out infinite;
+  --animate-twinkle: twinkle 4s ease-in-out infinite;
+  --animate-fade-up: fade-up .5s ease-out both;
+
+  @keyframes float {
+    0%, 100% { transform: translateY(0) }
+    50% { transform: translateY(-10px) }
+  }
+  @keyframes twinkle {
+    0%, 100% { opacity: .9 }
+    50% { opacity: .35 }
+  }
+  @keyframes fade-up {
+    from { opacity: 0; transform: translateY(12px) }
+    to { opacity: 1; transform: none }
+  }
+}
+
+@layer base {
+  html { color-scheme: dark; }
+  body {
+    @apply bg-space-950 font-sans text-slate-100 antialiased;
+    min-height: 100dvh;
+  }
+  ::selection { background: rgb(168 85 247 / .5); }
+}
+
+@layer components {
+  .glass {
+    @apply rounded-2xl border border-white/10 bg-space-900/60 backdrop-blur-md;
+  }
+  .btn-primary {
+    @apply inline-flex items-center justify-center gap-2 rounded-full bg-gradient-to-r from-nebula-500 to-cosmic-400 px-5 py-2.5 font-semibold text-white shadow-lg shadow-nebula-500/30 transition hover:brightness-110 active:scale-[.98] disabled:cursor-not-allowed disabled:opacity-50;
+  }
+  .btn-ghost {
+    @apply inline-flex items-center justify-center gap-2 rounded-full border border-white/15 px-4 py-2 text-sm font-medium text-slate-200 transition hover:border-nebula-400/60 hover:bg-white/5;
+  }
+  .btn-whatsapp {
+    @apply inline-flex items-center justify-center gap-2 rounded-full bg-whatsapp px-5 py-3 font-semibold text-space-950 shadow-lg shadow-whatsapp/30 transition hover:brightness-110 active:scale-[.98] disabled:cursor-not-allowed disabled:opacity-50;
+  }
+  .input {
+    @apply w-full rounded-xl border border-white/10 bg-space-950/70 px-4 py-2.5 text-slate-100 placeholder:text-slate-500 outline-none transition focus:border-nebula-400 focus:ring-2 focus:ring-nebula-500/30;
+  }
+  .text-gradient {
+    @apply bg-gradient-to-r from-nebula-400 via-fuchsia-300 to-cosmic-400 bg-clip-text text-transparent;
+  }
+}
+
+/* Fondo de estrellas: tres capas de puntos generadas con gradientes */
+.starfield {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background:
+    radial-gradient(ellipse 60% 50% at 15% 10%, rgb(124 58 237 / .28), transparent 70%),
+    radial-gradient(ellipse 50% 40% at 85% 30%, rgb(34 211 238 / .14), transparent 70%),
+    radial-gradient(ellipse 70% 50% at 50% 100%, rgb(217 70 239 / .16), transparent 70%),
+    var(--color-space-950);
+}
+.starfield::before,
+.starfield::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-repeat: repeat;
+}
+.starfield::before {
+  background-image:
+    radial-gradient(1px 1px at 20px 30px, #fff, transparent),
+    radial-gradient(1px 1px at 120px 80px, #fff, transparent),
+    radial-gradient(1.5px 1.5px at 200px 160px, #e9d5ff, transparent),
+    radial-gradient(1px 1px at 60px 200px, #fff, transparent),
+    radial-gradient(1px 1px at 260px 20px, #a5f3fc, transparent),
+    radial-gradient(1px 1px at 170px 240px, #fff, transparent);
+  background-size: 300px 280px;
+  opacity: .7;
+}
+.starfield::after {
+  background-image:
+    radial-gradient(2px 2px at 80px 120px, #fff, transparent),
+    radial-gradient(1.5px 1.5px at 300px 60px, #fde68a, transparent),
+    radial-gradient(2px 2px at 420px 300px, #f0abfc, transparent),
+    radial-gradient(1.5px 1.5px at 180px 380px, #fff, transparent);
+  background-size: 500px 460px;
+  animation: twinkle 5s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+}
+
+.scrollbar-none { scrollbar-width: none; }
+.scrollbar-none::-webkit-scrollbar { display: none; }
