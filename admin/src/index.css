@@ -1,0 +1,46 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Orbitron", system-ui, sans-serif;
+  --font-sans: "Inter", system-ui, sans-serif;
+  --color-space-950: #05030f;
+  --color-space-900: #0b0820;
+  --color-space-800: #151035;
+  --color-space-700: #221a4d;
+  --color-nebula-500: #a855f7;
+  --color-nebula-400: #c084fc;
+  --color-cosmic-400: #22d3ee;
+  --color-star-300: #fde68a;
+}
+
+html, body, #root { min-height: 100%; }
+body {
+  @apply bg-space-950 text-slate-100 font-sans antialiased;
+  background-image:
+    radial-gradient(ellipse 60% 45% at 85% 0%, rgb(168 85 247 / 0.22), transparent 70%),
+    radial-gradient(ellipse 50% 40% at 0% 100%, rgb(34 211 238 / 0.14), transparent 70%),
+    radial-gradient(ellipse 40% 30% at 40% 60%, rgb(236 72 153 / 0.08), transparent 70%);
+  background-attachment: fixed;
+}
+
+@utility glass { @apply bg-space-900/70 backdrop-blur-md border border-white/10 rounded-2xl; }
+@utility input {
+    @apply w-full rounded-xl bg-space-800/80 border border-white/10 px-3 py-2 text-sm text-slate-100
+      placeholder:text-slate-500 outline-none focus:border-nebula-400 focus:ring-2 focus:ring-nebula-500/30 transition;
+  }
+@utility label { @apply block text-xs font-medium uppercase tracking-wider text-slate-400 mb-1; }
+@utility btn {
+    @apply inline-flex items-center justify-center gap-2 rounded-xl px-4 py-2 text-sm font-semibold transition
+      disabled:opacity-50 disabled:cursor-not-allowed cursor-pointer;
+  }
+@utility btn-primary {
+    @apply btn text-white bg-gradient-to-r from-nebula-500 to-fuchsia-500 hover:brightness-110
+      shadow-lg shadow-nebula-500/30;
+  }
+@utility btn-ghost { @apply btn border border-white/15 text-slate-200 hover:bg-white/5; }
+@utility btn-danger { @apply btn border border-rose-400/40 text-rose-300 hover:bg-rose-500/10; }
+@utility badge { @apply inline-flex items-center rounded-full px-2 py-0.5 text-xs font-medium; }
+
+@keyframes twinkle { 0%,100% { opacity: .25 } 50% { opacity: 1 } }
+.star { position: absolute; border-radius: 9999px; background: white; animation: twinkle var(--d) ease-in-out infinite; animation-delay: var(--delay); }
+@media (prefers-reduced-motion: reduce) { .star { animation: none; } }
