@@ -1,5 +1,5 @@
 import { useRef, useState } from 'react'
-import { uploadMedia, MAX_IMAGE_MB, MAX_VIDEO_MB } from '../lib/storage'
+import { uploadMedia, validateMedia, MAX_IMAGE_MB, MAX_VIDEO_MB } from '../lib/storage'
 import { useToast } from './Toast'
 
 interface Props {
@@ -24,7 +24,8 @@ export function MediaUploader({ kind, value, onChange, max = kind === 'images' ?
     const ok: string[] = []
     setBusy(list.length)
     for (const f of list) {
-      if (f.size > limitMb * 1024 * 1024) { toast(`${f.name} pesa más de ${limitMb} MB`, 'error'); setBusy(b => b - 1); continue }
+      const problem = await validateMedia(f, kind)
+      if (problem) { toast(problem, 'error'); setBusy(b => b - 1); continue }
       try { ok.push(await uploadMedia(f, kind)) }
       catch (e) { toast(`No se pudo subir ${f.name}: ${(e as Error).message}`, 'error') }
       setBusy(b => b - 1)
