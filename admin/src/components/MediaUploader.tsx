@@ -48,13 +48,13 @@ export function MediaUploader({ kind, value, onChange, max = kind === 'images' ?
             {isImg
               ? <img src={url} alt="" className="h-full w-full object-cover" />
               : <video src={url} className="h-full w-full object-cover" muted playsInline controls preload="metadata" />}
-            {isImg && i === 0 && <span className="badge absolute left-2 top-2 bg-star-400 text-space-950">Portada</span>}
+            {isImg && i === 0 && <span className="badge absolute left-2 top-2 bg-star-400 text-star-950">Portada</span>}
             <div className="absolute inset-x-0 bottom-0 flex justify-between gap-1 bg-gradient-to-t from-black/80 p-2 opacity-100 transition sm:opacity-0 sm:group-hover:opacity-100">
               <div className="flex gap-1">
-                <button type="button" aria-label="Mover a la izquierda" className="rounded bg-space-700 px-2 text-xs" onClick={() => move(i, -1)}>◀</button>
-                <button type="button" aria-label="Mover a la derecha" className="rounded bg-space-700 px-2 text-xs" onClick={() => move(i, 1)}>▶</button>
+                <button type="button" aria-label="Mover a la izquierda" className="rounded bg-black/60 px-2 text-xs text-white" onClick={() => move(i, -1)}>◀</button>
+                <button type="button" aria-label="Mover a la derecha" className="rounded bg-black/60 px-2 text-xs text-white" onClick={() => move(i, 1)}>▶</button>
               </div>
-              <button type="button" className="rounded bg-rose-500/80 px-2 text-xs" onClick={() => onChange(value.filter(u => u !== url))}>Quitar</button>
+              <button type="button" className="rounded bg-rose-600 px-2 text-xs text-white" onClick={() => onChange(value.filter(u => u !== url))}>Quitar</button>
             </div>
           </div>
         ))}

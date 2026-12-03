@@ -106,10 +106,10 @@ export function ProductForm() {
 
   return (
     <form onSubmit={submit} className="space-y-6">
-      <div className="flex flex-wrap items-center justify-between gap-3">
-        <div>
+      <div className="flex flex-wrap items-end justify-between gap-3">
+        <div className="space-y-1">
           <Link to="/productos" className="text-sm text-ink-mute hover:text-ink">← Productos</Link>
-          <h1 className="font-display text-2xl font-bold">{isNew ? 'Nuevo producto' : 'Editar producto'}</h1>
+          <h1 className="type-page">{isNew ? 'Nuevo producto' : 'Editar producto'}</h1>
         </div>
         <div className="flex gap-2">
           <Link to="/productos" className="btn-ghost">Cancelar</Link>
@@ -140,12 +140,12 @@ export function ProductForm() {
           </section>
 
           <section className="glass space-y-3 p-5">
-            <h2 className="font-semibold">📷 Fotos <span className="text-xs font-normal text-ink-mute">— la primera es la portada</span></h2>
+            <h2 className="type-card">📷 Fotos <span className="mt-0.5 block font-sans text-xs font-normal tracking-normal text-ink-mute sm:ml-1 sm:inline">— la primera es la portada</span></h2>
             <MediaUploader kind="images" value={form.images} onChange={v => set('images', v)} />
           </section>
 
           <section className="glass space-y-3 p-5">
-            <h2 className="font-semibold">🎬 Videos cortos <span className="text-xs font-normal text-ink-mute">— MP4/WebM, idealmente menos de 30 s</span></h2>
+            <h2 className="type-card">🎬 Videos cortos <span className="mt-0.5 block font-sans text-xs font-normal tracking-normal text-ink-mute sm:ml-1 sm:inline">— MP4/WebM, idealmente menos de 30 s</span></h2>
             <MediaUploader kind="videos" value={form.videos} onChange={v => set('videos', v)} />
           </section>
         </div>
@@ -171,7 +171,7 @@ export function ProductForm() {
                 onChange={e => set('stock', e.target.value === '' ? null : Number(e.target.value))} />
             </div>
             <label className="flex items-center gap-2 text-sm">
-              <input type="checkbox" className="accent-amber-300" checked={form.featured} onChange={e => set('featured', e.target.checked)} />
+              <input type="checkbox" className="accent-star-500" checked={form.featured} onChange={e => set('featured', e.target.checked)} />
               ★ Destacar en la portada
             </label>
             <div>
@@ -179,7 +179,7 @@ export function ProductForm() {
               <div className="grid grid-cols-2 gap-2">
                 {(['active', 'discontinued'] as const).map(s => (
                   <button type="button" key={s} onClick={() => set('status', s)}
-                    className={`btn !py-1.5 border ${form.status === s ? (s === 'active' ? 'border-emerald-400 bg-emerald-500/15 text-emerald-200' : 'border-ink-mute bg-ink-mute/20') : 'border-space-700 text-ink-mute'}`}>
+                    className={`btn !py-1.5 border ${form.status === s ? (s === 'active' ? 'border-ok bg-ok/15 text-ok' : 'border-ink-mute bg-ink-mute/20') : 'border-space-700 text-ink-mute'}`}>
                     {s === 'active' ? 'Activo' : 'Descontinuado'}
                   </button>
                 ))}
@@ -188,7 +188,7 @@ export function ProductForm() {
           </section>
 
           <section className="glass space-y-4 p-5">
-            <h2 className="font-semibold">🏷️ Promoción</h2>
+            <h2 className="type-card">🏷️ Promoción</h2>
             <div className="grid grid-cols-3 gap-1 rounded-xl bg-space-800 p-1 text-xs">
               {([['none', 'Ninguna'], ['percent', '% Desc.'], ['price', 'Precio esp.']] as const).map(([m, l]) => (
                 <button type="button" key={m} onClick={() => {
@@ -224,8 +224,8 @@ export function ProductForm() {
               </div>
               {form.price > 0 && promoPrice != null && (
                 <p className="rounded-xl bg-star-500/10 p-3 text-sm">
-                  Precio en tienda: <b className="text-ice-300">{formatCOP(promoPrice)}</b>{' '}
-                  <span className="text-ink-mute line-through">{formatCOP(form.price)}</span>
+                  Precio en tienda: <b className="font-mono font-medium text-star-ink">{formatCOP(promoPrice)}</b>{' '}
+                  <span className="font-mono text-ink-mute line-through">{formatCOP(form.price)}</span>
                 </p>
               )}
             </>}

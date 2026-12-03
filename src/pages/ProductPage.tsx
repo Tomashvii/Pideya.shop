@@ -25,10 +25,10 @@ export function ProductPage() {
   if (loading)
     return (
       <div className="mx-auto grid max-w-7xl gap-10 px-4 py-10 sm:px-6 md:grid-cols-2">
-        <div className="aspect-square animate-pulse rounded-2xl bg-space-800" />
+        <div className="aspect-square animate-pulse rounded-2xl bg-space-700/50" />
         <div className="space-y-4">
-          <div className="h-9 w-2/3 animate-pulse rounded bg-space-800" />
-          <div className="h-7 w-1/3 animate-pulse rounded bg-space-800" />
+          <div className="h-9 w-2/3 animate-pulse rounded bg-space-700/50" />
+          <div className="h-7 w-1/3 animate-pulse rounded bg-space-700/50" />
         </div>
       </div>
     )
@@ -123,7 +123,7 @@ export function ProductPage() {
             <Link to="/catalogo" className="hover:text-ink">Catálogo</Link>
           )}
           <span aria-hidden>/</span>
-          <span className="truncate text-ink-soft" aria-current="page">{product.name}</span>
+          <span className="min-w-0 max-w-full truncate text-ink-soft" aria-current="page">{product.name}</span>
         </nav>
 
         <div className="grid gap-8 md:grid-cols-2 lg:gap-14">
@@ -171,16 +171,16 @@ export function ProductPage() {
           {/* Información */}
           <div className="space-y-7">
             <div className="space-y-4">
-              <h1 className="font-display text-3xl font-bold leading-tight sm:text-4xl">{product.name}</h1>
+              <h1 className="type-page break-words">{product.name}</h1>
               <Price product={product} size="lg" />
               {onSale && (
-                <p className="text-sm text-star-400">
+                <p className="text-sm font-medium text-star-ink">
                   Ahorras {formatCOP(product.price - product.final_price)}
                   {promoEnds && ` · Precio válido hasta el ${promoEnds.toLocaleDateString('es-CO', { day: 'numeric', month: 'long' })}`}
                 </p>
               )}
               {lowStock && (
-                <p className="inline-flex items-center gap-2 rounded-lg border border-star-500/30 bg-star-500/10 px-3 py-1.5 text-sm text-star-400">
+                <p className="inline-flex items-center gap-2 rounded-lg border border-star-500/30 bg-star-500/10 px-3 py-1.5 text-sm text-star-ink">
                   Solo {product.stock === 1 ? 'queda 1 unidad' : `quedan ${product.stock} unidades`}
                 </p>
               )}
@@ -218,15 +218,15 @@ export function ProductPage() {
                 </a>
               )}
               <ul className="space-y-1.5 border-t border-space-700 pt-4 text-sm text-ink-mute">
-                <li className="flex gap-2"><CheckIcon width={16} height={16} className="mt-0.5 shrink-0 text-star-500" /> Confirmas pago y entrega por WhatsApp antes de pagar.</li>
-                <li className="flex gap-2"><CheckIcon width={16} height={16} className="mt-0.5 shrink-0 text-star-500" /> No necesitas crear una cuenta.</li>
+                <li className="flex gap-2"><CheckIcon width={16} height={16} className="mt-0.5 shrink-0 text-star-ink" /> Confirmas pago y entrega por WhatsApp antes de pagar.</li>
+                <li className="flex gap-2"><CheckIcon width={16} height={16} className="mt-0.5 shrink-0 text-star-ink" /> No necesitas crear una cuenta.</li>
               </ul>
             </div>
 
             {product.description && (
               <div className="space-y-2">
                 <h2 className="eyebrow">Descripción</h2>
-                <div className="whitespace-pre-line leading-relaxed text-ink-soft">{product.description}</div>
+                <div className="max-w-prose whitespace-pre-line leading-relaxed text-ink-soft">{product.description}</div>
               </div>
             )}
 
@@ -241,7 +241,7 @@ export function ProductPage() {
 
       {related.length > 0 && (
         <section className="space-y-6" aria-labelledby="related-title">
-          <h2 id="related-title" className="font-display text-2xl font-semibold">También te puede gustar</h2>
+          <h2 id="related-title" className="type-section">También te puede gustar</h2>
           <ProductGrid products={related} />
         </section>
       )}
@@ -252,7 +252,7 @@ export function ProductPage() {
           <div className="flex items-center gap-3">
             <div className="min-w-0 flex-1">
               <p className="truncate text-xs text-ink-mute">{product.name}</p>
-              <p className={`font-mono text-lg ${onSale ? 'text-star-500' : ''}`}>{formatCOP(product.final_price)}</p>
+              <p className={`font-mono text-lg font-medium leading-tight ${onSale ? 'text-star-ink' : ''}`}>{formatCOP(product.final_price)}</p>
             </div>
             <button type="button" className="btn-primary shrink-0" onClick={addToCart}>Agregar al carrito</button>
           </div>

@@ -38,21 +38,21 @@ export function ProductCard({ product }: { product: Product }) {
           className={`transition-transform duration-500 ease-[var(--ease-out-quart)] [@media(hover:hover)]:group-hover:scale-[1.03] ${soldOut ? 'opacity-50' : ''}`}
         />
         {badge && (
-          <span className={`absolute left-2.5 top-2.5 rounded-md px-2 py-1 font-mono text-xs font-medium uppercase tracking-wide ${badge.cls}`}>
+          <span className={`absolute left-2.5 top-2.5 rounded-md px-2 py-1 font-mono text-[0.6875rem] font-medium uppercase leading-none tracking-[0.08em] ${badge.cls}`}>
             {badge.text}
           </span>
         )}
         {product.videos.length > 0 && (
-          <span className="absolute right-2.5 top-2.5 flex items-center gap-1 rounded-md bg-space-950/75 px-2 py-1 font-mono text-xs text-ink-soft">
+          <span className="absolute right-2.5 top-2.5 flex items-center gap-1 rounded-md bg-black/60 px-2 py-1 font-mono text-[0.6875rem] leading-none text-white">
             <PlayIcon width={10} height={10} /> Video
           </span>
         )}
       </Link>
       <div className="flex flex-1 flex-col gap-1.5 px-0.5 pt-3">
-        <Link to={`/producto/${product.slug}`} className="line-clamp-2 text-[0.95rem] leading-snug text-ink transition-colors hover:text-star-400">
+        <Link to={`/producto/${product.slug}`} className="line-clamp-2 text-[0.9375rem] font-medium leading-snug tracking-[-0.005em] text-ink transition-colors hover:text-star-ink">
           {product.name}
         </Link>
-        {lowStock && <p className="text-xs text-star-400">Quedan {product.stock}</p>}
+        {lowStock && <p className="font-mono text-xs text-star-ink">Quedan {product.stock}</p>}
         <div className="mt-auto flex items-end justify-between gap-2 pt-1">
           <Price product={product} />
           <button

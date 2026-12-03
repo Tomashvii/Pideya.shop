@@ -2,11 +2,16 @@
 
 /*
   PideYa.shop · dirección de arte "espacio profundo"
-  - Fondo negro azulado, nunca morado.
+  - Fondo negro azulado, nunca morado. Modo claro: "cielo al amanecer", papel frío.
   - Un solo acento cálido (estrella ámbar) para acciones y precios.
   - Verde WhatsApp solo para el botón de pedir.
   - Títulos: Bricolage Grotesque · Texto: Onest · Cifras y etiquetas: DM Mono.
+  - El tema vive en <html data-theme="dark|light">. Cualquier bloque puede forzar
+    un tema con data-theme (la portada siempre es de noche).
 */
+@custom-variant dark (&:where([data-theme=dark], [data-theme=dark] *));
+@custom-variant light (&:where([data-theme=light], [data-theme=light] *));
+
 @theme {
   --font-sans: "Onest", ui-sans-serif, system-ui, sans-serif;
   --font-display: "Bricolage Grotesque", "Onest", ui-sans-serif, sans-serif;
@@ -25,6 +30,8 @@
   --color-star-500: #ffb23f;
   --color-star-400: #ffc56b;
   --color-star-950: #1a1205;
+  /* Ámbar para TEXTO (precios en oferta, avisos): se oscurece en modo claro para leerse. */
+  --color-star-ink: #ffb23f;
   --color-ice-300: #9fd3ff;
   --color-whatsapp: #25d366;
 
@@ -39,15 +46,87 @@
   }
 }
 
+[data-theme="dark"] {
+  color-scheme: dark;
+  --color-space-950: #070a12;
+  --color-space-900: #0b101b;
+  --color-space-800: #111726;
+  --color-space-700: #1e2638;
+  --color-space-600: #2a3245;
+  --color-ink: #eef1f7;
+  --color-ink-soft: #b4bccb;
+  --color-ink-mute: #8a93a8;
+  --color-star-ink: #ffb23f;
+  --color-ice-300: #9fd3ff;
+}
+
+[data-theme="light"] {
+  color-scheme: light;
+  --color-space-950: #f4f6fa;
+  --color-space-900: #ffffff;
+  --color-space-800: #ffffff;
+  --color-space-700: #dde2ea;
+  --color-space-600: #c5ccd8;
+  --color-ink: #0c1120;
+  --color-ink-soft: #384156;
+  --color-ink-mute: #5b6478;
+  --color-star-ink: #9a5700;
+  --color-ice-300: #1f5fa8;
+}
+
+/* Escala tipográfica: un solo lugar para tamaños, pesos, interlineado y tracking. */
+@utility type-hero {
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: clamp(2.5rem, 1.4rem + 4.6vw, 4.75rem);
+  line-height: 0.98;
+  letter-spacing: -0.035em;
+  text-wrap: balance;
+}
+@utility type-page {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: clamp(1.875rem, 1.45rem + 1.6vw, 2.75rem);
+  line-height: 1.05;
+  letter-spacing: -0.03em;
+  text-wrap: balance;
+}
+@utility type-section {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: clamp(1.5rem, 1.25rem + 1vw, 2.125rem);
+  line-height: 1.1;
+  letter-spacing: -0.025em;
+  text-wrap: balance;
+}
+@utility type-title {
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: 1.25rem;
+  line-height: 1.2;
+  letter-spacing: -0.015em;
+  text-wrap: balance;
+}
+@utility type-lead {
+  font-size: clamp(1.0625rem, 1rem + 0.3vw, 1.1875rem);
+  line-height: 1.55;
+  color: var(--color-ink-soft);
+  text-wrap: pretty;
+}
+
 @layer base {
   html { color-scheme: dark; -webkit-tap-highlight-color: transparent; }
   body {
     @apply bg-space-950 font-sans text-ink antialiased;
     min-height: 100dvh;
+    font-size: 1rem;
+    line-height: 1.6;
+    font-feature-settings: "ss01";
+    transition: background-color 200ms var(--ease-out-quart), color 200ms var(--ease-out-quart);
   }
   h1, h2, h3 { text-wrap: balance; letter-spacing: -0.02em; }
   p { text-wrap: pretty; }
-  ::selection { background: rgb(255 178 63 / 0.35); color: #fff; }
+  ::selection { background: rgb(255 178 63 / 0.35); color: inherit; }
   :focus-visible { outline: 2px solid var(--color-star-400); outline-offset: 2px; border-radius: 6px; }
 }
 
@@ -76,7 +155,7 @@
 
   @media (hover: hover) and (pointer: fine) {
     .btn-primary:hover:not(:disabled) { background-color: var(--color-star-400); }
-    .btn-ghost:hover { border-color: var(--color-ink-mute); background-color: rgb(255 255 255 / 0.04); }
+    .btn-ghost:hover { border-color: var(--color-ink-mute); background-color: color-mix(in oklab, var(--color-ink) 5%, transparent); }
     .btn-whatsapp:hover:not(:disabled) { filter: brightness(1.08); }
   }
 
@@ -87,9 +166,9 @@
   .input:focus { border-color: var(--color-star-500); }
 
   .eyebrow {
-    @apply font-mono text-xs uppercase tracking-[0.14em] text-ink-mute;
+    @apply font-mono text-xs font-medium uppercase leading-none tracking-[0.14em] text-ink-mute;
   }
-  .text-accent { @apply text-star-500; }
+  .text-accent { @apply text-star-ink; }
 }
 
 /* Cielo de estrellas fijo para todo el sitio: estático, sin parpadeo. */
@@ -100,6 +179,13 @@
   pointer-events: none;
   background-color: var(--color-space-950);
   background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='420' height='380' opacity='0.55'%3E%3Ccircle cx='120' cy='155' r='0.5' fill='%23ffe2b0'/%3E%3Ccircle cx='245' cy='79' r='0.5' fill='%23fff'/%3E%3Ccircle cx='10' cy='205' r='0.8' fill='%23fff'/%3E%3Ccircle cx='113' cy='266' r='0.8' fill='%23dfe7ff'/%3E%3Ccircle cx='399' cy='88' r='0.5' fill='%23dfe7ff'/%3E%3Ccircle cx='109' cy='13' r='0.8' fill='%23dfe7ff'/%3E%3Ccircle cx='99' cy='84' r='0.8' fill='%23dfe7ff'/%3E%3Ccircle cx='321' cy='374' r='0.8' fill='%23fff'/%3E%3Ccircle cx='310' cy='172' r='1' fill='%23fff'/%3E%3Ccircle cx='91' cy='126' r='1' fill='%23dfe7ff'/%3E%3Ccircle cx='45' cy='280' r='0.8' fill='%23fff'/%3E%3Ccircle cx='149' cy='293' r='0.8' fill='%23fff'/%3E%3Ccircle cx='211' cy='216' r='0.8' fill='%23ffe2b0'/%3E%3Ccircle cx='231' cy='82' r='0.6' fill='%23dfe7ff'/%3E%3Ccircle cx='132' cy='22' r='0.5' fill='%23fff'/%3E%3Ccircle cx='236' cy='320' r='0.8' fill='%23ffe2b0'/%3E%3Ccircle cx='358' cy='175' r='0.6' fill='%23fff'/%3E%3Ccircle cx='34' cy='211' r='0.6' fill='%23ffe2b0'/%3E%3Ccircle cx='141' cy='94' r='0.8' fill='%23ffe2b0'/%3E%3Ccircle cx='382' cy='301' r='0.8' fill='%23fff'/%3E%3Ccircle cx='165' cy='51' r='0.5' fill='%23fff'/%3E%3Ccircle cx='142' cy='298' r='0.6' fill='%23fff'/%3E%3Ccircle cx='169' cy='90' r='0.8' fill='%23ffe2b0'/%3E%3Ccircle cx='13' cy='21' r='0.8' fill='%23fff'/%3E%3Ccircle cx='146' cy='376' r='0.8' fill='%23fff'/%3E%3Ccircle cx='165' cy='147' r='0.8' fill='%23fff'/%3E%3Ccircle cx='396' cy='333' r='1' fill='%23fff'/%3E%3Ccircle cx='150' cy='316' r='0.6' fill='%23ffe2b0'/%3E%3C/svg%3E"), url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='700' height='640' opacity='0.8'%3E%3Ccircle cx='299' cy='139' r='0.8' fill='%23ffe2b0'/%3E%3Ccircle cx='613' cy='162' r='0.8' fill='%23fff'/%3E%3Ccircle cx='372' cy='45' r='1' fill='%23fff'/%3E%3Ccircle cx='373' cy='371' r='0.8' fill='%23fff'/%3E%3Ccircle cx='449' cy='212' r='1' fill='%23fff'/%3E%3Ccircle cx='116' cy='60' r='0.5' fill='%23fff'/%3E%3Ccircle cx='172' cy='609' r='0.6' fill='%23fff'/%3E%3Ccircle cx='559' cy='502' r='0.6' fill='%23dfe7ff'/%3E%3Ccircle cx='36' cy='125' r='0.8' fill='%23ffe2b0'/%3E%3Ccircle cx='667' cy='205' r='1' fill='%23fff'/%3E%3C/svg%3E");
+}
+
+/* De día las estrellas se vuelven polvo tenue sobre papel. */
+[data-theme="light"] .starfield {
+  background-color: transparent;
+  filter: invert(1);
+  opacity: 0.35;
 }
 
 @media (prefers-reduced-motion: reduce) {

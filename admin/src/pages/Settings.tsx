@@ -54,7 +54,7 @@ export function Settings() {
 
   return (
     <form onSubmit={submit} className="mx-auto max-w-xl space-y-6">
-      <h1 className="font-display text-2xl font-bold">Ajustes de la tienda</h1>
+      <h1 className="type-page">Ajustes de la tienda</h1>
       <section className="glass space-y-4 p-5">
         <div>
           <label className="label" htmlFor="wa">Número de WhatsApp para pedidos</label>
@@ -73,7 +73,7 @@ export function Settings() {
       </section>
       <section className="glass space-y-4 p-5">
         <div>
-          <h2 className="font-display text-lg font-semibold">Fondo de la portada</h2>
+          <h2 className="type-card">Fondo de la portada</h2>
           <p className="mt-1 text-sm text-ink-mute">
             Sin video, la portada muestra una galaxia animada. Si subes un video corto (MP4, 5 a 15 s, sin sonido, menos de 8 MB idealmente), se reproduce en bucle detrás del título.
           </p>

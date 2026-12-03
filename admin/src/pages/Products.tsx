@@ -59,8 +59,8 @@ export function Products() {
   return (
     <div className="space-y-6">
       <div className="flex flex-wrap items-end justify-between gap-4">
-        <div>
-          <h1 className="font-display text-2xl font-bold">Productos</h1>
+        <div className="space-y-1">
+          <h1 className="type-page">Productos</h1>
           <p className="text-sm text-ink-mute">
             {counts.active} activos · {counts.discontinued} descontinuados · {counts.promo} en promoción
           </p>
@@ -105,18 +105,18 @@ export function Products() {
                     ? <img src={p.images[0]} alt="" loading="lazy" className="h-full w-full object-cover" />
                     : <div className="flex h-full items-center justify-center"><img src="/favicon.svg" alt="" className="h-10 w-10 opacity-40" /></div>}
                   <div className="absolute left-2 top-2 flex flex-wrap gap-1">
-                    {p.featured && <span className="badge bg-star-400 text-space-950">★ Destacado</span>}
+                    {p.featured && <span className="badge bg-star-400 text-star-950">★ Destacado</span>}
                     {promo && <span className="badge bg-star-500 text-star-950">{p.promo_label || `-${discountPct(p)}%`}</span>}
-                    {p.videos.length > 0 && <span className="badge bg-black/60">🎬 {p.videos.length}</span>}
+                    {p.videos.length > 0 && <span className="badge bg-black/60 text-white">🎬 {p.videos.length}</span>}
                   </div>
                   {p.status === 'discontinued' && <span className="badge absolute right-2 top-2 bg-space-700 text-ink-soft">Descontinuado</span>}
                 </Link>
                 <div className="flex flex-1 flex-col gap-1 p-4">
                   <p className="text-xs text-ink-mute">{p.category_id ? catName[p.category_id] ?? '—' : 'Sin categoría'}</p>
-                  <Link to={`/productos/${p.id}`} className="font-semibold leading-snug hover:text-star-400">{p.name}</Link>
-                  <div className="mt-auto flex items-baseline gap-2 pt-2">
-                    <span className="text-lg font-bold text-ice-300">{formatCOP(promo ? p.promo_price! : p.price)}</span>
-                    {promo && <span className="text-sm text-ink-mute line-through">{formatCOP(p.price)}</span>}
+                  <Link to={`/productos/${p.id}`} className="type-card hover:text-star-ink">{p.name}</Link>
+                  <div className="mt-auto flex flex-wrap items-baseline gap-x-2 pt-2">
+                    <span className={`font-mono text-lg font-medium tracking-[-0.02em] ${promo ? 'text-star-ink' : 'text-ink'}`}>{formatCOP(promo ? p.promo_price! : p.price)}</span>
+                    {promo && <span className="font-mono text-sm text-ink-mute line-through">{formatCOP(p.price)}</span>}
                     {p.stock != null && <span className="ml-auto text-xs text-ink-mute">Stock: {p.stock}</span>}
                   </div>
                   <div className="mt-3 flex gap-2">

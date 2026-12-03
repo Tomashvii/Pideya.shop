@@ -3,6 +3,7 @@ import { Navigate } from 'react-router-dom'
 import { supabase, supabaseConfigured } from '../lib/supabase'
 import { useAuth } from '../lib/auth'
 import { Logo } from '../components/Logo'
+import { ThemeToggle } from '../components/ThemeToggle'
 
 export function Login() {
   const { session, isAdmin, loading, signOut } = useAuth()
@@ -22,18 +23,19 @@ export function Login() {
   }
 
   return (
-    <div className="flex min-h-screen items-center justify-center px-4">
-      <div className="glass w-full max-w-sm p-8">
+    <div className="relative flex min-h-screen items-center justify-center px-4">
+      <ThemeToggle className="absolute right-4 top-4" />
+      <div className="glass w-full max-w-sm p-6 sm:p-8">
         <div className="mb-2 flex justify-center"><Logo /></div>
         <p className="mb-6 text-center text-sm text-ink-mute">Centro de mando de la tienda</p>
 
         {!supabaseConfigured && (
-          <p className="mb-5 border-l-2 border-star-500 pl-3 text-xs text-star-400">
+          <p className="mb-5 border-l-2 border-star-500 pl-3 text-xs text-star-ink">
             Falta configurar Supabase: crea <code>admin/.env.local</code> con VITE_SUPABASE_URL y VITE_SUPABASE_ANON_KEY.
           </p>
         )}
         {session && !isAdmin && !loading && (
-          <div className="mb-5 border-l-2 border-rose-400 pl-3 text-xs text-rose-200">
+          <div className="mb-5 border-l-2 border-danger pl-3 text-xs text-danger">
             {session.user.email} no tiene permisos de administrador.
             <button className="ml-1 underline" onClick={signOut}>Usar otra cuenta</button>
           </div>
@@ -48,7 +50,7 @@ export function Login() {
             <label className="label" htmlFor="pw">Contraseña</label>
             <input id="pw" className="input" type="password" autoComplete="current-password" required value={password} onChange={e => setPassword(e.target.value)} />
           </div>
-          {error && <p className="text-sm text-rose-300">{error}</p>}
+          {error && <p className="text-sm text-danger">{error}</p>}
           <button className="btn-primary w-full" disabled={busy}>{busy ? 'Entrando…' : 'Entrar'}</button>
         </form>
       </div>

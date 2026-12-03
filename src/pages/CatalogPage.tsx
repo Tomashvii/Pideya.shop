@@ -72,7 +72,7 @@ export function CatalogPage() {
         noindex={!!q}
       />
       <div className="space-y-2">
-        <h1 className="font-display text-3xl font-bold sm:text-4xl">{title}</h1>
+        <h1 className="type-page break-words">{title}</h1>
         {!loading && (
           <p className="font-mono text-xs text-ink-mute">
             {results.length} producto{results.length === 1 ? '' : 's'}

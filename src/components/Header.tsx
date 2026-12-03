@@ -3,6 +3,7 @@ import { NavLink, useLocation, useNavigate, useSearchParams } from 'react-router
 import { useCart } from '../context/CartContext'
 import { CartIcon, SearchIcon } from './Icons'
 import { Logo } from './Logo'
+import { ThemeToggle } from './ThemeToggle'
 
 export function Header() {
   const { count, open } = useCart()
@@ -50,7 +51,7 @@ export function Header() {
   )
 
   const navClass = ({ isActive }: { isActive: boolean }) =>
-    `flex min-h-11 items-center px-1 text-sm transition-colors ${isActive ? 'text-ink' : 'text-ink-mute hover:text-ink'}`
+    `flex min-h-11 items-center px-1 text-sm font-medium transition-colors ${isActive ? 'text-ink' : 'text-ink-mute hover:text-ink'}`
 
   return (
     <header className="sticky top-0 z-30 border-b border-space-700/70 bg-space-950/85 backdrop-blur-md">
@@ -61,10 +62,12 @@ export function Header() {
           <NavLink to="/catalogo?promo=1" className={() => navClass({ isActive: location.pathname === '/catalogo' && params.get('promo') === '1' })}>Promociones</NavLink>
         </nav>
         <div className="hidden flex-1 md:block md:max-w-md md:ml-auto">{search}</div>
+        <div className="ml-auto flex items-center gap-2 md:ml-0">
+        <ThemeToggle />
         <button
           type="button"
           onClick={open}
-          className="relative ml-auto flex h-11 items-center gap-2 rounded-xl border border-space-600 px-3 text-sm transition-colors hover:border-ink-mute md:ml-0"
+          className="relative flex h-11 items-center gap-2 rounded-xl border border-space-600 px-3 text-sm font-medium transition-colors hover:border-ink-mute"
           aria-label={`Abrir carrito, ${count} productos`}
         >
           <CartIcon />
@@ -75,6 +78,7 @@ export function Header() {
             </span>
           )}
         </button>
+        </div>
       </div>
       <div className="px-4 pb-3 md:hidden">{search}</div>
     </header>

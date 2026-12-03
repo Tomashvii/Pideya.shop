@@ -64,14 +64,14 @@ export function Categories() {
 
   return (
     <div className="mx-auto max-w-2xl space-y-6">
-      <div>
-        <h1 className="font-display text-2xl font-bold">Categorías</h1>
+      <div className="space-y-1">
+        <h1 className="type-page">Categorías</h1>
         <p className="text-sm text-ink-mute">Organizan el catálogo y los filtros de la tienda. El orden aquí es el orden en la tienda.</p>
       </div>
 
       <form onSubmit={add} className="glass flex flex-wrap gap-2 p-4">
         <input className="input !w-16 text-center" placeholder="🛸" maxLength={4} value={icon} onChange={e => setIcon(e.target.value)} aria-label="Emoji" />
-        <input className="input flex-1" placeholder="Nueva categoría (ej. Hogar, Tecnología…)" value={name} onChange={e => setName(e.target.value)} />
+        <input className="input min-w-0 flex-1" placeholder="Nueva categoría (ej. Hogar, Tecnología…)" value={name} onChange={e => setName(e.target.value)} />
         <button className="btn-primary">Añadir</button>
       </form>
 
@@ -93,12 +93,14 @@ export function Categories() {
             ) : (
               <>
                 <span className="w-8 text-center text-xl">{r.icon || '•'}</span>
-                <div className="flex-1">
-                  <p className="font-medium">{r.name}</p>
+                <div className="min-w-0 flex-1 basis-40">
+                  <p className="font-medium leading-snug">{r.name}</p>
                   <p className="text-xs text-ink-mute">{r.count} producto{r.count === 1 ? '' : 's'}</p>
                 </div>
-                <button className="btn-ghost !py-1.5" onClick={() => { setEditing(r.id); setDraft({ name: r.name, icon: r.icon ?? '' }) }}>Editar</button>
-                <button className="btn-danger !py-1.5" onClick={() => remove(r)}>Eliminar</button>
+                <div className="ml-auto flex gap-2">
+                  <button className="btn-ghost !py-1.5" onClick={() => { setEditing(r.id); setDraft({ name: r.name, icon: r.icon ?? '' }) }}>Editar</button>
+                  <button className="btn-danger !py-1.5" onClick={() => remove(r)}>Eliminar</button>
+                </div>
               </>
             )}
           </li>

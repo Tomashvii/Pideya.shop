@@ -11,7 +11,7 @@ export function Footer() {
       <div className="mx-auto grid max-w-7xl gap-10 px-4 py-12 sm:px-6 md:grid-cols-[1.2fr_1fr_1fr]">
         <div className="space-y-3">
           <Logo />
-          <p className="max-w-xs text-sm text-ink-mute">
+          <p className="max-w-xs text-sm leading-relaxed text-ink-mute">
             Tienda online en Colombia. Eliges, armas tu carrito y confirmas el pedido con una persona real por WhatsApp.
           </p>
         </div>
@@ -28,9 +28,9 @@ export function Footer() {
         <div className="space-y-3">
           <h2 className="eyebrow">Cómo comprar</h2>
           <ol className="space-y-1.5 text-sm text-ink-soft">
-            <li><span className="mr-2 font-mono text-star-500">01</span>Agrega productos al carrito.</li>
-            <li><span className="mr-2 font-mono text-star-500">02</span>Envía el pedido por WhatsApp.</li>
-            <li><span className="mr-2 font-mono text-star-500">03</span>Acordamos pago y entrega contigo.</li>
+            <li><span className="mr-2 font-mono text-star-ink">01</span>Agrega productos al carrito.</li>
+            <li><span className="mr-2 font-mono text-star-ink">02</span>Envía el pedido por WhatsApp.</li>
+            <li><span className="mr-2 font-mono text-star-ink">03</span>Acordamos pago y entrega contigo.</li>
           </ol>
           {settings.whatsapp_number && (
             <a

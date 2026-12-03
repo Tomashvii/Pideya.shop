@@ -29,13 +29,13 @@ function Section({
 }) {
   return (
     <section id={id} className="scroll-mt-24 space-y-6" aria-labelledby={id ? `${id}-title` : undefined}>
-      <div className="flex items-end justify-between gap-4">
-        <div className="space-y-1">
-          <h2 id={id ? `${id}-title` : undefined} className="font-display text-2xl font-semibold sm:text-3xl">{title}</h2>
+      <div className="flex flex-col items-start justify-between gap-x-6 gap-y-1 sm:flex-row sm:items-end">
+        <div className="min-w-0 space-y-2">
+          <h2 id={id ? `${id}-title` : undefined} className="type-section">{title}</h2>
           {note && <p className="text-sm text-ink-mute">{note}</p>}
         </div>
         {link && (
-          <Link to={link} className="group flex min-h-11 shrink-0 items-center gap-1.5 text-sm text-ink-soft hover:text-ink">
+          <Link to={link} className="group -my-1 flex min-h-11 shrink-0 items-center gap-1.5 text-sm font-medium text-ink-soft hover:text-ink">
             {linkLabel}
             <ArrowRightIcon width={16} height={16} className="transition-transform duration-200 group-hover:translate-x-0.5" />
           </Link>
@@ -58,7 +58,7 @@ function SpotlightCard({ product }: { product: Product }) {
         <ProductImage src={product.images[0]} alt={product.name} eager />
       </div>
       <div className="min-w-0 space-y-1">
-        <p className="text-xs font-medium text-star-400">Mejor oferta · -{discountPercent(product.price, product.final_price)}%</p>
+        <p className="font-mono text-[0.6875rem] font-medium uppercase tracking-[0.08em] text-star-ink">Mejor oferta · -{discountPercent(product.price, product.final_price)}%</p>
         <p className="truncate text-sm font-medium">{product.name}</p>
         <Price product={product} />
         <p className="text-xs text-ink-mute">Ahorras {formatCOP(savings)}</p>
@@ -69,16 +69,16 @@ function SpotlightCard({ product }: { product: Product }) {
 
 function Hero({ promoCount, spotlight, video }: { promoCount: number; spotlight?: Product; video?: string }) {
   return (
-    <section className="relative isolate overflow-hidden border-b border-space-700/60" aria-labelledby="hero-title">
+    <section data-theme="dark" className="relative isolate overflow-hidden border-b border-space-700/60 bg-space-950 text-ink" aria-labelledby="hero-title">
       <GalaxyBackground video={video} />
       {/* Velo para que el texto siempre se lea sobre la galaxia */}
       <div className="pointer-events-none absolute inset-0 bg-gradient-to-r from-space-950 via-space-950/75 to-space-950/0 max-md:bg-gradient-to-b max-md:from-space-950/0 max-md:from-25% max-md:via-space-950/85 max-md:via-55% max-md:to-space-950" />
       <div className="relative mx-auto flex min-h-[min(760px,calc(100svh-64px))] max-w-7xl flex-col justify-center gap-10 px-4 pb-14 pt-52 sm:px-6 md:pt-20 lg:pb-20">
         <div className="max-w-2xl space-y-6">
-          <h1 id="hero-title" className="animate-enter font-display text-[2.6rem] font-extrabold leading-[1.02] sm:text-6xl lg:text-7xl [animation-delay:0ms]">
+          <h1 id="hero-title" className="type-hero animate-enter [animation-delay:0ms]">
             Lo que buscas, pedido en un solo mensaje.
           </h1>
-          <p className="max-w-xl animate-enter text-lg text-ink-soft [animation-delay:120ms]">
+          <p className="type-lead max-w-xl animate-enter [animation-delay:120ms]">
             Tecnología, hogar, moda y más. Envías tu carrito por WhatsApp y una persona te confirma pago y entrega. Sin crear cuenta.
           </p>
           <div className="flex animate-enter flex-wrap gap-3 [animation-delay:180ms]">
@@ -94,7 +94,7 @@ function Hero({ promoCount, spotlight, video }: { promoCount: number; spotlight?
           <ul className="flex animate-enter flex-wrap gap-x-6 gap-y-2 pt-2 text-sm text-ink-soft [animation-delay:240ms]">
             {['Sin registro', 'Pedido listo en 1 minuto', 'Atención por una persona real'].map((t) => (
               <li key={t} className="flex items-center gap-2">
-                <CheckIcon width={16} height={16} className="text-star-500" /> {t}
+                <CheckIcon width={16} height={16} className="text-star-ink" /> {t}
               </li>
             ))}
           </ul>
@@ -119,20 +119,20 @@ function HowItWorks() {
   return (
     <section aria-labelledby="como-title" className="surface grid gap-8 p-6 sm:p-10 lg:grid-cols-[1fr_2fr] lg:gap-14">
       <div className="space-y-3">
-        <h2 id="como-title" className="font-display text-2xl font-semibold sm:text-3xl">Pedir es así de fácil.</h2>
+        <h2 id="como-title" className="type-section">Pedir es así de fácil.</h2>
         <p className="text-sm text-ink-mute">Tres pasos, sin formularios largos ni pagos en línea.</p>
       </div>
       <ol className="grid gap-6 sm:grid-cols-3">
         {steps.map(({ icon: Icon, title, text }, i) => (
           <li key={title} className="space-y-2.5">
             <div className="flex items-center gap-3">
-              <span className="flex h-10 w-10 items-center justify-center rounded-xl border border-space-600 text-star-500">
+              <span className="flex h-10 w-10 items-center justify-center rounded-xl border border-space-600 text-star-ink">
                 <Icon width={20} height={20} />
               </span>
               <span className="font-mono text-xs text-ink-mute">0{i + 1}</span>
             </div>
-            <h3 className="font-medium">{title}</h3>
-            <p className="text-sm text-ink-mute">{text}</p>
+            <h3 className="font-display text-lg font-semibold leading-tight tracking-[-0.015em]">{title}</h3>
+            <p className="text-sm leading-relaxed text-ink-mute">{text}</p>
           </li>
         ))}
       </ol>
@@ -213,7 +213,7 @@ export function HomePage() {
             {settings.whatsapp_number && (
               <section className="flex flex-col items-start justify-between gap-6 border-t border-space-700/60 pt-14 md:flex-row md:items-center">
                 <div className="space-y-2">
-                  <h2 className="font-display text-2xl font-semibold sm:text-3xl">¿Buscas algo que no ves aquí?</h2>
+                  <h2 className="type-section">¿Buscas algo que no ves aquí?</h2>
                   <p className="text-ink-mute">Pregúntanos por WhatsApp. Te respondemos con disponibilidad y precio.</p>
                 </div>
                 <a

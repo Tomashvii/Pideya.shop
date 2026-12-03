@@ -85,8 +85,8 @@ export function CartDrawer() {
         className={`absolute right-0 top-0 flex h-full w-full max-w-md flex-col border-l border-space-700 bg-space-900 shadow-2xl shadow-black/50 transition-transform duration-300 ease-[var(--ease-out-expo)] ${cart.isOpen ? 'translate-x-0' : 'translate-x-full'}`}
       >
         <div className="flex items-center justify-between border-b border-space-700 px-5 py-3">
-          <h2 className="font-display text-xl font-semibold">Tu carrito{cart.count > 0 && <span className="ml-2 font-mono text-sm font-normal text-ink-mute">{cart.count}</span>}</h2>
-          <button type="button" onClick={cart.close} className="flex h-11 w-11 items-center justify-center rounded-xl hover:bg-white/5" aria-label="Cerrar carrito">
+          <h2 className="type-title">Tu carrito{cart.count > 0 && <span className="ml-2 font-mono text-sm font-normal text-ink-mute">{cart.count}</span>}</h2>
+          <button type="button" onClick={cart.close} className="flex h-11 w-11 items-center justify-center rounded-xl hover:bg-ink/5" aria-label="Cerrar carrito">
             <CloseIcon />
           </button>
         </div>
@@ -94,7 +94,7 @@ export function CartDrawer() {
         {sent ? (
           <div className="flex flex-1 flex-col items-center justify-center gap-4 px-6 text-center">
             <span className="flex h-14 w-14 items-center justify-center rounded-2xl bg-whatsapp/15 text-whatsapp"><WhatsAppIcon width={28} height={28} /></span>
-            <h3 className="font-display text-2xl font-semibold">Tu pedido está listo en WhatsApp</h3>
+            <h3 className="type-section">Tu pedido está listo en WhatsApp</h3>
             <p className="text-ink-soft">
               Abrimos WhatsApp con tu pedido. Solo tienes que presionar <b>Enviar</b> y te responderemos para coordinar el pago y la entrega.
             </p>
@@ -108,7 +108,7 @@ export function CartDrawer() {
         ) : cart.items.length === 0 ? (
           <div className="flex flex-1 flex-col items-center justify-center gap-4 px-6 text-center">
             <LogoMark className="h-14 w-14 opacity-70" />
-            <h3 className="font-display text-xl font-semibold">Tu carrito está vacío</h3>
+            <h3 className="type-title">Tu carrito está vacío</h3>
             <p className="text-ink-mute">Agrega productos y envía tu pedido por WhatsApp en un minuto.</p>
             <Link to="/catalogo" onClick={cart.close} className="btn-primary">Ver el catálogo</Link>
           </div>
@@ -145,7 +145,7 @@ export function CartDrawer() {
               </ul>
 
               {unavailable.length > 0 && (
-                <div className="rounded-xl border border-star-500/30 bg-star-500/10 p-3 text-sm text-star-400">
+                <div className="rounded-xl border border-star-500/30 bg-star-500/10 p-3 text-sm text-star-ink">
                   Ya no están disponibles y no se incluirán: {unavailable.map((i) => i.name).join(', ')}.{' '}
                   <button type="button" className="underline" onClick={() => unavailable.forEach((i) => cart.remove(i.productId))}>
                     Quitar
@@ -164,8 +164,8 @@ export function CartDrawer() {
 
             <div className="space-y-3 border-t border-space-700 px-5 pb-[max(1rem,env(safe-area-inset-bottom))] pt-4">
               <div className="flex items-center justify-between">
-                <span className="text-ink-soft">Total</span>
-                <span className="font-mono text-2xl">{formatCOP(total)}</span>
+                <span className="eyebrow">Total</span>
+                <span className="font-mono text-2xl font-medium tracking-[-0.02em]">{formatCOP(total)}</span>
               </div>
               <p className="text-xs text-ink-mute">Aún no pagas nada. Acordamos pago y entrega contigo por WhatsApp.</p>
               <button type="submit" className="btn-whatsapp w-full" disabled={!items.length || !settings.whatsapp_number}>
