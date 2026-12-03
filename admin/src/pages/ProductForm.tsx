@@ -129,12 +129,12 @@ export function ProductForm() {
               <label className="label" htmlFor="slug">URL en la tienda</label>
               <div className="flex items-center gap-1 text-sm">
                 <span className="text-ink-mute">/producto/</span>
-                <input id="slug" className="input" value={form.slug} onChange={e => { setSlugTouched(true); set('slug', e.target.value) }} />
+                <input id="slug" className="input" maxLength={160} value={form.slug} onChange={e => { setSlugTouched(true); set('slug', e.target.value) }} />
               </div>
             </div>
             <div>
               <label className="label" htmlFor="desc">Descripción</label>
-              <textarea id="desc" className="input min-h-32" value={form.description} onChange={e => set('description', e.target.value)}
+              <textarea id="desc" className="input min-h-32" maxLength={5000} value={form.description} onChange={e => set('description', e.target.value)}
                 placeholder="Materiales, tallas, medidas, qué incluye…" />
             </div>
           </section>

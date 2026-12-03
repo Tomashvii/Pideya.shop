@@ -71,7 +71,7 @@ export function Categories() {
 
       <form onSubmit={add} className="glass flex flex-wrap gap-2 p-4">
         <input className="input !w-16 text-center" placeholder="🛸" maxLength={4} value={icon} onChange={e => setIcon(e.target.value)} aria-label="Emoji" />
-        <input className="input min-w-0 flex-1" placeholder="Nueva categoría (ej. Hogar, Tecnología…)" value={name} onChange={e => setName(e.target.value)} />
+        <input className="input min-w-0 flex-1" maxLength={80} placeholder="Nueva categoría (ej. Hogar, Tecnología…)" value={name} onChange={e => setName(e.target.value)} />
         <button className="btn-primary">Añadir</button>
       </form>
 
@@ -86,7 +86,7 @@ export function Categories() {
             {editing === r.id ? (
               <>
                 <input className="input !w-16 text-center" maxLength={4} value={draft.icon} onChange={e => setDraft(d => ({ ...d, icon: e.target.value }))} />
-                <input className="input flex-1" value={draft.name} onChange={e => setDraft(d => ({ ...d, name: e.target.value }))} autoFocus />
+                <input className="input flex-1" maxLength={80} value={draft.name} onChange={e => setDraft(d => ({ ...d, name: e.target.value }))} autoFocus />
                 <button className="btn-primary !py-1.5" onClick={() => save(r.id)}>Guardar</button>
                 <button className="btn-ghost !py-1.5" onClick={() => setEditing(null)}>✕</button>
               </>
