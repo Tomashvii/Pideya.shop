@@ -32,7 +32,7 @@ export default function App() {
           <div className="starfield" aria-hidden />
           {isDemoMode && (
             <div className="border-b border-space-700/60 bg-space-900 px-4 py-1.5 text-center font-mono text-xs text-ink-mute">
-              Modo demo: productos de ejemplo. Configura Supabase en el archivo .env para ver el catálogo real.
+              Versión de demostración: productos de ejemplo para mostrar cómo se ve la tienda con un catálogo grande.
             </div>
           )}
           <Header />

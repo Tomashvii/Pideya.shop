@@ -12,7 +12,8 @@ Stack: React + TypeScript + Vite + Tailwind CSS v4 + Supabase.
 - Carrito persistente (se guarda en el navegador) con datos del cliente: nombre, ciudad, dirección y notas.
 - Botón "Pedir por WhatsApp" que abre `wa.me` con el mensaje prellenado.
 - Los precios del carrito se recalculan con el catálogo actual y se excluyen productos descontinuados o agotados.
-- **Modo demo**: sin credenciales de Supabase, la tienda muestra productos de ejemplo.
+- **Catálogo real por defecto**: `npm run dev` y `npm run build` leen los productos de Supabase (lo que se carga en el admin).
+- **Versión demo para mostrar al cliente**: `npm run dev:demo` (o `npm run build:demo`, que genera `dist-demo/`) muestra los productos de ejemplo de `src/lib/demoData.ts`.
 
 El panel de administración vive en `admin/` (app aparte) y el esquema SQL en `supabase/migrations/`.
 
