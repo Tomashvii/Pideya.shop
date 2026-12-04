@@ -1,5 +1,6 @@
 import { Link } from 'react-router-dom'
 import type { Category } from '../lib/types'
+import { CategoryIcon } from '../lib/categoryIcons'
 
 export function CategoryChips({ categories, active }: { categories: Category[]; active?: string | null }) {
   const chip = (isActive: boolean) =>
@@ -11,7 +12,7 @@ export function CategoryChips({ categories, active }: { categories: Category[]; 
       <Link to="/catalogo" className={chip(!active)} aria-current={!active ? 'page' : undefined}>Todo</Link>
       {categories.map((c) => (
         <Link key={c.id} to={`/categoria/${c.slug}`} className={chip(active === c.slug)} aria-current={active === c.slug ? 'page' : undefined}>
-          {c.icon && <span aria-hidden>{c.icon}</span>}
+          <CategoryIcon icon={c.icon} name={c.name} slug={c.slug} className="shrink-0 opacity-80" />
           {c.name}
         </Link>
       ))}

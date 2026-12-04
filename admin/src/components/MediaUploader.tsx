@@ -1,6 +1,7 @@
 import { useRef, useState } from 'react'
 import { uploadMedia, validateMedia, MAX_IMAGE_MB, MAX_VIDEO_MB } from '../lib/storage'
 import { useToast } from './Toast'
+import { CameraIcon, ChevronLeftIcon, ChevronRightIcon, SpinnerIcon, VideoIcon } from './Icons'
 
 interface Props {
   kind: 'images' | 'videos'
@@ -52,8 +53,8 @@ export function MediaUploader({ kind, value, onChange, max = kind === 'images' ?
             {isImg && i === 0 && <span className="badge absolute left-2 top-2 bg-star-400 text-star-950">Portada</span>}
             <div className="absolute inset-x-0 bottom-0 flex justify-between gap-1 bg-gradient-to-t from-black/80 p-2 opacity-100 transition sm:opacity-0 sm:group-hover:opacity-100">
               <div className="flex gap-1">
-                <button type="button" aria-label="Mover a la izquierda" className="rounded bg-black/60 px-2 text-xs text-white" onClick={() => move(i, -1)}>◀</button>
-                <button type="button" aria-label="Mover a la derecha" className="rounded bg-black/60 px-2 text-xs text-white" onClick={() => move(i, 1)}>▶</button>
+                <button type="button" aria-label="Mover a la izquierda" className="rounded bg-black/60 px-2 text-xs text-white" onClick={() => move(i, -1)}><ChevronLeftIcon width={14} height={14} /></button>
+                <button type="button" aria-label="Mover a la derecha" className="rounded bg-black/60 px-2 text-xs text-white" onClick={() => move(i, 1)}><ChevronRightIcon width={14} height={14} /></button>
               </div>
               <button type="button" className="rounded bg-rose-600 px-2 text-xs text-white" onClick={() => onChange(value.filter(u => u !== url))}>Quitar</button>
             </div>
@@ -63,8 +64,8 @@ export function MediaUploader({ kind, value, onChange, max = kind === 'images' ?
           <button type="button" onClick={() => input.current?.click()} disabled={busy > 0}
             onDragOver={e => e.preventDefault()} onDrop={e => { e.preventDefault(); handleFiles(e.dataTransfer.files) }}
             className="flex aspect-square flex-col items-center justify-center gap-1 rounded-xl border-2 border-dashed border-star-400/40 text-sm text-ink-mute transition hover:border-star-400 hover:text-ink">
-            {busy > 0 ? <><span className="animate-spin text-2xl">✦</span>Subiendo {busy}…</>
-              : <><span className="text-2xl">{isImg ? '📷' : '🎬'}</span>{isImg ? 'Añadir fotos' : 'Añadir video'}<span className="text-xs text-ink-mute">máx. {limitMb} MB</span></>}
+            {busy > 0 ? <><SpinnerIcon width={26} height={26} className="animate-spin text-star-ink" />Subiendo {busy}…</>
+              : <>{isImg ? <CameraIcon width={26} height={26} /> : <VideoIcon width={26} height={26} />}{isImg ? 'Añadir fotos' : 'Añadir video'}<span className="text-xs text-ink-mute">máx. {limitMb} MB</span></>}
           </button>
         )}
       </div>

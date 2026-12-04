@@ -8,10 +8,11 @@ import { Products } from './pages/Products'
 import { ProductForm } from './pages/ProductForm'
 import { Categories } from './pages/Categories'
 import { Settings } from './pages/Settings'
+import { SparkIcon } from './components/Icons'
 
 function RequireAdmin() {
   const { session, isAdmin, loading } = useAuth()
-  if (loading) return <div className="flex min-h-screen items-center justify-center text-ink-mute animate-pulse">✦ Conectando…</div>
+  if (loading) return <div className="flex min-h-screen items-center justify-center gap-2 text-ink-mute animate-pulse"><SparkIcon className="text-star-ink" /> Conectando…</div>
   if (!session || !isAdmin) return <Navigate to="/login" replace />
   return <Outlet />
 }

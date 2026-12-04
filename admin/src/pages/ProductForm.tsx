@@ -6,6 +6,7 @@ import { formatCOP, slugify } from '../lib/format'
 import { removeMediaByUrl } from '../lib/storage'
 import { MediaUploader } from '../components/MediaUploader'
 import { useToast } from '../components/Toast'
+import { CameraIcon, StarIcon, TagIcon, VideoIcon } from '../components/Icons'
 
 const empty: ProductInput = {
   name: '', slug: '', description: '', price: 0,
@@ -140,12 +141,12 @@ export function ProductForm() {
           </section>
 
           <section className="glass space-y-3 p-5">
-            <h2 className="type-card">📷 Fotos <span className="mt-0.5 block font-sans text-xs font-normal tracking-normal text-ink-mute sm:ml-1 sm:inline">— la primera es la portada</span></h2>
+            <h2 className="type-card"><CameraIcon className="mr-1.5 inline-block align-[-3px] text-star-ink" />Fotos <span className="mt-0.5 block font-sans text-xs font-normal tracking-normal text-ink-mute sm:ml-1 sm:inline">— la primera es la portada</span></h2>
             <MediaUploader kind="images" value={form.images} onChange={v => set('images', v)} />
           </section>
 
           <section className="glass space-y-3 p-5">
-            <h2 className="type-card">🎬 Videos cortos <span className="mt-0.5 block font-sans text-xs font-normal tracking-normal text-ink-mute sm:ml-1 sm:inline">— MP4/WebM, idealmente menos de 30 s</span></h2>
+            <h2 className="type-card"><VideoIcon className="mr-1.5 inline-block align-[-3px] text-star-ink" />Videos cortos <span className="mt-0.5 block font-sans text-xs font-normal tracking-normal text-ink-mute sm:ml-1 sm:inline">— MP4/WebM, idealmente menos de 30 s</span></h2>
             <MediaUploader kind="videos" value={form.videos} onChange={v => set('videos', v)} />
           </section>
         </div>
@@ -172,7 +173,7 @@ export function ProductForm() {
             </div>
             <label className="flex items-center gap-2 text-sm">
               <input type="checkbox" className="accent-star-500" checked={form.featured} onChange={e => set('featured', e.target.checked)} />
-              ★ Destacar en la portada
+              <StarIcon width={16} height={16} className="text-star-ink" /> Destacar en la portada
             </label>
             <div>
               <span className="label">Estado</span>
@@ -188,7 +189,7 @@ export function ProductForm() {
           </section>
 
           <section className="glass space-y-4 p-5">
-            <h2 className="type-card">🏷️ Promoción</h2>
+            <h2 className="type-card"><TagIcon className="mr-1.5 inline-block align-[-3px] text-star-ink" />Promoción</h2>
             <div className="grid grid-cols-3 gap-1 rounded-xl bg-space-800 p-1 text-xs">
               {([['none', 'Ninguna'], ['percent', '% Desc.'], ['price', 'Precio esp.']] as const).map(([m, l]) => (
                 <button type="button" key={m} onClick={() => {
