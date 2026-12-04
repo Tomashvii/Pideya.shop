@@ -2,12 +2,12 @@
 import type { Category, Product } from './types'
 
 export const demoCategories: Category[] = [
-  { id: 'c1', name: 'Tecnología', slug: 'tecnologia', icon: '🎧', sort_order: 1 },
-  { id: 'c2', name: 'Hogar', slug: 'hogar', icon: '🏠', sort_order: 2 },
-  { id: 'c3', name: 'Moda', slug: 'moda', icon: '👟', sort_order: 3 },
-  { id: 'c4', name: 'Belleza', slug: 'belleza', icon: '💄', sort_order: 4 },
-  { id: 'c5', name: 'Juguetes', slug: 'juguetes', icon: '🧸', sort_order: 5 },
-  { id: 'c6', name: 'Deportes', slug: 'deportes', icon: '⚽', sort_order: 6 },
+  { id: 'c1', name: 'Tecnología', slug: 'tecnologia', icon: 'headphones', sort_order: 1 },
+  { id: 'c2', name: 'Hogar', slug: 'hogar', icon: 'home', sort_order: 2 },
+  { id: 'c3', name: 'Moda', slug: 'moda', icon: 'shirt', sort_order: 3 },
+  { id: 'c4', name: 'Belleza', slug: 'belleza', icon: 'sparkles', sort_order: 4 },
+  { id: 'c5', name: 'Juguetes', slug: 'juguetes', icon: 'gift', sort_order: 5 },
+  { id: 'c6', name: 'Deportes', slug: 'deportes', icon: 'dumbbell', sort_order: 6 },
 ]
 
 type Seed = [string, string, number, number | null, string | null, string, boolean]

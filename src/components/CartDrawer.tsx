@@ -96,7 +96,7 @@ export function CartDrawer() {
             <span className="flex h-14 w-14 items-center justify-center rounded-2xl bg-whatsapp/15 text-whatsapp"><WhatsAppIcon width={28} height={28} /></span>
             <h3 className="type-section">Tu pedido está listo en WhatsApp</h3>
             <p className="text-ink-soft">
-              Abrimos WhatsApp con tu pedido. Solo tienes que presionar <b>Enviar</b> y te responderemos para coordinar el pago y la entrega.
+              Abrimos WhatsApp con tu pedido. Presiona <b>Enviar</b>: primero te confirmamos el pedido y luego te enviamos los datos para el pago.
             </p>
             <div className="flex flex-wrap justify-center gap-3">
               <button type="button" className="btn-primary" onClick={() => { cart.clear(); cart.close() }}>
@@ -167,7 +167,7 @@ export function CartDrawer() {
                 <span className="eyebrow">Total</span>
                 <span className="font-mono text-2xl font-medium tracking-[-0.02em]">{formatCOP(total)}</span>
               </div>
-              <p className="text-xs text-ink-mute">Aún no pagas nada. Acordamos pago y entrega contigo por WhatsApp.</p>
+              <p className="text-xs text-ink-mute">Aún no pagas nada. Primero confirmamos tu pedido por WhatsApp y luego coordinamos el pago.</p>
               <button type="submit" className="btn-whatsapp w-full" disabled={!items.length || !settings.whatsapp_number}>
                 <WhatsAppIcon /> Enviar pedido por WhatsApp
               </button>

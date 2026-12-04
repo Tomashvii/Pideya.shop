@@ -3,6 +3,32 @@ import { supabase } from '../lib/supabase'
 import type { Category } from '../lib/types'
 import { slugify } from '../lib/format'
 import { useToast } from '../components/Toast'
+import { ChevronDownIcon, ChevronUpIcon, CloseIcon } from '../components/Icons'
+import { CATEGORY_ICONS, CategoryIcon, isCategoryIconKey, resolveCategoryIcon, type CategoryIconKey } from '../lib/categoryIcons'
+
+/** Selector de icono: '' = automático (se deduce del nombre). */
+function IconPicker({ value, name, onChange }: { value: string; name: string; onChange: (v: string) => void }) {
+  const auto = resolveCategoryIcon(null, name)
+  const keys = Object.keys(CATEGORY_ICONS) as CategoryIconKey[]
+  const cell = (on: boolean) =>
+    `flex h-9 w-9 items-center justify-center rounded-lg border transition ${on ? 'border-star-400 bg-star-400/15 text-star-ink' : 'border-space-700 text-ink-mute hover:border-ink-mute hover:text-ink'}`
+  return (
+    <div className="w-full space-y-1.5">
+      <p className="text-xs text-ink-mute">Icono {value ? `· ${CATEGORY_ICONS[value as CategoryIconKey]?.label ?? ''}` : '· automático según el nombre'}</p>
+      <div className="flex flex-wrap gap-1.5" role="radiogroup" aria-label="Icono de la categoría">
+        <button type="button" role="radio" aria-checked={!value} title="Automático" className={`${cell(!value)} w-auto px-2 text-xs`} onClick={() => onChange('')}>
+          <CategoryIcon icon={auto} className="mr-1" />Auto
+        </button>
+        {keys.map(k => (
+          <button type="button" key={k} role="radio" aria-checked={value === k} title={CATEGORY_ICONS[k].label} aria-label={CATEGORY_ICONS[k].label}
+            className={cell(value === k)} onClick={() => onChange(k)}>
+            <CategoryIcon icon={k} />
+          </button>
+        ))}
+      </div>
+    </div>
+  )
+}
 
 type Row = Category & { count: number }
 
@@ -70,9 +96,9 @@ export function Categories() {
       </div>
 
       <form onSubmit={add} className="glass flex flex-wrap gap-2 p-4">
-        <input className="input !w-16 text-center" placeholder="🛸" maxLength={4} value={icon} onChange={e => setIcon(e.target.value)} aria-label="Emoji" />
         <input className="input min-w-0 flex-1" maxLength={80} placeholder="Nueva categoría (ej. Hogar, Tecnología…)" value={name} onChange={e => setName(e.target.value)} />
         <button className="btn-primary">Añadir</button>
+        <IconPicker value={icon} name={name} onChange={setIcon} />
       </form>
 
       <ul className="glass divide-y divide-space-700">
@@ -80,25 +106,25 @@ export function Categories() {
         {rows.map((r, i) => (
           <li key={r.id} className="flex flex-wrap items-center gap-3 p-3">
             <div className="flex flex-col">
-              <button aria-label="Subir" className="text-xs text-ink-mute hover:text-ink disabled:opacity-20" disabled={i === 0} onClick={() => move(i, -1)}>▲</button>
-              <button aria-label="Bajar" className="text-xs text-ink-mute hover:text-ink disabled:opacity-20" disabled={i === rows.length - 1} onClick={() => move(i, 1)}>▼</button>
+              <button aria-label="Subir" className="text-xs text-ink-mute hover:text-ink disabled:opacity-20" disabled={i === 0} onClick={() => move(i, -1)}><ChevronUpIcon width={16} height={16} /></button>
+              <button aria-label="Bajar" className="text-xs text-ink-mute hover:text-ink disabled:opacity-20" disabled={i === rows.length - 1} onClick={() => move(i, 1)}><ChevronDownIcon width={16} height={16} /></button>
             </div>
             {editing === r.id ? (
               <>
-                <input className="input !w-16 text-center" maxLength={4} value={draft.icon} onChange={e => setDraft(d => ({ ...d, icon: e.target.value }))} />
                 <input className="input flex-1" maxLength={80} value={draft.name} onChange={e => setDraft(d => ({ ...d, name: e.target.value }))} autoFocus />
                 <button className="btn-primary !py-1.5" onClick={() => save(r.id)}>Guardar</button>
-                <button className="btn-ghost !py-1.5" onClick={() => setEditing(null)}>✕</button>
+                <button className="btn-ghost !py-1.5" aria-label="Cancelar" onClick={() => setEditing(null)}><CloseIcon /></button>
+                <IconPicker value={draft.icon} name={draft.name} onChange={v => setDraft(d => ({ ...d, icon: v }))} />
               </>
             ) : (
               <>
-                <span className="w-8 text-center text-xl">{r.icon || '•'}</span>
+                <span className="flex h-9 w-9 items-center justify-center rounded-lg bg-space-800 text-star-ink"><CategoryIcon icon={r.icon} name={r.name} slug={r.slug} width={20} height={20} /></span>
                 <div className="min-w-0 flex-1 basis-40">
                   <p className="font-medium leading-snug">{r.name}</p>
                   <p className="text-xs text-ink-mute">{r.count} producto{r.count === 1 ? '' : 's'}</p>
                 </div>
                 <div className="ml-auto flex gap-2">
-                  <button className="btn-ghost !py-1.5" onClick={() => { setEditing(r.id); setDraft({ name: r.name, icon: r.icon ?? '' }) }}>Editar</button>
+                  <button className="btn-ghost !py-1.5" onClick={() => { setEditing(r.id); setDraft({ name: r.name, icon: isCategoryIconKey(r.icon) ? r.icon : '' }) }}>Editar</button>
                   <button className="btn-danger !py-1.5" onClick={() => remove(r)}>Eliminar</button>
                 </div>
               </>

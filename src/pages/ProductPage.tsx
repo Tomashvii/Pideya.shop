@@ -9,7 +9,7 @@ import { EmptyState } from '../components/States'
 import { useCart } from '../context/CartContext'
 import { useStore } from '../context/StoreContext'
 import { formatCOP } from '../lib/format'
-import { whatsappUrl } from '../lib/whatsapp'
+import { buildOrderMessage, whatsappUrl } from '../lib/whatsapp'
 
 type Media = { type: 'image' | 'video'; src: string }
 
@@ -64,7 +64,7 @@ export function ProductPage() {
   )
   const buyNowUrl = whatsappUrl(
     settings.whatsapp_number,
-    `¡Hola! Quiero pedir:\n• ${quantity} x ${product.name} — ${formatCOP(product.final_price)} c/u\n*Total: ${formatCOP(product.final_price * quantity)}*\n${siteUrl(path)}`,
+    buildOrderMessage([{ name: product.name, unitPrice: product.final_price, quantity }], {}, settings.store_name, siteUrl(path)),
   )
 
   const addToCart = () => {
