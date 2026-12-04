@@ -1,6 +1,6 @@
 import { useState, type FormEvent } from 'react'
 import { Navigate } from 'react-router-dom'
-import { supabase, supabaseConfigured } from '../lib/supabase'
+import { supabase } from '../lib/supabase'
 import { useAuth } from '../lib/auth'
 import { Logo } from '../components/Logo'
 import { ThemeToggle } from '../components/ThemeToggle'
@@ -29,11 +29,6 @@ export function Login() {
         <div className="mb-2 flex justify-center"><Logo /></div>
         <p className="mb-6 text-center text-sm text-ink-mute">Centro de mando de la tienda</p>
 
-        {!supabaseConfigured && (
-          <p className="mb-5 border-l-2 border-star-500 pl-3 text-xs text-star-ink">
-            Falta configurar Supabase: crea <code>admin/.env.local</code> con VITE_SUPABASE_URL y VITE_SUPABASE_ANON_KEY.
-          </p>
-        )}
         {session && !isAdmin && !loading && (
           <div className="mb-5 border-l-2 border-danger pl-3 text-xs text-danger">
             {session.user.email} no tiene permisos de administrador.
