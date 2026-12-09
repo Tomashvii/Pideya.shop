@@ -5,6 +5,7 @@ import { useStore } from '../context/StoreContext'
 import { formatCOP } from '../lib/format'
 import type { CartItem } from '../lib/types'
 import { buildOrderMessage, whatsappUrl, type CustomerInfo } from '../lib/whatsapp'
+import { PaymentLogoRow } from './PaymentLogos'
 import { CloseIcon, MinusIcon, PlusIcon, TrashIcon, WhatsAppIcon } from './Icons'
 import { LogoMark } from './Logo'
 import { ProductImage } from './ProductMedia'
@@ -168,6 +169,7 @@ export function CartDrawer() {
                 <span className="font-mono text-2xl font-medium tracking-[-0.02em]">{formatCOP(total)}</span>
               </div>
               <p className="text-xs text-ink-mute">Aún no pagas nada. Primero confirmamos tu pedido por WhatsApp y luego coordinamos el pago.</p>
+              <PaymentLogoRow />
               <button type="submit" className="btn-whatsapp w-full" disabled={!items.length || !settings.whatsapp_number}>
                 <WhatsAppIcon /> Enviar pedido por WhatsApp
               </button>

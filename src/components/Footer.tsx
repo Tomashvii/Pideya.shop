@@ -3,6 +3,7 @@ import { useStore } from '../context/StoreContext'
 import { whatsappUrl } from '../lib/whatsapp'
 import { WhatsAppIcon } from './Icons'
 import { Logo } from './Logo'
+import { PaymentLogoRow } from './PaymentLogos'
 
 export function Footer() {
   const { categories, settings } = useStore()
@@ -14,6 +15,10 @@ export function Footer() {
           <p className="max-w-xs text-sm leading-relaxed text-ink-mute">
             Tienda online en Colombia. Eliges, armas tu carrito y confirmas el pedido con una persona real por WhatsApp.
           </p>
+          <div className="space-y-2 pt-2">
+            <h2 className="eyebrow">Medios de pago</h2>
+            <PaymentLogoRow />
+          </div>
         </div>
         <div>
           <h2 className="eyebrow mb-3">Categorías</h2>

@@ -1,6 +1,8 @@
 import { Link } from 'react-router-dom'
 import { CategoryChips } from '../components/CategoryChips'
 import { GalaxyBackground } from '../components/GalaxyBackground'
+import { LiveSalesSection } from '../components/LiveSales'
+import { PaymentMethodsSection } from '../components/PaymentMethods'
 import { ArrowRightIcon, BagIcon, ChatIcon, CheckIcon, WhatsAppIcon } from '../components/Icons'
 import { Price } from '../components/Price'
 import { ProductGrid } from '../components/ProductCard'
@@ -195,7 +197,11 @@ export function HomePage() {
               </Section>
             )}
 
+            <LiveSalesSection />
+
             <HowItWorks />
+
+            <PaymentMethodsSection />
 
             {featured.length > 0 && (
               <Section id="destacados" title="Elegidos por nosotros" note="Lo que más nos gusta del catálogo." link="/catalogo">
