@@ -4,7 +4,7 @@ import { useEffect } from 'react'
  * Etiquetas SEO por página. Actualiza las etiquetas que ya trae index.html
  * (así los rastreadores sin JavaScript, como la vista previa de WhatsApp, ven valores por defecto)
  * y Google, que sí ejecuta JavaScript, ve las de cada página.
- * VITE_SITE_URL define el dominio canónico (p.ej. https://pideya.shop).
+ * VITE_SITE_URL define el dominio canónico (p.ej. https://tekkobuy.com).
  */
 const SITE_URL = ((import.meta.env.VITE_SITE_URL as string | undefined) || '').replace(/\/$/, '')
 

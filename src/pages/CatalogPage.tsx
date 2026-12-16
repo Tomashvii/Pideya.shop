@@ -45,18 +45,18 @@ export function CatalogPage() {
 
   const title = category ? category.name : q ? `Resultados para “${q}”` : onlyPromo ? 'Ofertas' : 'Todo el catálogo'
   const seoTitle = category
-    ? `${category.name} · Compra online y pide por WhatsApp | PideYa.shop`
+    ? `${category.name} · Compra online y pide por WhatsApp | TEKKObuy.com`
     : onlyPromo
-      ? 'Ofertas y descuentos · PideYa.shop'
-      : 'Catálogo completo · PideYa.shop'
+      ? 'Ofertas y descuentos · TEKKObuy.com'
+      : 'Catálogo completo · TEKKObuy.com'
   const seoDescription = category
     ? `Productos de ${category.name.toLowerCase()} con precios en COP. Arma tu carrito y confirma tu pedido por WhatsApp en un minuto.`
-    : 'Explora todo el catálogo de PideYa.shop: tecnología, hogar, moda, belleza y más. Pide por WhatsApp sin crear cuenta.'
+    : 'Explora todo el catálogo de TEKKObuy.com: tecnología, hogar, moda, belleza y más. Pide por WhatsApp sin crear cuenta.'
 
   if (slug && !loading && !category)
     return (
       <div className="mx-auto max-w-7xl px-4 py-12 sm:px-6">
-        <Seo title="Categoría no encontrada · PideYa.shop" description="Esta categoría no existe." path={`/categoria/${slug}`} noindex />
+        <Seo title="Categoría no encontrada · TEKKObuy.com" description="Esta categoría no existe." path={`/categoria/${slug}`} noindex />
         <EmptyState title="Esta categoría no existe">
           <Link to="/catalogo" className="btn-primary">Ver todo el catálogo</Link>
         </EmptyState>
@@ -84,7 +84,7 @@ export function CatalogPage() {
 
       <div className="flex flex-wrap items-center gap-3">
         <label className="flex min-h-11 cursor-pointer items-center gap-2 rounded-xl border border-space-600 px-4 text-sm text-ink-soft">
-          <input type="checkbox" className="h-4 w-4 accent-[#ffb23f]" checked={onlyPromo} onChange={(e) => setParam('promo', e.target.checked ? '1' : null)} />
+          <input type="checkbox" className="h-4 w-4 accent-[#1e9bff]" checked={onlyPromo} onChange={(e) => setParam('promo', e.target.checked ? '1' : null)} />
           Solo promociones
         </label>
         <select

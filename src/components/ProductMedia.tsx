@@ -6,10 +6,10 @@ export function ProductImage({ src, alt, className = '', eager = false }: { src?
 }
 
 const palettes = [
-  ['#ffe2b0', '#c98a2e', '#1a1206'],
+  ['#bfe6ff', '#1e9bff', '#031233'],
   ['#dfe9ff', '#5b7fb0', '#0b1424'],
   ['#f3f4f6', '#7b8496', '#111726'],
-  ['#ffd2b8', '#b5603a', '#1c0f0a'],
+  ['#e4d2ff', '#8b4fe0', '#14072b'],
   ['#c9f0e4', '#3f8f7c', '#08201b'],
 ]
 
@@ -38,7 +38,7 @@ function PlanetPlaceholder({ seed, className }: { seed: string; className: strin
         )}
         <circle cx="15" cy="18" r="1.2" fill="#fff" />
         <circle cx="85" cy="80" r="1" fill="#fff" />
-        <circle cx="80" cy="15" r="1.5" fill="#ffb23f" />
+        <circle cx="80" cy="15" r="1.5" fill="#5cc0ff" />
       </svg>
     </div>
   )

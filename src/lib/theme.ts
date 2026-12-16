@@ -3,7 +3,7 @@ import { useCallback, useSyncExternalStore } from 'react'
 export type Theme = 'dark' | 'light'
 
 export const THEME_KEY = 'pideya.theme'
-const META_COLORS: Record<Theme, string> = { dark: '#070a12', light: '#f4f6fa' }
+const META_COLORS: Record<Theme, string> = { dark: '#030817', light: '#f2f6fd' }
 
 const read = (): Theme => (document.documentElement.dataset.theme === 'light' ? 'light' : 'dark')
 

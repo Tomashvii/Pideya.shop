@@ -5,7 +5,7 @@ import { MAX_VIDEO_MB, uploadMedia } from '../lib/storage'
 
 export function Settings() {
   const [whatsapp, setWhatsapp] = useState('')
-  const [storeName, setStoreName] = useState('PideYa.shop')
+  const [storeName, setStoreName] = useState('TEKKObuy.com')
   const [heroVideo, setHeroVideo] = useState('')
   const [uploading, setUploading] = useState(false)
   const [saving, setSaving] = useState(false)
@@ -29,7 +29,7 @@ export function Settings() {
     setSaving(true)
     const { error } = await supabase.from('settings').upsert([
       { key: 'whatsapp_number', value: digits },
-      { key: 'store_name', value: storeName.trim() || 'PideYa.shop' },
+      { key: 'store_name', value: storeName.trim() || 'TEKKObuy.com' },
       { key: 'hero_video', value: heroVideo.trim() },
     ])
     setSaving(false)
@@ -61,7 +61,7 @@ export function Settings() {
           <input id="wa" className="input" inputMode="tel" placeholder="573001234567" value={whatsapp} onChange={e => setWhatsapp(e.target.value)} />
           <p className="mt-1 text-xs text-ink-mute">Con indicativo de país (57 para Colombia), sin + ni espacios. Aquí llegan los pedidos de la tienda.</p>
           {digits.length >= 10 && (
-            <a className="mt-2 inline-block text-xs text-ice-300 underline" href={`https://wa.me/${digits}?text=${encodeURIComponent('Prueba desde el panel de PideYa.shop')}`} target="_blank" rel="noreferrer">
+            <a className="mt-2 inline-block text-xs text-ice-300 underline" href={`https://wa.me/${digits}?text=${encodeURIComponent('Prueba desde el panel de TEKKObuy.com')}`} target="_blank" rel="noreferrer">
               Probar enlace de WhatsApp ↗
             </a>
           )}

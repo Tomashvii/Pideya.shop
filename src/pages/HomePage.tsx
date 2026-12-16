@@ -3,6 +3,7 @@ import { CategoryChips } from '../components/CategoryChips'
 import { GalaxyBackground } from '../components/GalaxyBackground'
 import { LiveSalesSection } from '../components/LiveSales'
 import { PaymentMethodsSection } from '../components/PaymentMethods'
+import { StoreContactSection } from '../components/StoreQr'
 import { ArrowRightIcon, BagIcon, ChatIcon, CheckIcon, WhatsAppIcon } from '../components/Icons'
 import { Price } from '../components/Price'
 import { ProductGrid } from '../components/ProductCard'
@@ -12,7 +13,7 @@ import { EmptyState, LoadingGrid } from '../components/States'
 import { useStore } from '../context/StoreContext'
 import { discountPercent, formatCOP } from '../lib/format'
 import type { Product } from '../lib/types'
-import { whatsappUrl } from '../lib/whatsapp'
+import { STORE_SLOGAN } from '../lib/brand'
 
 function Section({
   id,
@@ -76,12 +77,22 @@ function Hero({ promoCount, spotlight, video }: { promoCount: number; spotlight?
       {/* Velo para que el texto siempre se lea sobre la galaxia */}
       <div className="pointer-events-none absolute inset-0 bg-gradient-to-r from-space-950 via-space-950/75 to-space-950/0 max-md:bg-gradient-to-b max-md:from-space-950/0 max-md:from-25% max-md:via-space-950/85 max-md:via-55% max-md:to-space-950" />
       <div className="relative mx-auto flex min-h-[min(760px,calc(100svh-64px))] max-w-7xl flex-col justify-center gap-10 px-4 pb-14 pt-52 sm:px-6 md:pt-20 lg:pb-20">
+        {/* Logo del cliente: insignia redonda con brillo azul. */}
+        <img
+          src="/tekko-logo.webp"
+          alt="TEKKO, tecnología que te conecta"
+          width={640}
+          height={640}
+          fetchPriority="high"
+          className="pointer-events-none absolute right-4 top-6 w-36 animate-enter rounded-full shadow-[0_0_60px_-6px_rgb(30_155_255/0.6)] [animation-delay:200ms] sm:w-44 md:hidden lg:right-6 lg:top-12 lg:block lg:w-[340px] xl:w-[380px]"
+        />
         <div className="max-w-2xl space-y-6">
+          <p className="eyebrow animate-enter text-ice-300">{STORE_SLOGAN}</p>
           <h1 id="hero-title" className="type-hero animate-enter [animation-delay:0ms]">
             Lo que buscas, pedido en un solo mensaje.
           </h1>
           <p className="type-lead max-w-xl animate-enter [animation-delay:120ms]">
-            Tecnología, hogar, moda y más. Envías tu carrito por WhatsApp y una persona te confirma pago y entrega. Sin crear cuenta.
+            Audífonos, smartwatches, carcasas, luces, accesorios y más. Envías tu carrito por WhatsApp y una persona te confirma pago y entrega. Sin crear cuenta.
           </p>
           <div className="flex animate-enter flex-wrap gap-3 [animation-delay:180ms]">
             <Link to="/catalogo" className="btn-primary px-6">
@@ -158,13 +169,13 @@ export function HomePage() {
   return (
     <>
       <Seo
-        title="PideYa.shop · Compra online y pide por WhatsApp en Colombia"
-        description="Tecnología, hogar, moda, belleza y más. Elige tus productos, arma tu carrito y confirma tu pedido por WhatsApp en un minuto. Sin registros ni pagos en línea."
+        title="TEKKObuy.com · Compra online y pide por WhatsApp en Colombia"
+        description="Tecnología que te conecta: audífonos, smartwatches, carcasas, luces y accesorios. Elige tus productos, arma tu carrito y confirma tu pedido por WhatsApp en un minuto. Sin registros ni pagos en línea."
         path="/"
         jsonLd={{
           '@context': 'https://schema.org',
           '@type': 'WebSite',
-          name: 'PideYa.shop',
+          name: 'TEKKObuy.com',
           url: siteUrl('/'),
           inLanguage: 'es-CO',
           potentialAction: {
@@ -216,22 +227,7 @@ export function HomePage() {
               !error && <EmptyState title="Pronto llegan los primeros productos" />
             )}
 
-            {settings.whatsapp_number && (
-              <section className="flex flex-col items-start justify-between gap-6 border-t border-space-700/60 pt-14 md:flex-row md:items-center">
-                <div className="space-y-2">
-                  <h2 className="type-section">¿Buscas algo que no ves aquí?</h2>
-                  <p className="text-ink-mute">Pregúntanos por WhatsApp. Te respondemos con disponibilidad y precio.</p>
-                </div>
-                <a
-                  href={whatsappUrl(settings.whatsapp_number, '¡Hola! Estoy buscando un producto que no vi en la tienda:')}
-                  target="_blank"
-                  rel="noreferrer"
-                  className="btn-whatsapp shrink-0"
-                >
-                  <WhatsAppIcon /> Preguntar por WhatsApp
-                </a>
-              </section>
-            )}
+            <StoreContactSection />
           </>
         )}
       </div>

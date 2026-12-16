@@ -1,9 +1,10 @@
 @import "tailwindcss";
 
 /*
-  PideYa.shop · dirección de arte "espacio profundo"
-  - Fondo negro azulado, nunca morado. Modo claro: "cielo al amanecer", papel frío.
-  - Un solo acento cálido (estrella ámbar) para acciones y precios.
+  TEKKObuy.com · identidad "tecnología que te conecta" (logo y flyer del cliente)
+  - Fondo azul marino profundo con brillo neón. Modo claro: papel frío azulado.
+  - Acento principal azul eléctrico (los tokens star-* conservan el nombre, pero ya son azules)
+    para acciones y precios. El logo combina cromado + azul eléctrico.
   - Verde WhatsApp solo para el botón de pedir.
   - Títulos: Bricolage Grotesque · Texto: Onest · Cifras y etiquetas: DM Mono.
   - El tema vive en <html data-theme="dark|light">. Cualquier bloque puede forzar
@@ -17,22 +18,24 @@
   --font-display: "Bricolage Grotesque", "Onest", ui-sans-serif, sans-serif;
   --font-mono: "DM Mono", ui-monospace, monospace;
 
-  --color-space-950: #070a12;
-  --color-space-900: #0b101b;
-  --color-space-800: #111726;
-  --color-space-700: #1e2638;
-  --color-space-600: #2a3245;
+  --color-space-950: #030817;
+  --color-space-900: #06102a;
+  --color-space-800: #0a1834;
+  --color-space-700: #16284f;
+  --color-space-600: #213a6b;
 
-  --color-ink: #eef1f7;
-  --color-ink-soft: #b4bccb;
-  --color-ink-mute: #8a93a8;
+  --color-ink: #eaf2ff;
+  --color-ink-soft: #b3c4e3;
+  --color-ink-mute: #8296bd;
 
-  --color-star-500: #ffb23f;
-  --color-star-400: #ffc56b;
-  --color-star-950: #1a1205;
-  /* Ámbar para TEXTO (precios en oferta, avisos): se oscurece en modo claro para leerse. */
-  --color-star-ink: #ffb23f;
-  --color-ice-300: #9fd3ff;
+  --color-star-500: #1e9bff;
+  --color-star-400: #5cc0ff;
+  --color-star-950: #01122b;
+  /* Azul para TEXTO (precios en oferta, avisos): se oscurece en modo claro para leerse. */
+  --color-star-ink: #4cb8ff;
+  --color-ice-300: #8fd8ff;
+  --color-neon-violet: #a855f7;
+  --color-neon-yellow: #ffe14d;
   --color-whatsapp: #25d366;
 
   --ease-out-quart: cubic-bezier(0.25, 1, 0.5, 1);
@@ -48,30 +51,30 @@
 
 [data-theme="dark"] {
   color-scheme: dark;
-  --color-space-950: #070a12;
-  --color-space-900: #0b101b;
-  --color-space-800: #111726;
-  --color-space-700: #1e2638;
-  --color-space-600: #2a3245;
-  --color-ink: #eef1f7;
-  --color-ink-soft: #b4bccb;
-  --color-ink-mute: #8a93a8;
-  --color-star-ink: #ffb23f;
-  --color-ice-300: #9fd3ff;
+  --color-space-950: #030817;
+  --color-space-900: #06102a;
+  --color-space-800: #0a1834;
+  --color-space-700: #16284f;
+  --color-space-600: #213a6b;
+  --color-ink: #eaf2ff;
+  --color-ink-soft: #b3c4e3;
+  --color-ink-mute: #8296bd;
+  --color-star-ink: #4cb8ff;
+  --color-ice-300: #8fd8ff;
 }
 
 [data-theme="light"] {
   color-scheme: light;
-  --color-space-950: #f4f6fa;
+  --color-space-950: #f2f6fd;
   --color-space-900: #ffffff;
   --color-space-800: #ffffff;
-  --color-space-700: #dde2ea;
-  --color-space-600: #c5ccd8;
-  --color-ink: #0c1120;
-  --color-ink-soft: #384156;
-  --color-ink-mute: #5b6478;
-  --color-star-ink: #9a5700;
-  --color-ice-300: #1f5fa8;
+  --color-space-700: #d9e3f3;
+  --color-space-600: #bccbe4;
+  --color-ink: #061230;
+  --color-ink-soft: #2e3f63;
+  --color-ink-mute: #53648a;
+  --color-star-ink: #0050c2;
+  --color-ice-300: #0b5cad;
 }
 
 /* Escala tipográfica: un solo lugar para tamaños, pesos, interlineado y tracking. */
@@ -126,7 +129,7 @@
   }
   h1, h2, h3 { text-wrap: balance; letter-spacing: -0.02em; }
   p { text-wrap: pretty; }
-  ::selection { background: rgb(255 178 63 / 0.35); color: inherit; }
+  ::selection { background: rgb(30 155 255 / 0.35); color: inherit; }
   :focus-visible { outline: 2px solid var(--color-star-400); outline-offset: 2px; border-radius: 6px; }
 }
 
@@ -139,6 +142,7 @@
 
   .btn-primary {
     @apply inline-flex min-h-11 items-center justify-center gap-2 rounded-xl bg-star-500 px-5 font-semibold text-star-950 disabled:cursor-not-allowed disabled:opacity-50;
+    box-shadow: 0 0 0 1px rgb(143 220 255 / 0.25) inset, 0 6px 22px -6px rgb(30 155 255 / 0.6);
     transition: background-color 160ms var(--ease-out-quart), transform 120ms var(--ease-out-quart);
   }
   .btn-ghost {
@@ -178,7 +182,7 @@
   z-index: -1;
   pointer-events: none;
   background-color: var(--color-space-950);
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='420' height='380' opacity='0.55'%3E%3Ccircle cx='120' cy='155' r='0.5' fill='%23ffe2b0'/%3E%3Ccircle cx='245' cy='79' r='0.5' fill='%23fff'/%3E%3Ccircle cx='10' cy='205' r='0.8' fill='%23fff'/%3E%3Ccircle cx='113' cy='266' r='0.8' fill='%23dfe7ff'/%3E%3Ccircle cx='399' cy='88' r='0.5' fill='%23dfe7ff'/%3E%3Ccircle cx='109' cy='13' r='0.8' fill='%23dfe7ff'/%3E%3Ccircle cx='99' cy='84' r='0.8' fill='%23dfe7ff'/%3E%3Ccircle cx='321' cy='374' r='0.8' fill='%23fff'/%3E%3Ccircle cx='310' cy='172' r='1' fill='%23fff'/%3E%3Ccircle cx='91' cy='126' r='1' fill='%23dfe7ff'/%3E%3Ccircle cx='45' cy='280' r='0.8' fill='%23fff'/%3E%3Ccircle cx='149' cy='293' r='0.8' fill='%23fff'/%3E%3Ccircle cx='211' cy='216' r='0.8' fill='%23ffe2b0'/%3E%3Ccircle cx='231' cy='82' r='0.6' fill='%23dfe7ff'/%3E%3Ccircle cx='132' cy='22' r='0.5' fill='%23fff'/%3E%3Ccircle cx='236' cy='320' r='0.8' fill='%23ffe2b0'/%3E%3Ccircle cx='358' cy='175' r='0.6' fill='%23fff'/%3E%3Ccircle cx='34' cy='211' r='0.6' fill='%23ffe2b0'/%3E%3Ccircle cx='141' cy='94' r='0.8' fill='%23ffe2b0'/%3E%3Ccircle cx='382' cy='301' r='0.8' fill='%23fff'/%3E%3Ccircle cx='165' cy='51' r='0.5' fill='%23fff'/%3E%3Ccircle cx='142' cy='298' r='0.6' fill='%23fff'/%3E%3Ccircle cx='169' cy='90' r='0.8' fill='%23ffe2b0'/%3E%3Ccircle cx='13' cy='21' r='0.8' fill='%23fff'/%3E%3Ccircle cx='146' cy='376' r='0.8' fill='%23fff'/%3E%3Ccircle cx='165' cy='147' r='0.8' fill='%23fff'/%3E%3Ccircle cx='396' cy='333' r='1' fill='%23fff'/%3E%3Ccircle cx='150' cy='316' r='0.6' fill='%23ffe2b0'/%3E%3C/svg%3E"), url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='700' height='640' opacity='0.8'%3E%3Ccircle cx='299' cy='139' r='0.8' fill='%23ffe2b0'/%3E%3Ccircle cx='613' cy='162' r='0.8' fill='%23fff'/%3E%3Ccircle cx='372' cy='45' r='1' fill='%23fff'/%3E%3Ccircle cx='373' cy='371' r='0.8' fill='%23fff'/%3E%3Ccircle cx='449' cy='212' r='1' fill='%23fff'/%3E%3Ccircle cx='116' cy='60' r='0.5' fill='%23fff'/%3E%3Ccircle cx='172' cy='609' r='0.6' fill='%23fff'/%3E%3Ccircle cx='559' cy='502' r='0.6' fill='%23dfe7ff'/%3E%3Ccircle cx='36' cy='125' r='0.8' fill='%23ffe2b0'/%3E%3Ccircle cx='667' cy='205' r='1' fill='%23fff'/%3E%3C/svg%3E");
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='420' height='380' opacity='0.55'%3E%3Ccircle cx='120' cy='155' r='0.5' fill='%23a8dcff'/%3E%3Ccircle cx='245' cy='79' r='0.5' fill='%23fff'/%3E%3Ccircle cx='10' cy='205' r='0.8' fill='%23fff'/%3E%3Ccircle cx='113' cy='266' r='0.8' fill='%23dfe7ff'/%3E%3Ccircle cx='399' cy='88' r='0.5' fill='%23dfe7ff'/%3E%3Ccircle cx='109' cy='13' r='0.8' fill='%23dfe7ff'/%3E%3Ccircle cx='99' cy='84' r='0.8' fill='%23dfe7ff'/%3E%3Ccircle cx='321' cy='374' r='0.8' fill='%23fff'/%3E%3Ccircle cx='310' cy='172' r='1' fill='%23fff'/%3E%3Ccircle cx='91' cy='126' r='1' fill='%23dfe7ff'/%3E%3Ccircle cx='45' cy='280' r='0.8' fill='%23fff'/%3E%3Ccircle cx='149' cy='293' r='0.8' fill='%23fff'/%3E%3Ccircle cx='211' cy='216' r='0.8' fill='%23a8dcff'/%3E%3Ccircle cx='231' cy='82' r='0.6' fill='%23dfe7ff'/%3E%3Ccircle cx='132' cy='22' r='0.5' fill='%23fff'/%3E%3Ccircle cx='236' cy='320' r='0.8' fill='%23a8dcff'/%3E%3Ccircle cx='358' cy='175' r='0.6' fill='%23fff'/%3E%3Ccircle cx='34' cy='211' r='0.6' fill='%23a8dcff'/%3E%3Ccircle cx='141' cy='94' r='0.8' fill='%23a8dcff'/%3E%3Ccircle cx='382' cy='301' r='0.8' fill='%23fff'/%3E%3Ccircle cx='165' cy='51' r='0.5' fill='%23fff'/%3E%3Ccircle cx='142' cy='298' r='0.6' fill='%23fff'/%3E%3Ccircle cx='169' cy='90' r='0.8' fill='%23a8dcff'/%3E%3Ccircle cx='13' cy='21' r='0.8' fill='%23fff'/%3E%3Ccircle cx='146' cy='376' r='0.8' fill='%23fff'/%3E%3Ccircle cx='165' cy='147' r='0.8' fill='%23fff'/%3E%3Ccircle cx='396' cy='333' r='1' fill='%23fff'/%3E%3Ccircle cx='150' cy='316' r='0.6' fill='%23a8dcff'/%3E%3C/svg%3E"), url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='700' height='640' opacity='0.8'%3E%3Ccircle cx='299' cy='139' r='0.8' fill='%23a8dcff'/%3E%3Ccircle cx='613' cy='162' r='0.8' fill='%23fff'/%3E%3Ccircle cx='372' cy='45' r='1' fill='%23fff'/%3E%3Ccircle cx='373' cy='371' r='0.8' fill='%23fff'/%3E%3Ccircle cx='449' cy='212' r='1' fill='%23fff'/%3E%3Ccircle cx='116' cy='60' r='0.5' fill='%23fff'/%3E%3Ccircle cx='172' cy='609' r='0.6' fill='%23fff'/%3E%3Ccircle cx='559' cy='502' r='0.6' fill='%23dfe7ff'/%3E%3Ccircle cx='36' cy='125' r='0.8' fill='%23a8dcff'/%3E%3Ccircle cx='667' cy='205' r='1' fill='%23fff'/%3E%3C/svg%3E");
 }
 
 /* De día las estrellas se vuelven polvo tenue sobre papel. */
@@ -190,6 +194,43 @@
 
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; }
+}
+
+/* Logotipo: letras cromadas y azul eléctrico, como el logo del cliente. */
+.logo-chrome {
+  background: linear-gradient(180deg, #ffffff 0%, #dfe6f2 40%, #8592ab 52%, #f4f7fc 78%, #b9c4d8 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+.logo-electric {
+  background: linear-gradient(180deg, #9fe2ff 0%, #2aa6ff 45%, #0b5be0 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  filter: drop-shadow(0 0 6px rgb(30 155 255 / 0.45));
+}
+[data-theme="light"] .logo-chrome {
+  background-image: linear-gradient(180deg, #5d6c8a 0%, #1b2746 50%, #44547a 100%);
+}
+[data-theme="light"] .logo-electric { filter: none; }
+
+/* Borde neón: un brillo azul a violeta, como los aros de luz del flyer. */
+.neon-ring {
+  position: relative;
+  isolation: isolate;
+}
+.neon-ring::before {
+  content: "";
+  position: absolute;
+  inset: -1px;
+  z-index: -1;
+  border-radius: inherit;
+  padding: 1px;
+  background: linear-gradient(135deg, #1e9bff, #a855f7 55%, #25d366);
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
 }
 
 .scrollbar-none { scrollbar-width: none; }
