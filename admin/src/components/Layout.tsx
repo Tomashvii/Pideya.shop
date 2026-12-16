@@ -7,6 +7,7 @@ import { ThemeToggle } from './ThemeToggle'
 const links = [
   { to: '/productos', label: 'Productos' },
   { to: '/categorias', label: 'Categorías' },
+  { to: '/pagos', label: 'Medios de pago' },
   { to: '/ajustes', label: 'Ajustes' },
 ]
 

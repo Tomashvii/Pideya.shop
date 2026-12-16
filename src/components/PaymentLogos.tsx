@@ -1,8 +1,9 @@
 import type { SVGProps } from 'react'
+import { usePaymentMethods, type PaymentMethod } from '../lib/paymentMethods'
 
 /*
   Logos de los medios de pago, dibujados en SVG con los colores de cada marca.
-  Si el cliente consigue los archivos oficiales, basta con cambiar estos SVG por <img>.
+  El admin puede subir el logo oficial en "Medios de pago"; estos SVG se usan mientras no haya foto.
   - Bre-B: degradado de azul a verde eléctrico (manual de identidad del Banco de la República).
   - Nequi: morado oscuro con acento rosado.
   - Bancolombia: símbolo de tres barras y amarillo de marca.
@@ -55,19 +56,39 @@ export function BancolombiaLogo(p: LogoProps) {
   )
 }
 
-export const paymentMethods = [
-  { id: 'breb', name: 'Bre-B', Logo: BreBLogo, detail: 'Transferencia inmediata con tu llave, desde cualquier banco o billetera.' },
-  { id: 'nequi', name: 'Nequi', Logo: NequiLogo, detail: 'Pagas desde la app en segundos, a cualquier hora.' },
-  { id: 'bancolombia', name: 'Bancolombia', Logo: BancolombiaLogo, detail: 'Transferencia a cuenta o pago con código QR.' },
-] as const
+const normalize = (s: string) => s.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/[^a-z0-9]/g, '')
+
+const builtin: Record<string, (p: LogoProps) => React.JSX.Element> = {
+  breb: BreBLogo,
+  nequi: NequiLogo,
+  bancolombia: BancolombiaLogo,
+}
+
+/**
+ * Logo de un medio de pago: la foto que subió el admin; si no hay, el SVG incluido para
+ * Bre-B, Nequi o Bancolombia; y si tampoco, el nombre en texto.
+ */
+export function PaymentLogo({ method, className = '' }: { method: PaymentMethod; className?: string }) {
+  if (method.logo_url)
+    return <img src={method.logo_url} alt={method.name} loading="lazy" decoding="async" className={`object-contain ${className}`} />
+  const Svg = builtin[normalize(method.name)]
+  if (Svg) return <Svg className={className} />
+  return (
+    <span className={`flex items-center justify-center text-center font-display font-bold leading-none tracking-tight text-[#111726] ${className}`}>
+      {method.name}
+    </span>
+  )
+}
 
 /** Fila compacta de logos (pie de página, carrito). */
 export function PaymentLogoRow({ className = '' }: { className?: string }) {
+  const methods = usePaymentMethods()
+  if (!methods?.length) return null
   return (
     <ul className={`flex flex-wrap items-center gap-2 ${className}`} aria-label="Medios de pago aceptados">
-      {paymentMethods.map(({ id, name, Logo }) => (
-        <li key={id} className="flex h-9 w-[84px] items-center justify-center rounded-lg bg-white px-2 ring-1 ring-black/5" title={name}>
-          <Logo className="h-6 w-full" />
+      {methods.map((m) => (
+        <li key={m.id} className="flex h-9 w-[84px] items-center justify-center overflow-hidden rounded-lg bg-white px-2 text-xs ring-1 ring-black/5" title={m.name}>
+          <PaymentLogo method={m} className="h-6 w-full" />
         </li>
       ))}
     </ul>

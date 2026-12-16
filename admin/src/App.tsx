@@ -8,6 +8,7 @@ import { Products } from './pages/Products'
 import { ProductForm } from './pages/ProductForm'
 import { Categories } from './pages/Categories'
 import { Settings } from './pages/Settings'
+import { PaymentMethods } from './pages/PaymentMethods'
 import { SparkIcon } from './components/Icons'
 
 function RequireAdmin() {
@@ -31,6 +32,7 @@ export default function App() {
                 <Route path="/productos/nuevo" element={<ProductForm />} />
                 <Route path="/productos/:id" element={<ProductForm key="edit" />} />
                 <Route path="/categorias" element={<Categories />} />
+                <Route path="/pagos" element={<PaymentMethods />} />
                 <Route path="/ajustes" element={<Settings />} />
               </Route>
             </Route>

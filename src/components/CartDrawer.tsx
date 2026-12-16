@@ -161,6 +161,27 @@ export function CartDrawer() {
                 <input className="input" placeholder="Dirección de entrega" value={customer.address} onChange={update('address')} autoComplete="street-address" />
                 <textarea className="input min-h-16 resize-y" placeholder="Notas (talla, color, horario...)" value={customer.notes} onChange={update('notes')} />
               </fieldset>
+
+              <section aria-labelledby="antes-de-enviar" className="space-y-3 rounded-xl border border-space-700 bg-space-950 p-4">
+                <h3 id="antes-de-enviar" className="eyebrow">Antes de enviar tu pedido</h3>
+                <ol className="space-y-2 text-sm text-ink-soft">
+                  {[
+                    'Te llega a WhatsApp con productos, cantidades y total. Solo presionas Enviar.',
+                    'Te confirmamos disponibilidad y los detalles de la entrega.',
+                    'Pagas con el medio que prefieras y nos envías el comprobante por el mismo chat.',
+                    'Despachamos tu pedido y te avisamos cuando va en camino.',
+                  ].map((t, i) => (
+                    <li key={t} className="flex gap-2.5">
+                      <span className="font-mono text-xs leading-5 text-star-ink">0{i + 1}</span>
+                      <span>{t}</span>
+                    </li>
+                  ))}
+                </ol>
+                <div className="space-y-2 border-t border-space-700 pt-3">
+                  <p className="text-xs text-ink-mute">Medios de pago que recibimos</p>
+                  <PaymentLogoRow />
+                </div>
+              </section>
             </div>
 
             <div className="space-y-3 border-t border-space-700 px-5 pb-[max(1rem,env(safe-area-inset-bottom))] pt-4">
@@ -168,8 +189,7 @@ export function CartDrawer() {
                 <span className="eyebrow">Total</span>
                 <span className="font-mono text-2xl font-medium tracking-[-0.02em]">{formatCOP(total)}</span>
               </div>
-              <p className="text-xs text-ink-mute">Aún no pagas nada. Primero confirmamos tu pedido por WhatsApp y luego coordinamos el pago.</p>
-              <PaymentLogoRow />
+              <p className="text-xs text-ink-mute">Aún no pagas nada: primero confirmamos tu pedido por WhatsApp.</p>
               <button type="submit" className="btn-whatsapp w-full" disabled={!items.length || !settings.whatsapp_number}>
                 <WhatsAppIcon /> Enviar pedido por WhatsApp
               </button>

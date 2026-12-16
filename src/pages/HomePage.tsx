@@ -197,34 +197,40 @@ export function HomePage() {
           <LoadingGrid />
         ) : (
           <>
-            {promos.length > 0 && (
-              <Section
-                id="promos"
-                note={nextPromoEnd ? `Precios rebajados hasta el ${new Date(nextPromoEnd).toLocaleDateString('es-CO', { day: 'numeric', month: 'long' })}.` : 'Precios rebajados por tiempo limitado.'}
-                title="Ofertas que no se quedan mucho tiempo"
-                link="/catalogo?promo=1"
-                linkLabel="Ver todas las ofertas"
-              >
-                <ProductGrid products={promos.slice(0, 8)} />
-              </Section>
-            )}
-
-            <HowItWorks />
-
-            <PaymentMethodsSection />
-
-            {featured.length > 0 && (
-              <Section id="destacados" title="Elegidos por nosotros" note="Lo que más nos gusta del catálogo." link="/catalogo">
-                <ProductGrid products={featured.slice(0, 8)} />
-              </Section>
-            )}
-            {latest.length > 0 ? (
-              <Section id="nuevos" title="Recién llegados" link="/catalogo">
-                <ProductGrid products={latest} />
-              </Section>
-            ) : (
-              !error && <EmptyState title="Pronto llegan los primeros productos" />
-            )}
+            {(() => {
+              // Catálogo e información intercalados: catálogo, cómo pedir, catálogo, medios de pago, catálogo.
+              // Si hay menos bloques de productos, la información que sobra va al final.
+              const catalog = [
+                promos.length > 0 && (
+                  <Section
+                    key="promos"
+                    id="promos"
+                    note={nextPromoEnd ? `Precios rebajados hasta el ${new Date(nextPromoEnd).toLocaleDateString('es-CO', { day: 'numeric', month: 'long' })}.` : 'Precios rebajados por tiempo limitado.'}
+                    title="Ofertas que no se quedan mucho tiempo"
+                    link="/catalogo?promo=1"
+                    linkLabel="Ver todas las ofertas"
+                  >
+                    <ProductGrid products={promos.slice(0, 8)} />
+                  </Section>
+                ),
+                featured.length > 0 && (
+                  <Section key="destacados" id="destacados" title="Elegidos por nosotros" note="Lo que más nos gusta del catálogo." link="/catalogo">
+                    <ProductGrid products={featured.slice(0, 8)} />
+                  </Section>
+                ),
+                latest.length > 0 && (
+                  <Section key="nuevos" id="nuevos" title="Recién llegados" link="/catalogo">
+                    <ProductGrid products={latest} />
+                  </Section>
+                ),
+              ].filter(Boolean)
+              const info = [<HowItWorks key="como" />, <PaymentMethodsSection key="pagos" />]
+              return [
+                ...catalog.flatMap((block, i) => [block, info[i]]),
+                ...info.slice(catalog.length),
+              ]
+            })()}
+            {latest.length === 0 && !error && <EmptyState title="Pronto llegan los primeros productos" />}
 
             <StoreContactSection />
           </>
