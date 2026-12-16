@@ -1,4 +1,4 @@
-# PideYa.shop · Panel de administración
+# TEKKObuy.com · Panel de administración
 
 App independiente (React + TypeScript + Vite + Tailwind v4 + Supabase) para gestionar el catálogo de la tienda.
 

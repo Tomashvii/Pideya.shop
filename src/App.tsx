@@ -46,7 +46,7 @@ export default function App() {
                 path="*"
                 element={
                   <div className="mx-auto max-w-7xl px-4 py-12 sm:px-6">
-                    <Seo title="Página no encontrada · PideYa.shop" description="Esta página no existe." path="/404" noindex />
+                    <Seo title="Página no encontrada · TEKKObuy.com" description="Esta página no existe." path="/404" noindex />
                     <EmptyState title="Esta página se perdió en el espacio">
                       <Link to="/" className="btn-primary">Volver al inicio</Link>
                     </EmptyState>

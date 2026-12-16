@@ -36,7 +36,7 @@ export function ProductPage() {
   if (!product)
     return (
       <div className="mx-auto max-w-7xl px-4 py-12 sm:px-6">
-        <Seo title="Producto no disponible · PideYa.shop" description="Este producto ya no está disponible." path={`/producto/${slug}`} noindex />
+        <Seo title="Producto no disponible · TEKKObuy.com" description="Este producto ya no está disponible." path={`/producto/${slug}`} noindex />
         <EmptyState title="Este producto ya no está disponible">
           <p className="text-ink-mute">Puede que se haya agotado o descontinuado.</p>
           <Link to="/catalogo" className="btn-primary">Ver el catálogo</Link>
@@ -73,12 +73,12 @@ export function ProductPage() {
     open()
   }
 
-  const description = product.description?.trim() || `${product.name} en PideYa.shop.`
+  const description = product.description?.trim() || `${product.name} en TEKKObuy.com.`
 
   return (
     <div className="mx-auto max-w-7xl space-y-20 px-4 pb-28 pt-6 sm:px-6 md:pb-10">
       <Seo
-        title={`${product.name} · ${formatCOP(product.final_price)} | PideYa.shop`}
+        title={`${product.name} · ${formatCOP(product.final_price)} | TEKKObuy.com`}
         description={`${onSale ? `Antes ${formatCOP(product.price)}, hoy ${formatCOP(product.final_price)}. ` : ''}${description} Pídelo por WhatsApp.`}
         path={path}
         image={product.images[0]}

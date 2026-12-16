@@ -1,0 +1,26 @@
+# Mantiene activo el proyecto Supabase (el plan gratis lo pausa tras ~7 días sin uso).
+# Hace una consulta pequeña a la API pública cada 3 días. La URL y la clave anon son
+# públicas (las mismas de src/lib/supabase.ts); se pueden sobreescribir con secretos del repo.
+name: Supabase keepalive
+
+on:
+  schedule:
+    - cron: '17 13 */3 * *' # cada 3 días, 8:17 a. m. hora de Bogotá
+  workflow_dispatch:
+
+permissions: {}
+
+jobs:
+  ping:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Consultar Supabase
+        env:
+          SUPABASE_URL: ${{ secrets.SUPABASE_URL || 'https://dgeeswytppauafyoghfq.supabase.co' }}
+          SUPABASE_ANON_KEY: ${{ secrets.SUPABASE_ANON_KEY || 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImRnZWVzd3l0cHBhdWFmeW9naGZxIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTYxNzA4MDYsImV4cCI6MjExMTc0NjgwNn0.vtKJSivCOOCQOvtmh1F2DqfzLDd7PIR2UTNtVAmHV2I' }}
+        run: |
+          code=$(curl -s -o /dev/null -w '%{http_code}' \
+            "$SUPABASE_URL/rest/v1/categories?select=id&limit=1" \
+            -H "apikey: $SUPABASE_ANON_KEY" -H "Authorization: Bearer $SUPABASE_ANON_KEY")
+          echo "Respuesta de Supabase: $code"
+          test "$code" = "200"

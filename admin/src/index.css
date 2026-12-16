@@ -8,19 +8,19 @@
   --font-display: "Bricolage Grotesque", "Onest", system-ui, sans-serif;
   --font-sans: "Onest", system-ui, sans-serif;
   --font-mono: "DM Mono", ui-monospace, monospace;
-  --color-space-950: #070a12;
-  --color-space-900: #0b101b;
-  --color-space-800: #111726;
-  --color-space-700: #1e2638;
-  --color-space-600: #2a3245;
-  --color-ink: #eef1f7;
-  --color-ink-soft: #b4bccb;
-  --color-ink-mute: #8a93a8;
-  --color-star-500: #ffb23f;
-  --color-star-400: #ffc56b;
-  --color-star-950: #1a1205;
-  --color-star-ink: #ffb23f;
-  --color-ice-300: #9fd3ff;
+  --color-space-950: #030817;
+  --color-space-900: #06102a;
+  --color-space-800: #0a1834;
+  --color-space-700: #16284f;
+  --color-space-600: #213a6b;
+  --color-ink: #eaf2ff;
+  --color-ink-soft: #b3c4e3;
+  --color-ink-mute: #8296bd;
+  --color-star-500: #1e9bff;
+  --color-star-400: #5cc0ff;
+  --color-star-950: #01122b;
+  --color-star-ink: #4cb8ff;
+  --color-ice-300: #8fd8ff;
   --color-danger: #fda4af;
   --color-ok: #6ee7b7;
 }
@@ -28,16 +28,16 @@
 [data-theme="dark"] { color-scheme: dark; }
 [data-theme="light"] {
   color-scheme: light;
-  --color-space-950: #f4f6fa;
+  --color-space-950: #f2f6fd;
   --color-space-900: #ffffff;
-  --color-space-800: #eef1f6;
-  --color-space-700: #dde2ea;
-  --color-space-600: #c5ccd8;
-  --color-ink: #0c1120;
-  --color-ink-soft: #384156;
-  --color-ink-mute: #5b6478;
-  --color-star-ink: #9a5700;
-  --color-ice-300: #1f5fa8;
+  --color-space-800: #eaf0fa;
+  --color-space-700: #d9e3f3;
+  --color-space-600: #bccbe4;
+  --color-ink: #061230;
+  --color-ink-soft: #2e3f63;
+  --color-ink-mute: #53648a;
+  --color-star-ink: #0050c2;
+  --color-ice-300: #0b5cad;
   --color-danger: #be123c;
   --color-ok: #047857;
 }
@@ -85,3 +85,20 @@ h1, h2, h3 { letter-spacing: -0.02em; }
 /* Estrellas estáticas de fondo (sin parpadeo: es una herramienta de trabajo). */
 .star { position: absolute; border-radius: 9999px; background: white; opacity: 0.3; }
 [data-theme="light"] .star { background: #1e2638; opacity: 0.12; }
+
+/* Logotipo TEKKObuy.com (igual que en la tienda). */
+.logo-chrome {
+  background: linear-gradient(180deg, #ffffff 0%, #dfe6f2 40%, #8592ab 52%, #f4f7fc 78%, #b9c4d8 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+.logo-electric {
+  background: linear-gradient(180deg, #9fe2ff 0%, #2aa6ff 45%, #0b5be0 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+[data-theme="light"] .logo-chrome {
+  background-image: linear-gradient(180deg, #5d6c8a 0%, #1b2746 50%, #44547a 100%);
+}

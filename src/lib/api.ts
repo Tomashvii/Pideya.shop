@@ -37,7 +37,7 @@ export async function fetchProducts(): Promise<Product[]> {
 }
 
 export async function fetchSettings(): Promise<StoreSettings> {
-  const defaults: StoreSettings = { whatsapp_number: FALLBACK_WHATSAPP, store_name: 'PideYa.shop', hero_video: HERO_VIDEO }
+  const defaults: StoreSettings = { whatsapp_number: FALLBACK_WHATSAPP, store_name: 'TEKKObuy.com', hero_video: HERO_VIDEO }
   if (!supabase) return defaults
   const { data, error } = await supabase.from('settings').select('key,value')
   if (error) return defaults

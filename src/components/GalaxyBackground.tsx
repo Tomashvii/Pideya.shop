@@ -28,8 +28,8 @@ export function GalaxyBackground({ video }: { video?: string }) {
 
 type Particle = { r: number; a: number; size: number; color: string; alpha: number; speed: number; drift: number }
 
-const CORE = ['#fff4dc', '#ffe2b0', '#ffd08a']
-const ARMS = ['#ffffff', '#dfe9ff', '#9fd3ff', '#ffe2b0']
+const CORE = ['#eaf8ff', '#a8e0ff', '#5cc0ff']
+const ARMS = ['#ffffff', '#cfe6ff', '#4fb4ff', '#1e9bff', '#b48cff']
 
 function makeParticles(count: number): Particle[] {
   const arms = 3
@@ -97,9 +97,9 @@ function GalaxyCanvas() {
 
       // Halo del núcleo
       const glow = ctx.createRadialGradient(cx, cy, 0, cx, cy, radius * 0.45)
-      glow.addColorStop(0, 'rgba(255, 220, 160, 0.45)')
-      glow.addColorStop(0.3, 'rgba(255, 178, 63, 0.12)')
-      glow.addColorStop(1, 'rgba(255, 178, 63, 0)')
+      glow.addColorStop(0, 'rgba(150, 215, 255, 0.45)')
+      glow.addColorStop(0.3, 'rgba(30, 155, 255, 0.14)')
+      glow.addColorStop(1, 'rgba(30, 155, 255, 0)')
       ctx.fillStyle = glow
       ctx.fillRect(0, 0, width, height)
 
