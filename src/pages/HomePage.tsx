@@ -1,12 +1,12 @@
 import { Link } from 'react-router-dom'
 import { CategoryChips } from '../components/CategoryChips'
 import { GalaxyBackground } from '../components/GalaxyBackground'
-import { LiveSalesSection } from '../components/LiveSales'
 import { PaymentMethodsSection } from '../components/PaymentMethods'
 import { ArrowRightIcon, BagIcon, ChatIcon, CheckIcon, WhatsAppIcon } from '../components/Icons'
 import { Price } from '../components/Price'
 import { ProductGrid } from '../components/ProductCard'
 import { ProductImage } from '../components/ProductMedia'
+import { SalesCounter } from '../components/SalesCounter'
 import { Seo, siteUrl } from '../components/Seo'
 import { EmptyState, LoadingGrid } from '../components/States'
 import { useStore } from '../context/StoreContext'
@@ -100,6 +100,7 @@ function Hero({ promoCount, spotlight, video }: { promoCount: number; spotlight?
               </li>
             ))}
           </ul>
+          <SalesCounter className="animate-enter [animation-delay:300ms]" />
         </div>
         {spotlight && (
           <div className="animate-enter [animation-delay:320ms] lg:absolute lg:bottom-16 lg:right-6">
@@ -196,8 +197,6 @@ export function HomePage() {
                 <ProductGrid products={promos.slice(0, 8)} />
               </Section>
             )}
-
-            <LiveSalesSection />
 
             <HowItWorks />
 

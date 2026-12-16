@@ -3,7 +3,6 @@ import { BrowserRouter, Link, Route, Routes, useLocation } from 'react-router-do
 import { CartDrawer } from './components/CartDrawer'
 import { Footer } from './components/Footer'
 import { Header } from './components/Header'
-import { LiveSaleToast } from './components/LiveSales'
 import { Seo } from './components/Seo'
 import { EmptyState } from './components/States'
 import { CartProvider } from './context/CartContext'
@@ -58,7 +57,6 @@ export default function App() {
           </main>
           <Footer />
           <CartDrawer />
-          <LiveSaleToast />
         </CartProvider>
       </StoreProvider>
     </BrowserRouter>

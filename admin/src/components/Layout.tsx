@@ -1,6 +1,7 @@
 import { NavLink, Outlet } from 'react-router-dom'
 import { useAuth } from '../lib/auth'
 import { Logo } from './Logo'
+import { SalesButton } from './SalesButton'
 import { ThemeToggle } from './ThemeToggle'
 
 const links = [
@@ -27,6 +28,7 @@ export function Layout() {
           </nav>
           <div className="ml-auto flex items-center gap-2 text-sm">
             <span className="mr-1 hidden max-w-56 truncate text-ink-mute md:inline">{session?.user.email}</span>
+            <SalesButton />
             <ThemeToggle />
             <button className="btn-ghost !py-1.5" onClick={signOut}>Salir</button>
           </div>
