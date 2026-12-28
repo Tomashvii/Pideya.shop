@@ -15,7 +15,7 @@ Stack: React + TypeScript + Vite + Tailwind CSS v4 + Supabase.
 - **Catálogo real por defecto**: `npm run dev` y `npm run build` leen los productos de Supabase (lo que se carga en el admin).
 - **Versión demo para mostrar al cliente**: `npm run dev:demo` (o `npm run build:demo`, que genera `dist-demo/`) muestra los productos de ejemplo de `src/lib/demoData.ts`.
 
-El panel de administración vive en `admin/` (app aparte) y el esquema SQL en `supabase/migrations/`.
+El panel de administración vive en `admin/` (app aparte) y los cambios recientes de la base en `supabase/migrations/`. El esquema base se guarda fuera del repositorio.
 
 ## Desarrollo
 
@@ -27,12 +27,23 @@ npm run dev
 
 `npm run build` genera `dist/` listo para Vercel, Netlify o cualquier hosting estático (incluye `vercel.json` y `public/_redirects` para las rutas del SPA).
 
+## Publicar en Vercel
+
+Son dos proyectos de Vercel sobre este mismo repositorio. No hace falta configurar variables: ambos usan el Supabase actual por defecto.
+
+| Proyecto | Root Directory | Dominio |
+| --- | --- | --- |
+| Tienda | `./` | `tekkobuy.com` |
+| Panel admin | `admin` | `admin.tekkobuy.com` |
+
+Al pasar al Supabase del cliente, define `VITE_SUPABASE_URL` y `VITE_SUPABASE_ANON_KEY` en los dos proyectos y los secretos `SUPABASE_URL` y `SUPABASE_ANON_KEY` en GitHub (los usa el cron que evita la pausa).
+
 ## Diseño, fondo animado y SEO
 
-- Dirección de arte "espacio profundo": fondo negro azulado, acento ámbar, verde WhatsApp solo para pedir. Tipografías Bricolage Grotesque, Onest y DM Mono.
+- Dirección de arte "espacio profundo": fondo azul marino, acento azul eléctrico, verde WhatsApp solo para pedir. Tipografías Bricolage Grotesque, Onest y DM Mono.
 - La portada muestra una galaxia animada en canvas (se pausa fuera de pantalla y respeta "reducir movimiento"). Desde **Admin → Ajustes → Fondo de la portada** puedes subir un video corto que la reemplaza (se guarda en `settings.hero_video`; también sirve `VITE_HERO_VIDEO_URL`).
 - SEO: título, descripción, canonical y Open Graph por página, datos estructurados (`WebSite`, `Product`, `BreadcrumbList`) e imagen para compartir en `public/og-image.png`.
-- Define `VITE_SITE_URL` (p.ej. `https://tekkobuy.com`) para que `npm run build` genere `dist/sitemap.xml` y `dist/robots.txt` con todas las categorías y productos.
+- `npm run build` genera `dist/sitemap.xml` y `dist/robots.txt` con todas las categorías y productos, y pone el dominio completo en la imagen que se ve al compartir por WhatsApp. En Vercel el dominio se detecta solo; en otro hosting define `VITE_SITE_URL` (p.ej. `https://tekkobuy.com`).
 
 ## Datos que lee la tienda (Supabase)
 
@@ -42,7 +53,7 @@ npm run dev
 | `products_public` (vista) | Productos activos con `promo_active` y `final_price` calculados. Columnas: `images text[]`, `videos text[]`, `price`, `promo_price`, `promo_label`, `promo_ends_at`, `featured`, `stock`. |
 | `settings` | `whatsapp_number` (formato 57XXXXXXXXXX, sin +) y `store_name`. |
 
-Si `settings.whatsapp_number` está vacío, se usa `VITE_WHATSAPP_NUMBER` (por defecto el placeholder `573000000000`).
+Si `settings.whatsapp_number` está vacío, se usa `VITE_WHATSAPP_NUMBER` (por defecto el de TEKKO, `573203928752`).
 
 ## Rutas
 

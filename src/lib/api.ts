@@ -2,7 +2,7 @@ import { supabase } from './supabase'
 import { demoCategories, demoProducts } from './demoData'
 import type { Category, Product, StoreSettings } from './types'
 
-const FALLBACK_WHATSAPP = (import.meta.env.VITE_WHATSAPP_NUMBER as string | undefined) || '573000000000'
+const FALLBACK_WHATSAPP = (import.meta.env.VITE_WHATSAPP_NUMBER as string | undefined) || '573203928752'
 
 const HERO_VIDEO = (import.meta.env.VITE_HERO_VIDEO_URL as string | undefined) || ''
 
