@@ -50,3 +50,10 @@ Si `settings.whatsapp_number` está vacío, se usa `VITE_WHATSAPP_NUMBER` (por d
 - `/catalogo?q=texto&promo=1&orden=precio-asc` catálogo y búsqueda
 - `/categoria/:slug` productos de una categoría
 - `/producto/:slug` detalle de producto
+
+## Vista previa en GitHub Pages
+
+Cada cambio en `main` se publica solo con `.github/workflows/pages.yml` (Settings → Pages → Source: **GitHub Actions**):
+
+- Tienda real: https://tomashvii.github.io/Pideya.shop/
+- Demo con productos de ejemplo: https://tomashvii.github.io/Pideya.shop/demo/

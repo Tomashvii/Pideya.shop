@@ -1,0 +1,59 @@
+# Publica la tienda en GitHub Pages para mostrarla al cliente:
+#   https://tomashvii.github.io/Pideya.shop/       catálogo real (Supabase)
+#   https://tomashvii.github.io/Pideya.shop/demo/  productos de ejemplo
+# Requiere Settings → Pages → Source: "GitHub Actions".
+name: Publicar en GitHub Pages
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    env:
+      SITE: https://tomashvii.github.io/Pideya.shop
+      BASE: /Pideya.shop
+      VITE_WHATSAPP_NUMBER: "573203928752" # chat de TEKKO, lo usa la demo
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npx tsc -b
+      - name: Compilar tienda real
+        run: VITE_SITE_URL="$SITE" npx vite build --base="$BASE/"
+      - name: Compilar demo
+        run: VITE_SITE_URL="$SITE/demo" npx vite build --mode demo --base="$BASE/demo/" --outDir dist/demo
+      - name: Imagen para compartir y rutas internas
+        run: |
+          # WhatsApp necesita la URL completa de la imagen.
+          sed -i -E "s#content=\"[^\"]*/og-image\.png\"#content=\"$SITE/og-image.png\"#" dist/index.html dist/demo/index.html
+          # GitHub Pages sirve un solo 404.html: abre la tienda o la demo según la ruta.
+          node scripts/pages-404.mjs
+      - uses: actions/upload-pages-artifact@v5
+        with:
+          path: dist
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v5
