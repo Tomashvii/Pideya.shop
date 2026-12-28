@@ -4,7 +4,7 @@ App independiente (React + TypeScript + Vite + Tailwind v4 + Supabase) para gest
 
 ## Puesta en marcha
 
-1. Ejecuta `../supabase/migrations/0001_init.sql` en Supabase (SQL Editor → Run).
+1. Ejecuta el esquema completo de la base (`esquema-completo.sql`, guardado fuera del repositorio) en Supabase (SQL Editor → Run).
 2. Crea tu usuario en **Authentication → Users → Add user** y hazlo admin:
    ```sql
    insert into public.admins(user_id) select id from auth.users where email = 'TU_EMAIL';

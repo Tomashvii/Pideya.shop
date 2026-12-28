@@ -1,11 +1,16 @@
-# Mantiene activo el proyecto Supabase (el plan gratis lo pausa tras ~7 días sin uso).
-# Hace una consulta pequeña a la API pública cada 3 días. La URL y la clave anon son
-# públicas (las mismas de src/lib/supabase.ts); se pueden sobreescribir con secretos del repo.
+# Mantiene activo el proyecto Supabase. El plan gratis lo pausa si en una semana no recibe
+# "unas pocas peticiones a la base cada día", así que una consulta cada 3 días no alcanza
+# (se pausó entre el 22 y el 25 de diciembre de 2026). Hace varias consultas, 4 veces al día.
+# La URL y la clave anon son públicas (las mismas de src/lib/supabase.ts); al migrar al
+# Supabase del cliente, define los secretos SUPABASE_URL y SUPABASE_ANON_KEY del repo.
+#
+# Ojo: GitHub desactiva los cron de repos públicos tras 60 días sin commits. Si llega ese
+# aviso por correo, se reactiva en la pestaña Actions → Supabase keepalive → Enable workflow.
 name: Supabase keepalive
 
 on:
   schedule:
-    - cron: '17 13 */3 * *' # cada 3 días, 8:17 a. m. hora de Bogotá
+    - cron: '17 1,7,13,19 * * *' # 8:17 p. m., 2:17 a. m., 8:17 a. m. y 2:17 p. m. en Bogotá
   workflow_dispatch:
 
 permissions: {}
@@ -13,14 +18,24 @@ permissions: {}
 jobs:
   ping:
     runs-on: ubuntu-latest
+    timeout-minutes: 10
     steps:
       - name: Consultar Supabase
         env:
           SUPABASE_URL: ${{ secrets.SUPABASE_URL || 'https://dgeeswytppauafyoghfq.supabase.co' }}
           SUPABASE_ANON_KEY: ${{ secrets.SUPABASE_ANON_KEY || 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImRnZWVzd3l0cHBhdWFmeW9naGZxIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTYxNzA4MDYsImV4cCI6MjExMTc0NjgwNn0.vtKJSivCOOCQOvtmh1F2DqfzLDd7PIR2UTNtVAmHV2I' }}
         run: |
-          code=$(curl -s -o /dev/null -w '%{http_code}' \
-            "$SUPABASE_URL/rest/v1/categories?select=id&limit=1" \
-            -H "apikey: $SUPABASE_ANON_KEY" -H "Authorization: Bearer $SUPABASE_ANON_KEY")
-          echo "Respuesta de Supabase: $code"
-          test "$code" = "200"
+          fallos=0
+          for ruta in 'categories?select=id' 'products_public?select=id' 'settings?select=key' 'payment_methods?select=id' 'sales_counter?select=total'; do
+            # --retry cubre los cortes pasajeros; si el proyecto está pausado, el DNS no responde y falla.
+            code=$(curl -sS -o /dev/null -w '%{http_code}' --max-time 20 \
+              --retry 3 --retry-delay 10 --retry-all-errors \
+              "$SUPABASE_URL/rest/v1/$ruta&limit=1" \
+              -H "apikey: $SUPABASE_ANON_KEY" -H "Authorization: Bearer $SUPABASE_ANON_KEY") || true
+            echo "${ruta%%\?*}: $code"
+            [ "$code" = "200" ] || fallos=$((fallos + 1))
+          done
+          if [ "$fallos" -gt 0 ]; then
+            echo "::error::Supabase no respondió bien a $fallos consultas. Si está pausado, reactívalo desde su panel (Restore project)."
+            exit 1
+          fi

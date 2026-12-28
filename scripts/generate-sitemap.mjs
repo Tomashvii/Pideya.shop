@@ -1,6 +1,6 @@
 // Genera dist/sitemap.xml y dist/robots.txt después del build.
-// Usa VITE_SITE_URL (dominio público) y, si existen, las credenciales de Supabase
-// para incluir cada categoría y producto activo.
+// Usa VITE_SITE_URL (dominio público) o, en Vercel, el dominio de producción del proyecto.
+// Incluye cada categoría y producto activo del mismo Supabase que usa la tienda.
 import { readFileSync, writeFileSync, existsSync } from 'node:fs'
 
 function loadEnv() {
@@ -16,7 +16,14 @@ function loadEnv() {
 }
 
 const env = loadEnv()
-const site = (env.VITE_SITE_URL || '').replace(/\/$/, '')
+const vercelHost = env.VERCEL_PROJECT_PRODUCTION_URL
+const site = (env.VITE_SITE_URL || (vercelHost ? `https://${vercelHost}` : '')).replace(/\/$/, '')
+
+// Mismos valores por defecto que la tienda, para no repetir la clave aquí.
+const storeConfig = readFileSync('src/lib/supabase.ts', 'utf8')
+const defaultOf = (name) => storeConfig.match(new RegExp(`${name} =\\s*'([^']+)'`))?.[1]
+const supabaseUrl = env.VITE_SUPABASE_URL || defaultOf('DEFAULT_URL')
+const supabaseKey = env.VITE_SUPABASE_ANON_KEY || defaultOf('DEFAULT_ANON_KEY')
 const today = new Date().toISOString().slice(0, 10)
 
 if (!site) {
@@ -31,14 +38,14 @@ const urls = [
 ]
 
 async function rest(path) {
-  const res = await fetch(`${env.VITE_SUPABASE_URL}/rest/v1/${path}`, {
-    headers: { apikey: env.VITE_SUPABASE_ANON_KEY, Authorization: `Bearer ${env.VITE_SUPABASE_ANON_KEY}` },
+  const res = await fetch(`${supabaseUrl}/rest/v1/${path}`, {
+    headers: { apikey: supabaseKey, Authorization: `Bearer ${supabaseKey}` },
   })
   if (!res.ok) throw new Error(`${res.status} ${path}`)
   return res.json()
 }
 
-if (env.VITE_SUPABASE_URL && env.VITE_SUPABASE_ANON_KEY) {
+if (supabaseUrl && supabaseKey) {
   try {
     const [cats, prods] = await Promise.all([rest('categories?select=slug'), rest('products_public?select=slug,created_at')])
     for (const c of cats) urls.push({ loc: `/categoria/${c.slug}`, priority: '0.7' })
