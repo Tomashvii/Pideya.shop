@@ -27,6 +27,13 @@ npm run dev
 
 `npm run build` genera `dist/` listo para Vercel, Netlify o cualquier hosting estático (incluye `vercel.json` y `public/_redirects` para las rutas del SPA).
 
+### Vista previa en GitHub Pages
+
+Cada cambio en `main` se publica solo con `.github/workflows/pages.yml` (Settings → Pages → Source: **GitHub Actions**):
+
+- Tienda real: https://tomashvii.github.io/Pideya.shop/
+- Demo con productos de ejemplo: https://tomashvii.github.io/Pideya.shop/demo/
+
 ## Diseño, fondo animado y SEO
 
 - Dirección de arte "espacio profundo": fondo negro azulado, acento ámbar, verde WhatsApp solo para pedir. Tipografías Bricolage Grotesque, Onest y DM Mono.

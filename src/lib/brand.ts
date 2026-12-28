@@ -8,4 +8,4 @@ export const STORE_SLOGAN = 'Tecnología que te conecta'
  */
 export const STORE_CHAT_LINK = 'https://wa.me/message/73XIFASCKNSKO1?src=qr'
 export const STORE_PHONE_DISPLAY = '320 392 8752'
-export const STORE_QR_SRC = '/whatsapp-qr.svg'
+export const STORE_QR_SRC = `${import.meta.env.BASE_URL}whatsapp-qr.svg`

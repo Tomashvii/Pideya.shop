@@ -79,7 +79,7 @@ function Hero({ promoCount, spotlight, video }: { promoCount: number; spotlight?
       <div className="relative mx-auto flex min-h-[min(760px,calc(100svh-64px))] max-w-7xl flex-col justify-center gap-10 px-4 pb-14 pt-52 sm:px-6 md:pt-20 lg:pb-20">
         {/* Logo del cliente: insignia redonda con brillo azul. */}
         <img
-          src="/tekko-logo.webp"
+          src={`${import.meta.env.BASE_URL}tekko-logo.webp`}
           alt="TEKKO, tecnología que te conecta"
           width={640}
           height={640}
