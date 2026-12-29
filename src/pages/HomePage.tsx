@@ -101,7 +101,7 @@ function Hero({ promoCount, spotlight, video }: { promoCount: number; spotlight?
             </Link>
             {promoCount > 0 && (
               <a href="#promos" className="btn-ghost flex-1 whitespace-nowrap px-3 sm:flex-none sm:px-5">
-                {promoCount} <span className="hidden sm:inline">{promoCount === 1 ? 'producto' : 'productos'}</span> en oferta
+                <span>{promoCount} <span className="hidden sm:inline">{promoCount === 1 ? 'producto ' : 'productos '}</span>en oferta</span>
               </a>
             )}
           </div>

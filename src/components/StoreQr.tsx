@@ -29,7 +29,7 @@ export function StoreContactSection() {
         <div className="space-y-3 sm:space-y-5">
           <p className="eyebrow text-ice-300">Atención directa</p>
           <h2 id="contacto-title" className="type-title sm:type-section">¿Dudas o buscas algo que no ves aquí? Escríbenos.</h2>
-          <p className="max-w-xl text-sm text-ink-soft sm:text-base">
+          <p className="max-w-xl text-sm text-ink-soft sm:text-base sm:leading-[1.6]">
             <span className="hidden sm:inline">Escanea el código con tu celular o toca el botón para abrir el chat de la tienda en WhatsApp. </span>Te respondemos con disponibilidad, precio y envío.
           </p>
           <div className="flex flex-wrap items-center gap-x-5 gap-y-3">
