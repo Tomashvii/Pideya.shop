@@ -10,16 +10,17 @@ export function PaymentMethodsSection() {
   const methods = usePaymentMethods()
   if (!methods?.length) return null
   return (
-    <section aria-labelledby="pagos-title" id="pagos" className="surface scroll-mt-24 space-y-8 p-6 sm:p-10">
+    <section aria-labelledby="pagos-title" id="pagos" className="surface scroll-mt-32 space-y-3 p-4 sm:scroll-mt-24 sm:space-y-8 sm:p-10">
       <div className="flex flex-col justify-between gap-4 lg:flex-row lg:items-end">
-        <div className="max-w-xl space-y-3">
-          <p className="eyebrow">Medios de pago</p>
-          <h2 id="pagos-title" className="type-section">Paga como prefieras.</h2>
-          <p className="text-sm leading-relaxed text-ink-mute">
+        <div className="max-w-xl space-y-1 sm:space-y-3">
+          <p className="eyebrow hidden sm:block">Medios de pago</p>
+          <h2 id="pagos-title" className="type-title sm:type-section">Paga como prefieras.</h2>
+          <p className="text-sm text-ink-mute sm:hidden">Pagas después de confirmar tu pedido.</p>
+          <p className="hidden text-sm leading-relaxed text-ink-mute sm:block">
             Manejamos varios medios de pago. Cuando confirmamos tu pedido por WhatsApp, te enviamos los datos del que elijas. Sin tarjetas ni pasarelas.
           </p>
         </div>
-        <ul className="flex flex-wrap gap-x-5 gap-y-1.5 text-sm text-ink-soft">
+        <ul className="hidden flex-wrap gap-x-5 gap-y-1.5 text-sm text-ink-soft sm:flex">
           {['Pagas después de confirmar', 'Comprobante por WhatsApp'].map((t) => (
             <li key={t} className="flex items-center gap-2">
               <CheckIcon width={16} height={16} className="text-star-ink" /> {t}
@@ -27,13 +28,13 @@ export function PaymentMethodsSection() {
           ))}
         </ul>
       </div>
-      <ul className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+      <ul className="grid grid-cols-3 gap-2 sm:grid-cols-2 sm:gap-4 lg:grid-cols-3">
         {methods.map((m) => (
-          <li key={m.id} className="flex flex-col overflow-hidden rounded-2xl border border-space-700 bg-space-900">
-            <div className="flex h-28 items-center justify-center bg-white px-8">
-              <PaymentLogo method={m} className="h-14 w-full max-w-[220px] text-2xl" />
+          <li key={m.id} className="flex flex-col overflow-hidden rounded-xl border sm:rounded-2xl border-space-700 bg-space-900">
+            <div className="flex h-12 items-center justify-center bg-white px-2 sm:h-28 sm:px-8">
+              <PaymentLogo method={m} className="h-8 w-full max-w-[220px] text-sm sm:h-14 sm:text-2xl" />
             </div>
-            <div className="space-y-1 p-4">
+            <div className="hidden space-y-1 p-4 sm:block">
               <h3 className="font-display text-lg font-semibold tracking-[-0.015em]">{m.name}</h3>
               {m.detail && <p className="text-sm leading-relaxed text-ink-mute">{m.detail}</p>}
             </div>
@@ -41,7 +42,7 @@ export function PaymentMethodsSection() {
         ))}
       </ul>
       {settings.whatsapp_number && (
-        <p className="text-sm text-ink-mute">
+        <p className="hidden text-sm text-ink-mute sm:block">
           ¿Usas otro medio?{' '}
           <a
             href={whatsappUrl(settings.whatsapp_number, '¡Hola! Quiero saber qué otros medios de pago reciben.')}

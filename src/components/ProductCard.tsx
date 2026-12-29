@@ -65,7 +65,7 @@ export function ProductCard({ product }: { product: Product }) {
             className={`flex h-11 w-11 shrink-0 items-center justify-center rounded-xl border transition-[background-color,border-color,transform] duration-150 active:scale-95 disabled:opacity-40 ${
               added
                 ? 'border-whatsapp/50 bg-whatsapp/15 text-whatsapp'
-                : 'border-space-600 text-ink hover:border-star-500 hover:bg-star-500 hover:text-star-950'
+                : 'border-star-500 bg-star-500 text-star-950 sm:border-space-600 sm:bg-transparent sm:text-ink sm:hover:border-star-500 sm:hover:bg-star-500 sm:hover:text-star-950'
             }`}
             aria-label={added ? `${product.name} agregado al carrito` : `Agregar ${product.name} al carrito`}
           >
@@ -79,7 +79,7 @@ export function ProductCard({ product }: { product: Product }) {
 
 export function ProductGrid({ products }: { products: Product[] }) {
   return (
-    <div className="grid grid-cols-2 gap-x-3 gap-y-8 sm:gap-x-5 md:grid-cols-3 lg:grid-cols-4">
+    <div className="grid grid-cols-2 gap-x-3 gap-y-6 sm:gap-y-8 sm:gap-x-5 md:grid-cols-3 lg:grid-cols-4">
       {products.map((p) => (
         <ProductCard key={p.id} product={p} />
       ))}

@@ -8,8 +8,8 @@ import { STORE_PHONE_DISPLAY, STORE_SLOGAN } from '../lib/brand'
 export function Footer() {
   const { categories } = useStore()
   return (
-    <footer className="mt-24 border-t border-space-700/70">
-      <div className="mx-auto grid max-w-7xl gap-10 px-4 py-12 sm:px-6 md:grid-cols-[1.2fr_1fr_1fr]">
+    <footer className="mt-10 border-t sm:mt-24 border-space-700/70">
+      <div className="mx-auto grid max-w-7xl gap-7 px-4 py-8 sm:gap-10 sm:py-12 sm:px-6 md:grid-cols-[1.2fr_1fr_1fr]">
         <div className="space-y-3">
           <Logo />
           <p className="font-mono text-xs uppercase tracking-[0.14em] text-ice-300">{STORE_SLOGAN}</p>
@@ -32,8 +32,8 @@ export function Footer() {
           </ul>
         </div>
         <div className="space-y-3">
-          <h2 className="eyebrow">Cómo comprar</h2>
-          <ol className="space-y-1.5 text-sm text-ink-soft">
+          <h2 className="eyebrow hidden sm:block">Cómo comprar</h2>
+          <ol className="hidden space-y-1.5 text-sm text-ink-soft sm:block">
             <li><span className="mr-2 font-mono text-star-ink">01</span>Agrega productos al carrito.</li>
             <li><span className="mr-2 font-mono text-star-ink">02</span>Envía el pedido por WhatsApp.</li>
             <li><span className="mr-2 font-mono text-star-ink">03</span>Acordamos pago y entrega contigo.</li>
