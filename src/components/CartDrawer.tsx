@@ -1,9 +1,9 @@
-import { useEffect, useMemo, useState, type FormEvent } from 'react'
+import { useEffect, useState, type FormEvent } from 'react'
 import { Link } from 'react-router-dom'
 import { useCart } from '../context/CartContext'
 import { useStore } from '../context/StoreContext'
+import { useAvailableCart } from '../lib/useAvailableCart'
 import { formatCOP } from '../lib/format'
-import type { CartItem } from '../lib/types'
 import { buildOrderMessage, whatsappUrl, type CustomerInfo } from '../lib/whatsapp'
 import { PaymentLogoRow } from './PaymentLogos'
 import { CloseIcon, MinusIcon, PlusIcon, TrashIcon, WhatsAppIcon } from './Icons'
@@ -24,25 +24,11 @@ function loadCustomer(): CustomerInfo {
 
 export function CartDrawer() {
   const cart = useCart()
-  const { products, settings, loading } = useStore()
+  const { settings } = useStore()
   const [customer, setCustomer] = useState<CustomerInfo>(loadCustomer)
   const [sent, setSent] = useState(false)
 
-  // Sincroniza precios con el catálogo actual y descarta productos que ya no están disponibles.
-  const { items, unavailable } = useMemo(() => {
-    if (loading) return { items: cart.items, unavailable: [] as CartItem[] }
-    const byId = new Map(products.map((p) => [p.id, p]))
-    const ok: CartItem[] = []
-    const gone: CartItem[] = []
-    for (const item of cart.items) {
-      const p = byId.get(item.productId)
-      if (!p || p.stock === 0) gone.push(item)
-      else ok.push({ ...item, unitPrice: p.final_price, name: p.name, image: p.images[0] ?? item.image })
-    }
-    return { items: ok, unavailable: gone }
-  }, [cart.items, products, loading])
-
-  const total = items.reduce((n, i) => n + i.unitPrice * i.quantity, 0)
+  const { items, unavailable, total } = useAvailableCart()
 
   useEffect(() => {
     if (!cart.isOpen) setSent(false)
@@ -83,7 +69,7 @@ export function CartDrawer() {
         role="dialog"
         aria-modal="true"
         aria-label="Carrito de compras"
-        className={`absolute right-0 top-0 flex h-full w-full max-w-md flex-col border-l border-space-700 bg-space-900 shadow-2xl shadow-black/50 transition-transform duration-300 ease-[var(--ease-out-expo)] ${cart.isOpen ? 'translate-x-0' : 'translate-x-full'}`}
+        className={`absolute right-0 top-0 flex h-full w-full max-w-md flex-col border-l border-space-700 bg-space-900 shadow-black/50 transition-transform duration-300 ease-[var(--ease-out-expo)] ${cart.isOpen ? 'translate-x-0 shadow-2xl' : 'translate-x-full'}`}
       >
         <div className="flex items-center justify-between border-b border-space-700 px-5 py-3">
           <h2 className="type-title">Tu carrito{cart.count > 0 && <span className="ml-2 font-mono text-sm font-normal text-ink-mute">{cart.count}</span>}</h2>

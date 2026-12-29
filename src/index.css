@@ -85,6 +85,11 @@
   line-height: 0.98;
   letter-spacing: -0.035em;
   text-wrap: balance;
+  /* En el celular la portada es corta para llegar rápido a los productos. */
+  @media (width < 40rem) {
+    font-size: clamp(1.625rem, 0.5rem + 5.6vw, 2.125rem);
+    line-height: 1.03;
+  }
 }
 @utility type-page {
   font-family: var(--font-display);

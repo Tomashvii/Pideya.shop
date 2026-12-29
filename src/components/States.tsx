@@ -2,7 +2,7 @@ import { LogoMark } from './Logo'
 
 export function LoadingGrid() {
   return (
-    <div className="grid grid-cols-2 gap-x-3 gap-y-8 sm:gap-x-5 md:grid-cols-3 lg:grid-cols-4" aria-busy="true" aria-label="Cargando productos">
+    <div className="grid grid-cols-2 gap-x-3 gap-y-6 sm:gap-y-8 sm:gap-x-5 md:grid-cols-3 lg:grid-cols-4" aria-busy="true" aria-label="Cargando productos">
       {Array.from({ length: 8 }, (_, i) => (
         <div key={i}>
           <div className="aspect-[4/5] animate-pulse rounded-2xl bg-space-700/50" />

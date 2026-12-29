@@ -21,16 +21,16 @@ export function StoreContactSection() {
   return (
     <section
       aria-labelledby="contacto-title"
-      className="neon-ring relative overflow-hidden rounded-3xl bg-space-900 p-6 sm:p-10"
+      className="neon-ring relative overflow-hidden rounded-3xl bg-space-900 p-5 sm:p-10"
     >
       <div className="pointer-events-none absolute -right-24 -top-24 h-72 w-72 rounded-full bg-star-500/20 blur-3xl" aria-hidden />
       <div className="pointer-events-none absolute -bottom-28 left-1/3 h-64 w-64 rounded-full bg-neon-violet/15 blur-3xl" aria-hidden />
       <div className="relative grid items-center gap-8 md:grid-cols-[1fr_auto] md:gap-14">
-        <div className="space-y-5">
+        <div className="space-y-3 sm:space-y-5">
           <p className="eyebrow text-ice-300">Atención directa</p>
-          <h2 id="contacto-title" className="type-section">¿Dudas o buscas algo que no ves aquí? Escríbenos.</h2>
-          <p className="max-w-xl text-ink-soft">
-            Escanea el código con tu celular o toca el botón para abrir el chat de la tienda en WhatsApp. Te respondemos con disponibilidad, precio y envío.
+          <h2 id="contacto-title" className="type-title sm:type-section">¿Dudas o buscas algo que no ves aquí? Escríbenos.</h2>
+          <p className="max-w-xl text-sm text-ink-soft sm:text-base">
+            <span className="hidden sm:inline">Escanea el código con tu celular o toca el botón para abrir el chat de la tienda en WhatsApp. </span>Te respondemos con disponibilidad, precio y envío.
           </p>
           <div className="flex flex-wrap items-center gap-x-5 gap-y-3">
             <a href={STORE_CHAT_LINK} target="_blank" rel="noreferrer" className="btn-whatsapp">
@@ -39,7 +39,8 @@ export function StoreContactSection() {
             <p className="font-mono text-lg font-medium tracking-[0.04em] text-ink">{STORE_PHONE_DISPLAY}</p>
           </div>
         </div>
-        <div className="flex flex-col items-center gap-2 justify-self-center">
+        {/* En el celular no se puede escanear la propia pantalla: ahí basta el botón. */}
+        <div className="hidden flex-col items-center gap-2 sm:flex justify-self-center">
           <StoreQrCode className="w-44 sm:w-52" />
           <p className="font-mono text-xs uppercase tracking-[0.14em] text-ink-mute">Escanéame</p>
         </div>

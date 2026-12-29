@@ -1,5 +1,6 @@
 import { useEffect } from 'react'
 import { BrowserRouter, Link, Route, Routes, useLocation } from 'react-router-dom'
+import { CartBar } from './components/CartBar'
 import { CartDrawer } from './components/CartDrawer'
 import { Footer } from './components/Footer'
 import { Header } from './components/Header'
@@ -56,6 +57,7 @@ export default function App() {
             </Routes>
           </main>
           <Footer />
+          <CartBar />
           <CartDrawer />
         </CartProvider>
       </StoreProvider>

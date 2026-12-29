@@ -31,15 +31,16 @@ function Section({
   children: React.ReactNode
 }) {
   return (
-    <section id={id} className="scroll-mt-24 space-y-6" aria-labelledby={id ? `${id}-title` : undefined}>
-      <div className="flex flex-col items-start justify-between gap-x-6 gap-y-1 sm:flex-row sm:items-end">
-        <div className="min-w-0 space-y-2">
+    <section id={id} className="scroll-mt-32 space-y-4 sm:scroll-mt-24 sm:space-y-6" aria-labelledby={id ? `${id}-title` : undefined}>
+      <div className="flex items-end justify-between gap-x-4 sm:gap-x-6">
+        <div className="min-w-0 space-y-1 sm:space-y-2">
           <h2 id={id ? `${id}-title` : undefined} className="type-section">{title}</h2>
           {note && <p className="text-sm text-ink-mute">{note}</p>}
         </div>
         {link && (
           <Link to={link} className="group -my-1 flex min-h-11 shrink-0 items-center gap-1.5 text-sm font-medium text-ink-soft hover:text-ink">
-            {linkLabel}
+            <span className="sm:hidden" aria-hidden>Ver todo</span>
+            <span className="sr-only sm:not-sr-only">{linkLabel}</span>
             <ArrowRightIcon width={16} height={16} className="transition-transform duration-200 group-hover:translate-x-0.5" />
           </Link>
         )}
@@ -76,7 +77,7 @@ function Hero({ promoCount, spotlight, video }: { promoCount: number; spotlight?
       <GalaxyBackground video={video} />
       {/* Velo para que el texto siempre se lea sobre la galaxia */}
       <div className="pointer-events-none absolute inset-0 bg-gradient-to-r from-space-950 via-space-950/75 to-space-950/0 max-md:bg-gradient-to-b max-md:from-space-950/0 max-md:from-25% max-md:via-space-950/85 max-md:via-55% max-md:to-space-950" />
-      <div className="relative mx-auto flex min-h-[min(760px,calc(100svh-64px))] max-w-7xl flex-col justify-center gap-10 px-4 pb-14 pt-52 sm:px-6 md:pt-20 lg:pb-20">
+      <div className="relative mx-auto flex max-w-7xl flex-col justify-center gap-5 px-4 pb-6 pt-7 sm:gap-10 sm:px-6 sm:pb-14 sm:pt-52 md:min-h-[min(760px,calc(100svh-64px))] md:pt-20 lg:pb-20">
         {/* Logo del cliente: insignia redonda con brillo azul. */}
         <img
           src={`${import.meta.env.BASE_URL}tekko-logo.webp`}
@@ -84,27 +85,27 @@ function Hero({ promoCount, spotlight, video }: { promoCount: number; spotlight?
           width={640}
           height={640}
           fetchPriority="high"
-          className="pointer-events-none absolute right-4 top-6 w-36 animate-enter rounded-full shadow-[0_0_60px_-6px_rgb(30_155_255/0.6)] [animation-delay:200ms] sm:w-44 md:hidden lg:right-6 lg:top-12 lg:block lg:w-[340px] xl:w-[380px]"
+          className="pointer-events-none absolute right-4 top-12 w-24 animate-enter rounded-full shadow-[0_0_60px_-6px_rgb(30_155_255/0.6)] [animation-delay:200ms] sm:top-6 sm:w-44 md:hidden lg:right-6 lg:top-12 lg:block lg:w-[340px] xl:w-[380px]"
         />
-        <div className="max-w-2xl space-y-6">
+        <div className="max-w-2xl space-y-4 sm:space-y-6">
           <p className="eyebrow animate-enter text-ice-300">{STORE_SLOGAN}</p>
-          <h1 id="hero-title" className="type-hero animate-enter [animation-delay:0ms]">
+          <h1 id="hero-title" className="type-hero animate-enter pr-28 [animation-delay:0ms] sm:pr-0">
             Lo que buscas, pedido en un solo mensaje.
           </h1>
           <p className="type-lead max-w-xl animate-enter [animation-delay:120ms]">
-            Audífonos, smartwatches, carcasas, luces, accesorios y más. Envías tu carrito por WhatsApp y una persona te confirma pago y entrega. Sin crear cuenta.
+            <span className="hidden sm:inline">Audífonos, smartwatches, carcasas, luces, accesorios y más. </span>Envías tu carrito por WhatsApp y una persona te confirma pago y entrega.<span className="hidden sm:inline"> Sin crear cuenta.</span>
           </p>
-          <div className="flex animate-enter flex-wrap gap-3 [animation-delay:180ms]">
-            <Link to="/catalogo" className="btn-primary px-6">
+          <div className="flex animate-enter gap-2.5 sm:flex-wrap sm:gap-3 [animation-delay:180ms]">
+            <Link to="/catalogo" className="btn-primary flex-1 whitespace-nowrap px-3 sm:flex-none sm:px-6">
               Ver el catálogo <ArrowRightIcon width={18} height={18} />
             </Link>
             {promoCount > 0 && (
-              <a href="#promos" className="btn-ghost px-5">
-                {promoCount} {promoCount === 1 ? 'producto' : 'productos'} en oferta
+              <a href="#promos" className="btn-ghost flex-1 whitespace-nowrap px-3 sm:flex-none sm:px-5">
+                {promoCount} <span className="hidden sm:inline">{promoCount === 1 ? 'producto' : 'productos'}</span> en oferta
               </a>
             )}
           </div>
-          <ul className="flex animate-enter flex-wrap gap-x-6 gap-y-2 pt-2 text-sm text-ink-soft [animation-delay:240ms]">
+          <ul className="hidden animate-enter flex-wrap gap-x-6 gap-y-2 pt-2 text-sm text-ink-soft [animation-delay:240ms] sm:flex">
             {['Sin registro', 'Pedido listo en 1 minuto', 'Atención por una persona real'].map((t) => (
               <li key={t} className="flex items-center gap-2">
                 <CheckIcon width={16} height={16} className="text-star-ink" /> {t}
@@ -131,22 +132,22 @@ const steps = [
 
 function HowItWorks() {
   return (
-    <section aria-labelledby="como-title" className="surface grid gap-8 p-6 sm:p-10 lg:grid-cols-[1fr_2fr] lg:gap-14">
+    <section aria-labelledby="como-title" className="surface grid gap-4 p-4 sm:gap-8 sm:p-10 lg:grid-cols-[1fr_2fr] lg:gap-14">
       <div className="space-y-3">
-        <h2 id="como-title" className="type-section">Pedir es así de fácil.</h2>
-        <p className="text-sm text-ink-mute">Tres pasos, sin formularios largos ni pagos en línea.</p>
+        <h2 id="como-title" className="type-title sm:type-section">Pedir es así de fácil.</h2>
+        <p className="hidden text-sm text-ink-mute sm:block">Tres pasos, sin formularios largos ni pagos en línea.</p>
       </div>
-      <ol className="grid gap-6 sm:grid-cols-3">
+      <ol className="grid grid-cols-3 gap-2 sm:gap-6">
         {steps.map(({ icon: Icon, title, text }, i) => (
-          <li key={title} className="space-y-2.5">
-            <div className="flex items-center gap-3">
-              <span className="flex h-10 w-10 items-center justify-center rounded-xl border border-space-600 text-star-ink">
+          <li key={title} className="space-y-2 sm:space-y-2.5">
+            <div className="flex items-center gap-2 sm:gap-3">
+              <span className="flex h-9 w-9 sm:h-10 sm:w-10 items-center justify-center rounded-xl border border-space-600 text-star-ink">
                 <Icon width={20} height={20} />
               </span>
               <span className="font-mono text-xs text-ink-mute">0{i + 1}</span>
             </div>
-            <h3 className="font-display text-lg font-semibold leading-tight tracking-[-0.015em]">{title}</h3>
-            <p className="text-sm leading-relaxed text-ink-mute">{text}</p>
+            <h3 className="font-display text-sm font-semibold leading-tight tracking-[-0.015em] sm:text-lg">{title}</h3>
+            <p className="hidden text-sm leading-relaxed text-ink-mute sm:block">{text}</p>
           </li>
         ))}
       </ol>
@@ -188,7 +189,7 @@ export function HomePage() {
       />
       <Hero promoCount={promos.length} spotlight={spotlight} video={settings.hero_video} />
 
-      <div className="mx-auto max-w-7xl space-y-20 px-4 py-12 sm:px-6">
+      <div className="mx-auto max-w-7xl space-y-10 px-4 py-6 sm:space-y-20 sm:py-12 sm:px-6">
         {categories.length > 0 && <CategoryChips categories={categories} />}
 
         {error && <EmptyState title="No pudimos cargar el catálogo">{error}</EmptyState>}

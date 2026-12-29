@@ -87,8 +87,10 @@ function GalaxyCanvas() {
     const draw = () => {
       ctx.clearRect(0, 0, width, height)
       const mobile = width < 768
-      const cx = mobile ? width * 0.55 : width * 0.7
-      const cy = mobile ? Math.min(height * 0.17, 175) : height * 0.5
+      // En el celular la galaxia queda detrás del logo, para que no tape el título.
+      const phone = width < 640
+      const cx = phone ? width - 64 : mobile ? width * 0.55 : width * 0.7
+      const cy = phone ? 96 : mobile ? Math.min(height * 0.17, 175) : height * 0.5
       const radius = mobile ? width * 0.62 : Math.min(width * 0.42, height * 0.95)
       const tilt = 0.38
       const rot = -0.35

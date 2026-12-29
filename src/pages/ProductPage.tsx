@@ -76,7 +76,7 @@ export function ProductPage() {
   const description = product.description?.trim() || `${product.name} en TEKKObuy.com.`
 
   return (
-    <div className="mx-auto max-w-7xl space-y-20 px-4 pb-28 pt-6 sm:px-6 md:pb-10">
+    <div className="mx-auto max-w-7xl space-y-12 px-4 pb-28 pt-4 sm:space-y-20 sm:pt-6 sm:px-6 md:pb-10">
       <Seo
         title={`${product.name} · ${formatCOP(product.final_price)} | TEKKObuy.com`}
         description={`${onSale ? `Antes ${formatCOP(product.price)}, hoy ${formatCOP(product.final_price)}. ` : ''}${description} Pídelo por WhatsApp.`}
@@ -169,7 +169,7 @@ export function ProductPage() {
           </div>
 
           {/* Información */}
-          <div className="space-y-7">
+          <div className="space-y-5 sm:space-y-7">
             <div className="space-y-4">
               <h1 className="type-page break-words">{product.name}</h1>
               <Price product={product} size="lg" />
